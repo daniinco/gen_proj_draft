@@ -185,9 +185,9 @@
       "bytes": 18130,
       "sha256": "b625fdd799a35491ba7f9d8d1210dcfdf6db56ea4ecee78a459c226ee1e3102f",
       "status": "adapted",
-      "assembled_sha256": "3d4c95a1b36c549abba6aef1f498613d546643ca27f3a0d3962578ced9bcae7f",
+      "assembled_sha256": "a0a477798e60fed1972bfbc8fbd769c031cc54a7cde04f4b76e7ee3cfad11486",
       "adaptation": "Extended existing generator for LoRA/DoRA/LoCon comparison, staged parameter selection and deadline-safe restart; see generator/COMPARISON.md. Original SHA-256 retained.",
-      "assembled_bytes": 25271
+      "assembled_bytes": 25574
     },
     {
       "source": "final_project/generator/common.py",
@@ -24692,8 +24692,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "8ef67fd56c125fc827b354fa3c5c39c0d223db0423ad52c2567c140ffd1466fc",
-      "bytes": 11623
+      "sha256": "46e3e818dd25e93d1a9f4c7edd540022d0a5e5e44b927088d6187d34ce25ac60",
+      "bytes": 11856
     },
     {
       "path": "compositor/tests/conftest.py",
@@ -24722,8 +24722,8 @@
     },
     {
       "path": "docs/KNOWN_ISSUES.md",
-      "sha256": "77f042e5fc6a9f63abb6529ade400ce09f7e383dd4ffbd3615e820170b9638dc",
-      "bytes": 5773
+      "sha256": "fd7e2b727148aa76ef5b0ca35f4b8d2ceb9bc70031ab22e1d48af14de800a818",
+      "bytes": 5993
     },
     {
       "path": "docs/STATUS.md",
@@ -24747,8 +24747,8 @@
     },
     {
       "path": "generator/COMPARISON.md",
-      "sha256": "7857003c7753249d84fc6484f570e1cdaf47d219a2d822c22934a02ed18768ce",
-      "bytes": 16501
+      "sha256": "5ce0bef0ea3b2d4ac5ca48324752cb2f740aee59843b019de0ed3a929597e622",
+      "bytes": 16667
     },
     {
       "path": "generator/await_review.py",
@@ -24864,6 +24864,11 @@
       "path": "tools/tests/test_bundle.py",
       "sha256": "60cb99af83e36c28e46c7953be2831c91e3bca9247a0b35f0afb52459dc22292",
       "bytes": 1035
+    },
+    {
+      "path": "docs/training_run_20261213.json",
+      "sha256": "144520653374ec4ec0f659083cb5991936212fe26e8ae709096eeff9734272a6",
+      "bytes": 4743
     }
   ],
   "updated_on": "2026-12-12"

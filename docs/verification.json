@@ -53,7 +53,7 @@
   "raw_coco_available": false,
   "missing_data_files": 0,
   "errors": [],
-  "verified_on": "2026-12-12",
+  "verified_on": "2026-12-13",
   "runtime_checks": {
     "environment": {
       "python": "3.12.13",
@@ -195,7 +195,7 @@
     "real_h1_h2_executed": false,
     "role1_template_and_B_regeneration_executed": true,
     "limitations": [
-      "A100 pilot completed and full adapter comparison started; final H1/H2 measurements remain pending.",
+      "A100 screening, CV and final adapter training completed. Human dev ratings and final H1/H2 measurements remain pending.",
       "Raw COCO export is unavailable; the complete prepared dataset bundle is available.",
       "Vehicle-level independence across splits is not proven."
     ],
@@ -215,7 +215,7 @@
       "h1_does_not_change_dev_winner_checked": true,
       "tampered_evidence_rejected": true,
       "deadline_worker_termination_checked": true,
-      "real_gpu_training_executed": false,
+      "real_gpu_training_executed": true,
       "ratings_are_synthetic_test_fixtures": true,
       "refit_before_visual_ratings_checked": true,
       "final_generation_reuses_refit_weights_checked": true
@@ -289,7 +289,24 @@
         "torch",
         "numpy"
       ],
-      "real_gpu_regeneration_checked": false
+      "real_gpu_regeneration_checked": true,
+      "regenerated_dev_images": 1296,
+      "blank_images": 0,
+      "all_previously_replaced_sample_images_visually_checked": true,
+      "unflagged_outputs_byte_identical": 41
+    },
+    "real_adapter_training_completed": true,
+    "gpu_training": {
+      "record": "docs/training_run_20261213.json",
+      "comparison_sha256": "d6ded7b08b9c24fd0d6c5f6f38ec04d033ce7b59cb47bf70be2b5c68e226397c",
+      "screening_completed": 12,
+      "cv_completed": 9,
+      "final_adapters_completed": 3,
+      "review_unique_images": 720,
+      "main_exit_code": 0,
+      "all_artifact_checks_passed": true,
+      "review_controller": "waiting_for_ratings_csv",
+      "gpu_released_after_training": true
     }
   }
 }

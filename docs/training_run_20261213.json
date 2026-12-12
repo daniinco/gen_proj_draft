@@ -1,0 +1,185 @@
+{
+  "checked_at_utc": "2026-12-12T22:16:24.848323+00:00",
+  "status": "passed",
+  "comparison_sha256": "d6ded7b08b9c24fd0d6c5f6f38ec04d033ce7b59cb47bf70be2b5c68e226397c",
+  "screening_candidates": 12,
+  "cv": [
+    {
+      "variant": "lora",
+      "training_id": "fold_00_seed_42",
+      "best_step": 1000,
+      "validation_mse": 0.12734701841052773
+    },
+    {
+      "variant": "lora",
+      "training_id": "fold_01_seed_42",
+      "best_step": 1000,
+      "validation_mse": 0.11477766812216335
+    },
+    {
+      "variant": "lora",
+      "training_id": "fold_02_seed_42",
+      "best_step": 1000,
+      "validation_mse": 0.10335472048609518
+    },
+    {
+      "variant": "dora",
+      "training_id": "fold_00_seed_42",
+      "best_step": 1000,
+      "validation_mse": 0.12732299024533786
+    },
+    {
+      "variant": "dora",
+      "training_id": "fold_01_seed_42",
+      "best_step": 1000,
+      "validation_mse": 0.11479211248418626
+    },
+    {
+      "variant": "dora",
+      "training_id": "fold_02_seed_42",
+      "best_step": 1000,
+      "validation_mse": 0.10340128052727475
+    },
+    {
+      "variant": "locon",
+      "training_id": "fold_00_seed_42",
+      "best_step": 1000,
+      "validation_mse": 0.12725295448599724
+    },
+    {
+      "variant": "locon",
+      "training_id": "fold_01_seed_42",
+      "best_step": 1000,
+      "validation_mse": 0.11423690405111604
+    },
+    {
+      "variant": "locon",
+      "training_id": "fold_02_seed_42",
+      "best_step": 1000,
+      "validation_mse": 0.10338720912356318
+    }
+  ],
+  "final_adapters": [
+    {
+      "variant": "lora",
+      "rank": 16,
+      "learning_rate": 0.0001,
+      "steps": 1000,
+      "weights_sha256": "6d204c1582ca50a766861beeab3e4faf682681da91343841ef7f86e58d01cfdc",
+      "training_seconds": 235.56104894902091,
+      "trainable_parameters": 3188736,
+      "peak_cuda_memory_bytes": 3653847040
+    },
+    {
+      "variant": "dora",
+      "rank": 16,
+      "learning_rate": 0.0001,
+      "steps": 1000,
+      "weights_sha256": "2847b7cf9df29a182fdba062578bb37b281c85b595baae0322c7ffb9143d3ba3",
+      "training_seconds": 318.14322113606613,
+      "trainable_parameters": 3288576,
+      "peak_cuda_memory_bytes": 3964354048
+    },
+    {
+      "variant": "locon",
+      "rank": 8,
+      "learning_rate": 0.0001,
+      "steps": 1000,
+      "weights_sha256": "20531efeb97b7d84c7f9957ee822735e2056097203a77870d47afe0ca4e34093",
+      "training_seconds": 262.8417841839837,
+      "trainable_parameters": 3552768,
+      "peak_cuda_memory_bytes": 3759767552
+    }
+  ],
+  "dev_groups": 54,
+  "dev_images": 1296,
+  "blank_images": [],
+  "classifier_flagged_images": 205,
+  "review_unique_images": 720,
+  "review_occurrences": 1296,
+  "review_zip_sha256": "f88f226a7aca2fd7b810138ba92dfeffb4be61c907120b370cf2713182ea01b1",
+  "review_zip_bytes": 63299189,
+  "human_ratings_received": false,
+  "not_final_H1_or_H2_results": true,
+  "code_commit": "f0f231a",
+  "model": {
+    "id": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+    "revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+    "local_files_only": true
+  },
+  "data_sha256": "025b823e38d70d33a69595444c05d85d8bb0c52fc890d520976d61c356be9cda",
+  "study_settings": {
+    "folds": 3,
+    "split_seed": 2026,
+    "training_seeds": [
+      42
+    ],
+    "development_templates": 24,
+    "development_seed": 42,
+    "strengths": [
+      0.25,
+      0.35,
+      0.5
+    ],
+    "final_training_seed": 42,
+    "final_generation_seeds": [
+      42,
+      137,
+      2026
+    ],
+    "h1_pairs": 100
+  },
+  "grid": {
+    "variants": [
+      "lora",
+      "dora",
+      "locon"
+    ],
+    "ranks": [
+      8,
+      16
+    ],
+    "learning_rates": [
+      5e-05,
+      0.0001
+    ],
+    "screen_steps": 250,
+    "conv_rank": 4,
+    "conv_alpha": 4
+  },
+  "screening_winners": {
+    "lora": {
+      "id": "lora_r16_lr0.0001",
+      "variant": "lora",
+      "rank": 16,
+      "learning_rate": 0.0001,
+      "validation_mse": 0.13092895290738313,
+      "steps": 250,
+      "seconds": 76.6062537439866,
+      "trainable_parameters": 3188736,
+      "peak_cuda_memory_bytes": 3669321728
+    },
+    "dora": {
+      "id": "dora_r16_lr0.0001",
+      "variant": "dora",
+      "rank": 16,
+      "learning_rate": 0.0001,
+      "validation_mse": 0.13081319427963498,
+      "steps": 250,
+      "seconds": 106.92329857998993,
+      "trainable_parameters": 3288576,
+      "peak_cuda_memory_bytes": 3964747264
+    },
+    "locon": {
+      "id": "locon_r8_lr0.0001",
+      "variant": "locon",
+      "rank": 8,
+      "learning_rate": 0.0001,
+      "validation_mse": 0.1300632413738046,
+      "steps": 250,
+      "seconds": 84.46475153102074,
+      "trainable_parameters": 3552768,
+      "peak_cuda_memory_bytes": 3736715264
+    }
+  }
+}
