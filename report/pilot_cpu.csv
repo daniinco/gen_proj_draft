@@ -1,0 +1,2 @@
+mode,seed,unique_train,optimizer_steps,test_images,test_sha256,threshold,ap50_95,ap50,tp,fp,fn,small_count,precision,recall,small_recall,f1,training_seconds
+A,42,128,48,64,f7dceae6ee6cc358891db2ee952e64b17ead15137fa88304db3cb3f971a53496,0.25,0.00010041557800015667,0.0005115965773343255,0,0,66,32,0.0,0.0,0.0,0.0,34.65

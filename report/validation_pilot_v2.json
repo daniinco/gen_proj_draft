@@ -1,0 +1,13 @@
+{
+  "mode": "A",
+  "seed": 42,
+  "optimizer_steps": 189,
+  "training_seconds": 103.46,
+  "checkpoint_sha256": "f4b46ebbd00e6e5d6bfdedcc6c95bcb87b438101e353eff69f1a45ac7482a070",
+  "torch": "2.15.0",
+  "ultralytics": "8.3.228",
+  "platform": "macOS-15.6.1-arm64-arm-64bit-Mach-O",
+  "device": "cpu",
+  "hardware": "arm64",
+  "inventory_sha256": "8006f5452a09402bd40a7a39b4add46a1cd1880afbddf3d62fb905f37a3945f2"
+}

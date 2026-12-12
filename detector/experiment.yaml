@@ -1,0 +1,10 @@
+# Starting settings. Freeze after a pilot and before evaluating on test.
+model: weights/yolo11n.pt
+samples_per_epoch: 1000
+epochs: 12
+imgsz: 640
+batch: 8
+workers: 2
+lr0: 0.001
+small_area: 0.01
+seeds: [42, 137, 2026]

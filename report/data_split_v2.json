@@ -1,0 +1,46 @@
+{
+  "source": "https://universe.roboflow.com/ru-anrp/russian-license-plates-detector/dataset/2",
+  "format": "Roboflow COCO JSON",
+  "archive_sha256": "01edf5297f8f5fa9e83ef7c86ea42a84915d4cf93a8897f35a0ba61e5041adbb",
+  "seed": 42,
+  "max_dhash_distance": 4,
+  "source_counts": {
+    "test": 64,
+    "train": 2357,
+    "val": 368
+  },
+  "source_polygons": 2438,
+  "duplicate_groups": 2535,
+  "selected_counts": {
+    "test": 250,
+    "val": 120,
+    "train": 500
+  },
+  "selected_statistics": {
+    "train": {
+      "boxes": 540,
+      "polygons": 448,
+      "empty_images": 1,
+      "source_splits": {
+        "train": 500
+      }
+    },
+    "val": {
+      "boxes": 123,
+      "polygons": 100,
+      "empty_images": 0,
+      "source_splits": {
+        "val": 120
+      }
+    },
+    "test": {
+      "boxes": 263,
+      "polygons": 187,
+      "empty_images": 0,
+      "source_splits": {
+        "test": 64,
+        "val": 186
+      }
+    }
+  }
+}

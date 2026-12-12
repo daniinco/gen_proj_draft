@@ -1,0 +1,19 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv*/
+.env
+.env.*
+!.env.example
+
+# Working images and previous handoffs stay local.
+/data/
+/archive/handoffs/
+/Russian_License_Plates_Detector_v2_accurate_polygon_annotation_coco/
+*.zip
+
+# Keep the supplied historical pilot evidence, ignore new runs.
+/runs/*
+!/runs/pilot_cpu_evidence/
+!/runs/roboflow_v2_validation_pilot/

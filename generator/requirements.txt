@@ -1,0 +1,11 @@
+# Install the CUDA build of torch separately on the VM (see README).
+torch==2.8.0
+diffusers==0.35.1
+transformers==4.56.2
+peft==0.17.1
+accelerate==1.10.1
+huggingface-hub==0.34.4
+safetensors==0.6.2
+numpy==2.2.6
+Pillow==11.3.0
+PyYAML==6.0.2

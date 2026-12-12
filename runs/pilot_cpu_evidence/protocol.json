@@ -1,0 +1,11 @@
+{
+  "batch": 8,
+  "epochs": 3,
+  "imgsz": 320,
+  "lr0": 0.001,
+  "model": "/Users/macbook/Documents/Codex/2026-11-22/new-chat/work/detector_pilot/yolo11n.pt",
+  "samples_per_epoch": 128,
+  "small_area": 0.01,
+  "workers": 0,
+  "initial_weights_sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1"
+}

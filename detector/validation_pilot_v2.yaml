@@ -1,0 +1,10 @@
+batch: 8
+epochs: 3
+imgsz: 320
+lr0: 0.001
+model: weights/yolo11n.pt
+samples_per_epoch: 504
+seeds:
+- 42
+small_area: 0.01
+workers: 0

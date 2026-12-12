@@ -1,0 +1,5 @@
+# An independent short training experiment. Never resume this as the main run.
+extends: config.yaml
+train:
+  max_steps: 50
+  checkpoint_every: 25
