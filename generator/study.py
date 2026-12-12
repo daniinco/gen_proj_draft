@@ -343,13 +343,32 @@ def load_selection(root, plan):
     return selection
 
 
+def refit_config(root, plan):
+    """The final training budget depends on CV, not on visual ratings."""
+    steps = {}
+    for trial in plan['trials']:
+        if trial['training_id'] in steps:
+            continue
+        fold = f"data/fold_{trial['fold']:02d}"
+        metadata = verified_training(
+            root, root / 'training' / trial['training_id'], plan,
+            {**plan['input']['config']['train'], 'seed': trial['training_seed']},
+            plan['datasets'][f'{fold}/train'], plan['datasets'][f'{fold}/validation'])
+        steps[trial['training_id']] = metadata['step']
+    config = execution_config(root, plan)
+    config['train'].update(max_steps=int(statistics.median(steps.values())),
+                           seed=plan['input']['settings']['final_training_seed'])
+    return config
+
+
 def run_final(root, device="cuda:0"):
     root = Path(root).resolve()
     plan = load_study(root)
     selection = load_selection(root, plan)  # Cannot evaluate H1 before selection.
     settings = plan["input"]["settings"]
-    config = execution_config(root, plan)
-    config["train"].update(max_steps=selection["training_steps"], seed=settings["final_training_seed"])
+    config = refit_config(root, plan)
+    if config['train']['max_steps'] != selection['training_steps']:
+        raise ValueError('Final training budget differs from the frozen selection')
     config["generation"]["strength"] = selection["strength"]
     training_dir = root / "final/training"
     train(root / "data/full", training_dir, config, device, resume=(training_dir / "protocol.json").exists())

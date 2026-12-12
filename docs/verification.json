@@ -84,7 +84,7 @@
         "python -m pytest generator/tests -q",
         "python -m pytest tools/tests -q"
       ],
-      "note": "Generator suite rerun after adapter comparison changes: 24 passed (CPU, 79.60 s). Other suites retain the earlier passing checks on unchanged code: compositor 6, detector 4, tools 1. Suites use separate processes because participant modules have overlapping data.py names."
+      "note": "Generator suite rerun after adapter comparison changes: 24 passed (CPU, 79.60 s). Other suites retain the earlier passing checks on unchanged code: compositor 6, detector 4, tools 1. Suites use separate processes because participant modules have overlapping data.py names. Follow-up: 4 comparison tests passed after separating CV-based final refit from visual selection."
     },
     "real_data": {
       "A": {
@@ -216,7 +216,9 @@
       "tampered_evidence_rejected": true,
       "deadline_worker_termination_checked": true,
       "real_gpu_training_executed": false,
-      "ratings_are_synthetic_test_fixtures": true
+      "ratings_are_synthetic_test_fixtures": true,
+      "refit_before_visual_ratings_checked": true,
+      "final_generation_reuses_refit_weights_checked": true
     },
     "comparison_initialization": {
       "prepared_real_crops": 145,

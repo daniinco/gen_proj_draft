@@ -73,15 +73,15 @@ def parser():
     init.add_argument("--study-config", type=Path, default=Path(__file__).with_name("study.yaml"))
     init.add_argument("--grid", type=Path, default=Path(__file__).with_name("comparison.yaml"))
     init.add_argument("--out", type=Path, required=True)
-    for name in ("comparison-run", "comparison-select", "comparison-final", "comparison-report"):
+    for name in ("comparison-run", "comparison-refit", "comparison-select", "comparison-final", "comparison-report"):
         command = commands.add_parser(name)
         command.add_argument("--comparison", type=Path, required=True)
-        if name in {"comparison-run", "comparison-final"}:
+        if name in {"comparison-run", "comparison-refit", "comparison-final"}:
             command.add_argument("--device", default="cuda:0")
         if name == "comparison-report":
             command.add_argument("--out", type=Path, required=True)
             command.add_argument("--pdf", action="store_true")
-    for name in ("train", "generate", "study-run", "study-final", "comparison-run", "comparison-final"):
+    for name in ("train", "generate", "study-run", "study-final", "comparison-run", "comparison-refit", "comparison-final"):
         commands.choices[name].add_argument("--deadline", help="Stop the worker at an ISO timestamp with timezone; exit 124")
     return root
 
@@ -138,9 +138,11 @@ def main(argv=None):
                                      load_settings(args.study_config), load_grid(args.grid), args.template_root)
         result = {"candidates": len(plan["candidates"]), "max_optimizer_steps": plan["max_optimizer_steps"], "sha256": plan["sha256"]}
     elif args.command.startswith("comparison-"):
-        from comparison import run_comparison, select_comparison, final_comparison, report_comparison
+        from comparison import run_comparison, refit_comparison, select_comparison, final_comparison, report_comparison
         if args.command == "comparison-run":
             result = run_comparison(args.comparison, args.device)
+        elif args.command == "comparison-refit":
+            result = refit_comparison(args.comparison, args.device)
         elif args.command == "comparison-select":
             result = select_comparison(args.comparison)
         elif args.command == "comparison-final":

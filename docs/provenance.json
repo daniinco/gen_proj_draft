@@ -278,9 +278,9 @@
       "bytes": 4192,
       "sha256": "f4bb4711fc88839650c8f495d70846bb6941570a7e6e242e761bb357ffb0be12",
       "status": "adapted",
-      "assembled_sha256": "9b8b85b9a15d11fef847a7671063f97602d7873506f35666661e96a276e9243f",
+      "assembled_sha256": "20fb170f066908f188c8f4765fe378175a324bdff1cceb3e4e34f135b6fa8d65",
       "adaptation": "Extended existing generator for LoRA/DoRA/LoCon comparison, staged parameter selection and deadline-safe restart; see generator/COMPARISON.md. Original SHA-256 retained.",
-      "assembled_bytes": 9223
+      "assembled_bytes": 9418
     },
     {
       "source": "final_project/generator/tests/conftest.py",
@@ -24692,8 +24692,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "63deb18921ce6ead9c489b86651dc5ab488281a5d648aef22f55a9be2ad22cd2",
-      "bytes": 11078
+      "sha256": "219533b4e2d991a13718704621c3779ea1bd2eff59954f16c76fb8f7fa104959",
+      "bytes": 11479
     },
     {
       "path": "compositor/tests/conftest.py",
@@ -24717,8 +24717,8 @@
     },
     {
       "path": "docs/INTEGRATION.md",
-      "sha256": "f8b41cec76fbc58e1d86feb51d64b98f50c3122caf8e90e26cc932fa9d868d34",
-      "bytes": 5603
+      "sha256": "e75757aa982848ef90089c7a1c4e7669997ebe9d886eb569b47266bf20e8fc68",
+      "bytes": 5971
     },
     {
       "path": "docs/KNOWN_ISSUES.md",
@@ -24747,8 +24747,8 @@
     },
     {
       "path": "generator/COMPARISON.md",
-      "sha256": "0930fafa1b3a507927c03efac955857085ccbed4deca8493a4061e25bf62e5f2",
-      "bytes": 11458
+      "sha256": "0ca9648cf02e783448dab8a14a6a6509cee2e2f9639919694f5f512c6009d26f",
+      "bytes": 12396
     },
     {
       "path": "generator/budget.py",
@@ -24757,8 +24757,8 @@
     },
     {
       "path": "generator/comparison.py",
-      "sha256": "0a370f991d5001c3f23a3bcb6d56f7c37601826a6f4a3c0395d20617e138e3b3",
-      "bytes": 17129
+      "sha256": "f21e0e3f72aaa86102029f8f9f35d8415f53d0e2a4136e3730dc0ecad9f1a1d1",
+      "bytes": 18276
     },
     {
       "path": "generator/comparison.yaml",
@@ -24782,8 +24782,8 @@
     },
     {
       "path": "generator/study.py",
-      "sha256": "3d1152ac8ca73be8feec4ee32b0abdb707aee5acb0f16306d7609d89b356fc9a",
-      "bytes": 24905
+      "sha256": "f2b0a41507e8a5d76db094700d087c66634fe07770aa374bef8871690c9d6f41",
+      "bytes": 25761
     },
     {
       "path": "generator/study.yaml",
@@ -24792,8 +24792,8 @@
     },
     {
       "path": "generator/tests/test_comparison.py",
-      "sha256": "f5632c9a1e2a43f753d63f3507f301a95a4e19554123204d945cb2decd9f9ef3",
-      "bytes": 6939
+      "sha256": "0b8722162ea17e63a037a660b6ca918ee8787b267a84ef5e00f453486a47c010",
+      "bytes": 7403
     },
     {
       "path": "generator/tests/test_handoff.py",

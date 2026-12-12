@@ -42,6 +42,16 @@ CUDA_VISIBLE_DEVICES=0 python generator/run.py comparison-run \
 
 ## Ручная оценка dev и выбор
 
+Чтобы закончить обучение до освобождения GPU, после `comparison-run` можно выполнить:
+
+```bash
+CUDA_VISIBLE_DEVICES=0 python generator/run.py comparison-refit \
+  --comparison runs/role2/comparison --device cuda:0 \
+  --deadline 2026-12-13T10:30:00+03:00
+```
+
+Это обучает финальные адаптеры всех методов на полном train. Бюджет определяется только медианой лучших шагов CV и не зависит от визуальных оценок или strength. H1 на этом этапе не генерируется. Позднее `comparison-final` проверяет и переиспользует готовые веса; выбор метода и силы img2img остаётся отдельным этапом. `refit.json` фиксирует контрольные суммы весов.
+
 После `comparison-run` есть 27 пакетов (3 метода × 3 folds × 3 strengths). В каждом `studies/<метод>/trials/<id>/pack/blind` — 48 изображений и формы. Два человека оценивают изображения независимо. Передавайте только содержимое `blind` в анонимно названных папках, без `private`, названий методов и настроек.
 
 Для каждого trial:

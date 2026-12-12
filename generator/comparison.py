@@ -10,7 +10,7 @@ import yaml
 
 from common import fingerprint, lock, read_csv, read_json, sha256, write_csv, write_json
 from study import (execution_config, initialize, load_selection, load_study,
-                   run_development, run_final, select, verified_training)
+                   refit_config, run_development, run_final, select, verified_training)
 from training import train
 
 VARIANTS = ('lora', 'dora', 'locon')
@@ -193,6 +193,26 @@ def load_comparison_selection(root):
         if load_selection(directory, study)['sha256'] != selected['selections'][variant]:
             raise ValueError('A method selection changed')
     return plan, shared, screen, selected
+
+
+def refit_comparison(root, device='cuda:0'):
+    """Finish all adapter training before ratings; do not generate or inspect H1."""
+    root = Path(root).resolve()
+    with lock(root):
+        plan, shared = load_comparison(root)
+        screen = load_screening(root, plan)
+        rows = []
+        for variant in plan['grid']['variants']:
+            directory, study = method_study(root, plan, shared, screen, variant)
+            config = refit_config(directory, study)
+            output = directory / 'final/training'
+            result = train(directory / 'data/full', output, config, device,
+                           resume=(output / 'protocol.json').exists())
+            verified_training(directory, output, study, config['train'], study['datasets']['data/full'])
+            rows.append(dict(variant=variant, training_steps=config['train']['max_steps'],
+                             adapter_sha256=result['adapter_sha256']))
+        return freeze(root / 'refit.json', dict(comparison_sha256=plan['sha256'],
+            screening_sha256=screen['sha256'], status='all_adapters_trained_awaiting_selection', variants=rows))
 
 
 def final_comparison(root, device='cuda:0'):

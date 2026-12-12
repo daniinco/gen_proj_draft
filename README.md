@@ -63,6 +63,8 @@ python generator/run.py comparison-init --data runs/role2/data --templates data/
 CUDA_VISIBLE_DEVICES=0 python generator/run.py comparison-run --comparison runs/role2/comparison --device cuda:0 --deadline 2026-12-13T10:30:00+03:00
 ```
 
+Если нужно завершить всё обучение до ручной оценки, запустите `comparison-refit` с теми же `--comparison`, `--device` и `--deadline`: финальные веса всех трёх методов обучатся по бюджету CV и будут переиспользованы позже. Этот этап не открывает H1.
+
 После независимых dev-оценок и `h1-report` для каждого trial:
 
 ```bash

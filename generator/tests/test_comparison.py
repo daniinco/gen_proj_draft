@@ -11,7 +11,7 @@ from pypdf import PdfReader
 from budget import parse_deadline, supervise, without_deadline
 from common import load_config, read_json, sha256
 from comparison import (initialize_comparison, load_comparison_selection, load_grid,
-                        run_comparison, select_comparison, final_comparison, report_comparison)
+                        run_comparison, refit_comparison, select_comparison, final_comparison, report_comparison)
 from data import prepare
 from study import load_study
 from test_diffusion import tiny_model, tiny_config
@@ -75,6 +75,11 @@ def test_full_comparison_selects_on_dev_and_reports_all_methods(tmp_path, tiny_m
     run_comparison(root, 'cpu')
     assert hashes == [sha256(p) for p in sorted((root / 'screening').glob('*/adapter/pytorch_lora_weights.safetensors'))]
     assert len(screening['rows']) == 12
+    refit = refit_comparison(root, 'cpu')
+    assert refit['status'] == 'all_adapters_trained_awaiting_selection'
+    assert not (root / 'selection.json').exists()
+    assert not list((root / 'studies').glob('*/final/h1'))
+    assert refit_comparison(root, 'cpu') == refit
     first_folds = None
     for variant in grid['variants']:
         winner = screening['winners'][variant]
@@ -95,6 +100,8 @@ def test_full_comparison_selects_on_dev_and_reports_all_methods(tmp_path, tiny_m
         run_comparison(root, 'cpu')
     handoff = final_comparison(root, 'cpu')
     assert handoff['variant'] == 'dora'
+    for row in refit['variants']:
+        assert sha256(root / f"studies/{row['variant']}/final/training/adapter/pytorch_lora_weights.safetensors") == row['adapter_sha256']
     assert (root / handoff['D']).is_dir()
     assert final_comparison(root, 'cpu') == handoff
     for variant in grid['variants']:
