@@ -74,9 +74,9 @@
     "tests": {
       "compositor": 6,
       "detector": 4,
-      "generator": 18,
+      "generator": 24,
       "tools": 1,
-      "total_passed": 29,
+      "total_passed": 35,
       "failed": 0,
       "commands": [
         "python -m pytest compositor/tests -q",
@@ -84,7 +84,7 @@
         "python -m pytest generator/tests -q",
         "python -m pytest tools/tests -q"
       ],
-      "note": "Suites use separate processes because participant modules have overlapping data.py names. Final report changes also passed their targeted end-to-end test."
+      "note": "Generator suite rerun after adapter comparison changes: 24 passed (CPU, 79.60 s). Other suites retain the earlier passing checks on unchanged code: compositor 6, detector 4, tools 1. Suites use separate processes because participant modules have overlapping data.py names."
     },
     "real_data": {
       "A": {
@@ -187,7 +187,8 @@
       "sha256": "7794ed37e2bf8bea094d81588edc3eaf143a91e7c886c4db909d2df680f8bb99",
       "clean_code_copy_missing_data_exit": 1,
       "after_import_require_complete_exit": 0,
-      "all_files_verified": true
+      "all_files_verified": true,
+      "verification_rerun_after_adapter_changes": true
     },
     "require_complete_exit_code": 0,
     "real_training_executed": false,
@@ -197,6 +198,54 @@
       "Real A100 training, generation quality and H1/H2 measurements are deferred by the user.",
       "Raw COCO export is unavailable; the complete prepared dataset bundle is available.",
       "Vehicle-level independence across splits is not proven."
-    ]
+    ],
+    "adapter_comparison": {
+      "variants": [
+        "lora",
+        "dora",
+        "locon"
+      ],
+      "tiny_offline_full_workflow_passed": true,
+      "screen_candidates_tested": 12,
+      "same_folds_and_reuse_checked": true,
+      "adapter_export_reload_matches_trained_forward": true,
+      "resume_matches_uninterrupted_training": true,
+      "recovery_with_missing_latest_pointer_checked": true,
+      "restart_before_first_checkpoint_checked": true,
+      "h1_does_not_change_dev_winner_checked": true,
+      "tampered_evidence_rejected": true,
+      "deadline_worker_termination_checked": true,
+      "real_gpu_training_executed": false,
+      "ratings_are_synthetic_test_fixtures": true
+    },
+    "comparison_initialization": {
+      "prepared_real_crops": 145,
+      "candidates": 12,
+      "max_optimizer_steps": 15000,
+      "fold_train_validation_crops": [
+        [
+          96,
+          49
+        ],
+        [
+          97,
+          48
+        ],
+        [
+          97,
+          48
+        ]
+      ],
+      "group_and_image_hash_disjointness_checked": true,
+      "comparison_sha256": "d3a102a3f69672825029b9b596080201cc184ca7d9818f5c1f1b4393000269e2",
+      "training_executed": false
+    },
+    "comparison_report_pdf": {
+      "pages": 5,
+      "fixture": "tiny offline model and synthetic test ratings; not project measurements",
+      "all_pages_rendered_and_visually_checked": true,
+      "renderer": "pdftoppm",
+      "not_committed_as_experimental_results": true
+    }
   }
 }

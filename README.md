@@ -55,35 +55,38 @@ python tools/check_project.py --require-complete
 
 ## Генератор и H1
 
+Основной эксперимент теперь сравнивает **LoRA, DoRA и LoCon**. Для каждого проверяются rank 8/16 и learning rate 5e-5/1e-4 короткими запусками; лучший рецепт проходит 3 folds и подбор strength на dev. H1 остаётся отдельной итоговой оценкой.
+
 ```bash
 python generator/run.py prepare --crops data/crops --splits report/split_ids_v2.csv --out runs/role2/data
-python generator/run.py train --data runs/role2/data --config generator/pilot.yaml --out runs/role2/pilot --device cuda:0
-python generator/run.py study-init --data runs/role2/data --templates data/templates/templates.csv --out runs/role2/study
-python generator/run.py study-run --study runs/role2/study --device cuda:0
+python generator/run.py comparison-init --data runs/role2/data --templates data/templates/templates.csv --out runs/role2/comparison
+CUDA_VISIBLE_DEVICES=0 python generator/run.py comparison-run --comparison runs/role2/comparison --device cuda:0 --deadline 2026-12-13T10:30:00+03:00
 ```
 
-После `study-run` два человека независимо оценивают dev-пакеты. Для каждого trial выполняется `h1-report`; после согласования всех оценок:
+После независимых dev-оценок и `h1-report` для каждого trial:
 
 ```bash
-python generator/run.py study-select --study runs/role2/study
-python generator/run.py study-final --study runs/role2/study --device cuda:0
+python generator/run.py comparison-select --comparison runs/role2/comparison
+CUDA_VISIBLE_DEVICES=0 python generator/run.py comparison-final --comparison runs/role2/comparison --device cuda:0 --deadline 2026-12-13T10:30:00+03:00
 ```
 
-Это запускает финальное обучение и создаёт `final/production/train/C/`, `D/`, а также H1-пакеты. После независимой оценки H1:
+После H1-оценок всех методов:
 
 ```bash
-python generator/run.py study-report --study runs/role2/study --out runs/role2/study-report --pdf
+python generator/run.py comparison-report --comparison runs/role2/comparison --out runs/role2/comparison-report --pdf
 ```
 
-Пошаговое описание оценок, восстановления после прерывания и параметров — в [generator/README.md](generator/README.md). Нельзя использовать H1 для подбора параметров. Все генерации, включая брак, сохраняются в знаменателе.
+**До первого запуска:** измерьте скорость коротким пилотом и зафиксируйте посильный бюджет. Полная сетка — до 15 000 шагов и 27 dev-пакетов, которые требуют двух оценщиков. Автоматическая остановка по сроку сохраняет возможность продолжения, но не гарантирует завершение всего эксперимента. Дата в примере — текущая бронь; для будущих запусков замените её.
+
+Подробные правила отбора, оценки, продолжения и ограничения сравнения — [generator/COMPARISON.md](generator/COMPARISON.md). Прежний эксперимент с одним методом поддерживается командами `study-*`, описанными в [generator/README.md](generator/README.md). При новых полях конфигурации создайте новый study; старые протоколы не изменяйте.
 
 ## Вставки и детектор
 
-B уже подготовлен. После получения production-генераций:
+B уже подготовлен. `runs/role2/comparison/handoff.json` указывает выбранный по dev метод и пути C/D относительно comparison. В командах ниже замените `SELECTED_VARIANT` на него:
 
 ```bash
-python compositor/insert_plates.py --mode C --generations runs/role2/study/final/production/train/C
-python compositor/insert_plates.py --mode D --generations runs/role2/study/final/production/train/D
+python compositor/insert_plates.py --mode C --generations runs/role2/comparison/studies/SELECTED_VARIANT/final/production/train/C
+python compositor/insert_plates.py --mode D --generations runs/role2/comparison/studies/SELECTED_VARIANT/final/production/train/D
 python detector/run.py prepare --data data/detector --out runs/detector --modes A B C D
 python detector/run.py train --data data/detector --out runs/detector --modes A B C D --device 0
 python detector/run.py evaluate --out runs/detector --modes A B C D --device 0
@@ -98,7 +101,7 @@ python detector/run.py evaluate --out runs/detector --modes A B C D --device 0
 После реальных H1 и завершения всех режимов детектора:
 
 ```bash
-python tools/build_report.py --generator runs/role2/study-report --detector runs/detector \
+python tools/build_report.py --generator runs/role2/comparison-report --detector runs/detector \
   --out report/final --authors 'Имя участника 1' 'Имя участника 2' 'Имя участника 3'
 ```
 

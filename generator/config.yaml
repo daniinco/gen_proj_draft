@@ -4,6 +4,9 @@ model:
   local_files_only: false
 caption: a close-up photograph of a Russian license plate
 train:
+  variant: lora  # lora, dora, or locon (attention + UNet ResNet convolutions)
+  conv_rank: 4   # Used only by locon.
+  conv_alpha: 4
   seed: 42
   rank: 8
   alpha: 8

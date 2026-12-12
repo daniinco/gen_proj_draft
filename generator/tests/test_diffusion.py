@@ -68,8 +68,10 @@ def test_only_adapter_parameters_are_trainable(tiny_model):
     assert any(not p.requires_grad for p in unet.parameters())
 
 
-def test_training_resume_generation_and_adapter_isolation(tmp_path, tiny_model):
+@pytest.mark.parametrize("variant", ["lora", "dora", "locon"])
+def test_training_resume_generation_and_adapter_isolation(tmp_path, tiny_model, variant):
     config = tiny_config(tiny_model)
+    config["train"].update(variant=variant, conv_rank=1, conv_alpha=2)
     crops, splits = crops_fixture(tmp_path)
     prepared = tmp_path / "prepared"
     prepare(crops, splits, prepared, config["caption"])
@@ -78,6 +80,8 @@ def test_training_resume_generation_and_adapter_isolation(tmp_path, tiny_model):
     assert result["status"] == "complete"
     result = train(prepared, resumed, config, "cpu", stop_after=1)
     assert result["status"] == "paused"
+    # Simulate interruption after committing a checkpoint but before its pointer.
+    (resumed / "latest.json").unlink()
     result = train(prepared, resumed, config, "cpu", resume=True)
     assert result["status"] == "complete"
     first = load_file(full / "adapter/pytorch_lora_weights.safetensors")
@@ -109,6 +113,24 @@ def test_training_resume_generation_and_adapter_isolation(tmp_path, tiny_model):
     assert sha256(another / "train/C/tpl_0001.png") == original
     pipeline = load_pipeline(tiny_model, torch.device("cpu"), torch.float32, full / "adapter")
     assert pipeline.unet.peft_config["plates"].lora_alpha == 4
+    assert pipeline.unet.peft_config["plates"].use_dora == (variant == "dora")
+    # The exported adapter must reproduce the in-training UNet, including DoRA
+    # magnitude vectors and the separate convolution rank/alpha for LoCon.
+    from peft import set_peft_model_state_dict
+    expected_unet = UNet2DConditionModel.from_pretrained(tiny_model, subfolder="unet")
+    add_adapter(expected_unet, config["train"])
+    state = torch.load(full / "checkpoints/step-000002/state.pt", weights_only=True)
+    set_peft_model_state_dict(expected_unet, state["lora"])
+    expected_unet.eval()
+    pipeline.unet.eval()
+    latent, text = torch.randn(1, 4, 8, 8), torch.randn(1, 8, 8)
+    with torch.no_grad():
+        expected = expected_unet(latent, torch.tensor([5]), encoder_hidden_states=text).sample
+        restored = pipeline.unet(latent, torch.tensor([5]), encoder_hidden_states=text).sample
+    assert torch.allclose(expected, restored, atol=1e-6, rtol=1e-6)
+    if variant == "locon":
+        assert pipeline.unet.down_blocks[0].resnets[0].conv1.r["plates"] == 1
+        assert pipeline.unet.down_blocks[0].resnets[0].conv1.lora_alpha["plates"] == 2
     # Missing records (interruption before commit) are reproduced with the same seed.
     (output / "train/C/records/tpl_0001.json").unlink()
     generate(manifest, output, config, "train", ["C"], full / "adapter", device_name="cpu")

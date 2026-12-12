@@ -1,0 +1,9 @@
+# Freeze this grid before looking at development or final H1 results.
+variants: [lora, dora, locon]
+ranks: [8, 16]
+learning_rates: [0.00005, 0.0001]
+screen_steps: 250
+# LoCon adapts UNet ResNet conv1/conv2, in addition to the same attention layers.
+conv_rank: 4
+conv_alpha: 4
+# Attention alpha = rank for every candidate. Other settings come from config.yaml.

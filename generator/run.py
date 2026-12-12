@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import sys
 from pathlib import Path
 
 from common import load_config
@@ -64,11 +65,36 @@ def parser():
         if name == "study-report":
             command.add_argument("--out", type=Path, required=True)
             command.add_argument("--pdf", action="store_true", help="Build PDF using requirements-report.txt")
+    init = commands.add_parser("comparison-init", help="Freeze adapter/rank/LR screening and shared CV inputs")
+    init.add_argument("--data", type=Path, required=True)
+    init.add_argument("--templates", type=Path, required=True)
+    init.add_argument("--template-root", type=Path)
+    init.add_argument("--config", type=Path, default=default_config)
+    init.add_argument("--study-config", type=Path, default=Path(__file__).with_name("study.yaml"))
+    init.add_argument("--grid", type=Path, default=Path(__file__).with_name("comparison.yaml"))
+    init.add_argument("--out", type=Path, required=True)
+    for name in ("comparison-run", "comparison-select", "comparison-final", "comparison-report"):
+        command = commands.add_parser(name)
+        command.add_argument("--comparison", type=Path, required=True)
+        if name in {"comparison-run", "comparison-final"}:
+            command.add_argument("--device", default="cuda:0")
+        if name == "comparison-report":
+            command.add_argument("--out", type=Path, required=True)
+            command.add_argument("--pdf", action="store_true")
+    for name in ("train", "generate", "study-run", "study-final", "comparison-run", "comparison-final"):
+        commands.choices[name].add_argument("--deadline", help="Stop the worker at an ISO timestamp with timezone; exit 124")
     return root
 
 
-def main():
-    args = parser().parse_args()
+def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    args = parser().parse_args(argv)
+    if getattr(args, "deadline", None):
+        from budget import supervise, without_deadline
+        code = supervise([sys.executable, str(Path(__file__).resolve()), *without_deadline(argv)], args.deadline)
+        if code == 124:
+            print(json.dumps({"status": "deadline_or_interrupt", "resume": "Rerun with a future deadline; completed checkpoints and images are reused."}))
+        return code
     # Must be set before the first CUDA context for deterministic GEMM.
     os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
     if args.command == "prepare":
@@ -105,6 +131,22 @@ def main():
     elif args.command == "study-final":
         from study import run_final
         result = run_final(args.study, args.device)
+    elif args.command == "comparison-init":
+        from comparison import initialize_comparison, load_grid
+        from study import load_settings
+        plan = initialize_comparison(args.data, args.templates, args.out, load_config(args.config),
+                                     load_settings(args.study_config), load_grid(args.grid), args.template_root)
+        result = {"candidates": len(plan["candidates"]), "max_optimizer_steps": plan["max_optimizer_steps"], "sha256": plan["sha256"]}
+    elif args.command.startswith("comparison-"):
+        from comparison import run_comparison, select_comparison, final_comparison, report_comparison
+        if args.command == "comparison-run":
+            result = run_comparison(args.comparison, args.device)
+        elif args.command == "comparison-select":
+            result = select_comparison(args.comparison)
+        elif args.command == "comparison-final":
+            result = final_comparison(args.comparison, args.device)
+        else:
+            result = report_comparison(args.comparison, args.out, args.pdf)
     else:
         from reporting import build_report
         result = build_report(args.study, args.out, args.pdf)

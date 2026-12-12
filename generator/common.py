@@ -116,12 +116,15 @@ def load_config(path, seen=None):
     if parent:
         config = _merge(load_config(path.parent / parent, seen), config)
     config.setdefault("validation", {"seed": 137, "noise_samples": 2})
+    if isinstance(config.get("train"), dict):
+        for key, value in {"variant": "lora", "conv_rank": 4, "conv_alpha": 4}.items():
+            config["train"].setdefault(key, value)
     if set(config) != {"model", "caption", "train", "generation", "validation"}:
         raise ValueError("Config needs model, caption, train, generation, validation")
     expected = {
         "model": {"id", "revision", "local_files_only"},
         "train": {"seed", "rank", "alpha", "learning_rate", "batch_size", "max_steps",
-                  "checkpoint_every", "precision", "max_grad_norm"},
+                  "checkpoint_every", "precision", "max_grad_norm", "variant", "conv_rank", "conv_alpha"},
         "generation": {"seed", "prompt", "negative_prompt", "scheduler", "steps", "strength",
                        "guidance_scale", "lora_scale", "precision"},
         "validation": {"seed", "noise_samples"},
@@ -142,7 +145,9 @@ def load_config(path, seen=None):
             if isinstance(value, (int, float)) and (isinstance(value, bool) or not math.isfinite(value)):
                 raise ValueError(f"Invalid {group}.{key}")
     train, gen = config["train"], config["generation"]
-    for key in ("rank", "alpha", "batch_size", "max_steps", "checkpoint_every"):
+    if train["variant"] not in {"lora", "dora", "locon"}:
+        raise ValueError("train.variant must be lora, dora or locon")
+    for key in ("rank", "alpha", "conv_rank", "conv_alpha", "batch_size", "max_steps", "checkpoint_every"):
         if not isinstance(train[key], int) or train[key] < 1:
             raise ValueError(f"train.{key} must be a positive integer")
     if train["learning_rate"] <= 0 or train["max_grad_norm"] <= 0:

@@ -30,9 +30,16 @@ def load_components(path):
 
 def add_adapter(unet, settings):
     from peft import LoraConfig
+    variant = settings.get("variant", "lora")
+    if variant not in {"lora", "dora", "locon"}:
+        raise ValueError("Unsupported adapter variant")
+    convolutions = ["conv1", "conv2"] if variant == "locon" else []
     unet.requires_grad_(False)
     unet.add_adapter(LoraConfig(r=settings["rank"], lora_alpha=settings["alpha"],
-                                init_lora_weights="gaussian", target_modules=TARGETS))
+                                init_lora_weights="gaussian", target_modules=TARGETS + convolutions,
+                                use_dora=variant == "dora",
+                                rank_pattern={name: settings.get("conv_rank", 4) for name in convolutions},
+                                alpha_pattern={name: settings.get("conv_alpha", 4) for name in convolutions}))
     parameters = []
     for name, parameter in unet.named_parameters():
         if parameter.requires_grad:
@@ -117,6 +124,21 @@ def save_checkpoint(output, unet, optimizer, protocol, step, history, elapsed, d
     return destination
 
 
+def recover_checkpoint(output, protocol):
+    """Recover a committed checkpoint if interruption preceded the latest-pointer write."""
+    checkpoints = sorted((output / 'checkpoints').glob('step-*/checkpoint.json'))
+    if not checkpoints:
+        if (output / 'latest.json').exists():
+            raise ValueError('Checkpoint pointer exists but checkpoint files are missing')
+        return False  # Interrupted before the first checkpoint: restart from the fixed seed.
+    path = checkpoints[-1]
+    metadata = read_json(path)
+    if metadata['protocol_sha256'] != fingerprint(protocol) or sha256(path.parent / 'state.pt') != metadata['state_sha256']:
+        raise ValueError('Recovery checkpoint is corrupted or belongs to another protocol')
+    write_json(output / 'latest.json', {'checkpoint': str(path.parent.relative_to(output))})
+    return True
+
+
 def train(data, output, config, device_name="cuda:0", resume=False, stop_after=None, validation_data=None):
     import numpy as np
     import torch
@@ -153,8 +175,10 @@ def train(data, output, config, device_name="cuda:0", resume=False, stop_after=N
             return result
         if old and not resume:
             raise ValueError("Run exists; use --resume or a new output directory")
-        if resume and not (output / "latest.json").exists():
-            raise ValueError("No complete checkpoint to resume; use a new output directory")
+        if resume:
+            if old is None:
+                raise ValueError("No previous training protocol to resume")
+            resume = recover_checkpoint(output, protocol)
         seed = settings["seed"]
         random.seed(seed)
         np.random.seed(seed)
@@ -171,6 +195,9 @@ def train(data, output, config, device_name="cuda:0", resume=False, stop_after=N
         text_encoder.requires_grad_(False).eval().to(device, dtype=dtype)
         unet.to(device, dtype=dtype)
         parameters = add_adapter(unet, settings)
+        parameter_count = sum(parameter.numel() for parameter in parameters)
+        if device.type == "cuda":
+            torch.cuda.reset_peak_memory_stats(device)
         unet.train()
         optimizer = torch.optim.AdamW(parameters, lr=settings["learning_rate"],
                                       betas=(0.9, 0.999), weight_decay=0.01, eps=1e-8)
@@ -284,6 +311,8 @@ def train(data, output, config, device_name="cuda:0", resume=False, stop_after=N
         write_csv(output / "loss.csv", history, ["step", "loss", "seconds"])
         result = {"status": "complete", "step": step, "training_seconds":
                   previous_time + time.monotonic() - start,
+                  "trainable_parameters": parameter_count,
+                  "peak_cuda_memory_bytes": torch.cuda.max_memory_allocated(device) if device.type == "cuda" else None,
                   "adapter_sha256": sha256(adapter / "pytorch_lora_weights.safetensors"),
                   "protocol_sha256": fingerprint(protocol), "selection": selection}
         write_json(output / "trained.json", result)

@@ -13,6 +13,8 @@ REFERENCES = [
     "Rombach R. et al. High-Resolution Image Synthesis with Latent Diffusion Models. CVPR, 2022. https://arxiv.org/abs/2112.10752",
     "Hu E. J. et al. LoRA: Low-Rank Adaptation of Large Language Models. ICLR, 2022. https://arxiv.org/abs/2106.09685",
     "Song J., Meng C., Ermon S. Denoising Diffusion Implicit Models. ICLR, 2021. https://arxiv.org/abs/2010.02502",
+    "Liu S.-Y. et al. DoRA: Weight-Decomposed Low-Rank Adaptation. ICML, 2024. https://arxiv.org/abs/2402.09353",
+    "Yeh S.-Y. et al. Navigating Text-To-Image Customization: From LyCORIS Fine-Tuning to Model Evaluation. ICLR, 2024. https://openreview.net/forum?id=wfzXa8e783",
 ]
 
 
@@ -171,6 +173,7 @@ def build_report(root, output, pdf=False):
     config = read_json(root / "final/protocol.json")["config"]
     settings = plan["input"]["settings"]
     model = read_json(root / "execution.json")["base_model"]
+    variant = config['train'].get('variant', 'lora')
     write_json(output / "experiment_config.json", {"config": config, "study_settings": settings,
                                                    "base_model": model, "selection": selection})
     # Plot/PDF dependencies are imported only for this reporting command.
@@ -186,8 +189,11 @@ def build_report(root, output, pdf=False):
                 "Этот раздел оценивает качество генерации; пользу для детектора проверяет отдельный эксперимент H2."),
               h("Связанные работы и метод"),
               p("Используется Stable Diffusion 1.5 в режиме img2img. Латентная диффузия переносит обучение в пространство VAE [1, 2]. "
-                "LoRA обучает низкоранговые добавки к attention-проекциям UNet [3]. VAE, текстовый энкодер и исходные веса UNet заморожены. "
+                "LoRA обучает низкоранговые добавки к attention-проекциям UNet [3]. DoRA дополнительно обучает величину весов [5]. "
+                "Вариант LoCon в этом проекте добавляет LoRA к conv1/conv2 блоков ResNet UNet [6]. VAE, текстовый энкодер и исходные веса UNet заморожены. "
                 "Для сравнения C/D применён одинаковый DDIM-сэмплер [4]; в D включён адаптер."),
+              p(f"Вариант этого исследования: {variant}. Для LoCon ранг свёрток: {config['train'].get('conv_rank', 4)}. "
+                "Формула низкоранговой поправки ниже описывает LoRA; DoRA дополнительно нормирует направление и обучает величину весов."),
               image("method", "Добавление шума, функция потерь для SD 1.5 и низкоранговая поправка LoRA."),
               p("z0 - латентное представление реальной вырезки, epsilon - гауссов шум, c - общая текстовая подпись. "
                 "Матрицы A и B обучаются, W фиксирована. На генерации исходный шаблон задаёт геометрию, а strength определяет глубину его преобразования."),
@@ -217,8 +223,8 @@ def build_report(root, output, pdf=False):
                  ["DDIM steps / guidance / LoRA scale", f"{config['generation']['steps']} / {config['generation']['guidance_scale']} / {config['generation']['lora_scale']}"]]),
               p("Оптимизатор - AdamW с постоянной скоростью обучения, betas 0.9/0.999, weight decay 0.01, eps 1e-8; "
                 "без накопления градиентов. Последний батч эпохи может быть меньше. Rank, learning rate, batch и guidance "
-                "зафиксированы заранее как стартовые настройки для малого набора; их оптимальность не проверялась. "
-                "Подбор в этом исследовании охватывает число шагов и силу img2img. C/D - абляция включения LoRA при прочих равных."),
+                "заданы входной конфигурацией этого исследования. При запуске через comparison ранг и learning rate выбирает внешний короткий отбор. "
+                "Внутри этого study подбираются число шагов и сила img2img. C/D - включение выбранного адаптера при прочих равных."),
               p(f"Подпись обучения: {config['caption']}. Prompt: {config['generation']['prompt']}. "
                 f"Negative prompt: {config['generation']['negative_prompt']}. "
                 "Полная конфигурация и неизменная версия базовой модели сохранены в experiment_config.json."),
@@ -260,15 +266,18 @@ def build_report(root, output, pdf=False):
     write_json(output / "report_blocks.json", blocks)
     if pdf:
         write_pdf(blocks, output)
-    write_json(output / "report_provenance.json", {"study_sha256": plan["sha256"],
+    report_provenance(output, {"study_sha256": plan["sha256"],
                                                    "selection_sha256": selection["sha256"],
-                                                   "summary_sha256": sha256(output / "summary.json"),
-                                                   "artifacts": {str(p.relative_to(output)): sha256(p)
-                                                                 for p in sorted(output.rglob("*"))
-                                                                 if p.is_file() and p.name != "report_provenance.json"}})
+                                                   "summary_sha256": sha256(output / "summary.json")})
     return {"status": "complete", "markdown": str(output / "report.md"),
             "pdf": str(output / "report.pdf") if pdf else None, "final_generation_runs": summary["generation_runs"]}
 
 
 def load_prepared_count(root):
     return len(read_json(root / "data/full/manifest.json")["images"])
+
+
+def report_provenance(output, identity):
+    write_json(output / 'report_provenance.json', {**identity, 'artifacts': {
+        str(p.relative_to(output)): sha256(p) for p in sorted(output.rglob('*'))
+        if p.is_file() and p.name != 'report_provenance.json'}})

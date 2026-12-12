@@ -177,7 +177,7 @@ def run_development(root, device="cuda:0"):
         if trial["training_id"] not in trained:
             data = root / f"data/fold_{trial['fold']:02d}"
             train(data / "train", training_dir, candidate, device,
-                  resume=(training_dir / "latest.json").exists(), validation_data=data / "validation")
+                  resume=(training_dir / "protocol.json").exists(), validation_data=data / "validation")
             trained.add(trial["training_id"])
         candidate["generation"].update(strength=trial["strength"], seed=settings["development_seed"])
         directory = root / "trials" / trial["id"]
@@ -352,7 +352,7 @@ def run_final(root, device="cuda:0"):
     config["train"].update(max_steps=selection["training_steps"], seed=settings["final_training_seed"])
     config["generation"]["strength"] = selection["strength"]
     training_dir = root / "final/training"
-    train(root / "data/full", training_dir, config, device, resume=(training_dir / "latest.json").exists())
+    train(root / "data/full", training_dir, config, device, resume=(training_dir / "protocol.json").exists())
     write_json(root / "final/protocol.json", {"selection_sha256": selection["sha256"], "config": config,
                                               "generation_seeds": settings["final_generation_seeds"]})
     config["generation"]["seed"] = settings["final_generation_seeds"][0]
