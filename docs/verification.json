@@ -74,9 +74,9 @@
     "tests": {
       "compositor": 6,
       "detector": 4,
-      "generator": 25,
+      "generator": 26,
       "tools": 1,
-      "total_passed": 36,
+      "total_passed": 37,
       "failed": 0,
       "commands": [
         "python -m pytest compositor/tests -q",
@@ -84,7 +84,7 @@
         "python -m pytest generator/tests -q",
         "python -m pytest tools/tests -q"
       ],
-      "note": "Generator suite: 25 passed after adding single-observer blinded dev review and deduplication (47.09 seconds). Other suites retain prior passing checks on unchanged code. Browser verified navigation and persistence; download was not completed in the browser test."
+      "note": "Full generator suite: 25 passed after volunteer review changes; follow-up comparison suite: 6 passed after automatic continuation and deadline checks, including one new test. Unchanged compositor/detector/tools suites retain earlier checks."
     },
     "real_data": {
       "A": {
@@ -191,11 +191,11 @@
       "verification_rerun_after_adapter_changes": true
     },
     "require_complete_exit_code": 0,
-    "real_training_executed": false,
+    "real_training_executed": true,
     "real_h1_h2_executed": false,
     "role1_template_and_B_regeneration_executed": true,
     "limitations": [
-      "Real A100 training, generation quality and H1/H2 measurements are deferred by the user.",
+      "A100 pilot completed and full adapter comparison started; final H1/H2 measurements remain pending.",
       "Raw COCO export is unavailable; the complete prepared dataset bundle is available.",
       "Vehicle-level independence across splits is not proven."
     ],
@@ -254,7 +254,33 @@
       "exact_duplicate_expansion_checked": true,
       "incomplete_ratings_rejected": true,
       "browser_navigation_and_persistence_checked": true,
-      "browser_csv_download_completed": false
+      "browser_csv_download_completed": false,
+      "automatic_submission_selection_generation_checked": true,
+      "expired_deadline_does_not_start_generation_checked": true
+    },
+    "real_main_experiment_completed": false,
+    "gpu_pilot": {
+      "device": "NVIDIA A100-SXM4-80GB",
+      "torch": "2.8.0+cu128",
+      "steps_per_adapter": 50,
+      "generated_images_per_adapter": 8,
+      "variants": [
+        "lora",
+        "dora",
+        "locon"
+      ],
+      "median_step_seconds": [
+        0.24,
+        0.3252,
+        0.2663
+      ],
+      "median_image_seconds": [
+        0.622,
+        0.7627,
+        0.6061
+      ],
+      "exit_code": 0,
+      "not_final_experimental_results": true
     }
   }
 }

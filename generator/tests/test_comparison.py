@@ -99,6 +99,8 @@ def test_full_comparison_selects_on_dev_and_reports_all_methods(tmp_path, tiny_m
     if observers == 1:
         import zipfile
         from review import build, import_ratings
+        from await_review import capture_submission, run_worker
+        from types import SimpleNamespace
         from h1 import CRITERIA, RATING_FIELDS
         from common import write_csv
         review = tmp_path / 'volunteer'
@@ -116,7 +118,17 @@ def test_full_comparison_selects_on_dev_and_reports_all_methods(tmp_path, tiny_m
         with pytest.raises(ValueError, match='exactly'):
             import_ratings(root, review, ratings)
         write_csv(ratings, rows, RATING_FIELDS)
-        assert import_ratings(root, review, ratings)['evaluation'] == 'single_human_dev'
+        inbox = tmp_path / 'inbox'
+        inbox.mkdir()
+        write_csv(inbox / 'ratings.csv', rows[:-1], RATING_FIELDS)
+        with pytest.raises(ValueError, match='exactly'):
+            capture_submission(root, review, inbox)
+        write_csv(inbox / 'ratings.csv', rows, RATING_FIELDS)
+        assert run_worker(SimpleNamespace(comparison=root, review=review, inbox=inbox,
+            device='cpu', deadline=(datetime.now(timezone.utc)+timedelta(minutes=2)).isoformat(),
+            poll_seconds=.01)) == 0
+        assert (inbox / 'ACCEPTED.txt').exists() and (inbox / 'FINISHED.txt').exists()
+        assert read_json(inbox / 'processing_status.json')['status'] == 'complete'
         expected_winner = 'lora'  # All good: apply the declared tie break.
     selection = select_comparison(root)
     assert selection['winner'] == expected_winner
@@ -173,3 +185,13 @@ def test_resume_before_first_checkpoint_restarts_from_fixed_seed(tmp_path, tiny_
     second = load_file(interrupted / 'adapter/pytorch_lora_weights.safetensors')
     assert first.keys() == second.keys()
     assert all(torch.equal(first[k], second[k]) for k in first)
+
+
+def test_waiter_deadline_does_not_start_generation(tmp_path):
+    from await_review import run_worker
+    from types import SimpleNamespace
+    inbox = tmp_path / 'inbox'
+    args = SimpleNamespace(comparison=tmp_path / 'comparison', review=tmp_path / 'review',
+                           inbox=inbox, device='cpu', deadline='2000-01-01T00:00:00+00:00', poll_seconds=.01)
+    assert run_worker(args) == 124
+    assert read_json(inbox / 'processing_status.json')['status'] == 'deadline_reached'

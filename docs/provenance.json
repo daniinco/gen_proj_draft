@@ -24687,13 +24687,13 @@
     },
     {
       "path": "AGENTS.md",
-      "sha256": "8410ef7a262be3692236d79e88b2dbde5665e20a3f9e9c8229d2718a9f55bd43",
-      "bytes": 2353
+      "sha256": "93e9850a965a5beb678909ace02eb7fe83a0f45821080054a800225d64409bf3",
+      "bytes": 2415
     },
     {
       "path": "README.md",
-      "sha256": "219533b4e2d991a13718704621c3779ea1bd2eff59954f16c76fb8f7fa104959",
-      "bytes": 11479
+      "sha256": "8ef67fd56c125fc827b354fa3c5c39c0d223db0423ad52c2567c140ffd1466fc",
+      "bytes": 11623
     },
     {
       "path": "compositor/tests/conftest.py",
@@ -24722,13 +24722,13 @@
     },
     {
       "path": "docs/KNOWN_ISSUES.md",
-      "sha256": "4f2cdf70b2e0c8af8ba97f7d12137ed81b37d3a271a8a7fb863ec204557561f5",
-      "bytes": 5175
+      "sha256": "39c457a75487e3e9d1442dd41db3615d3b91927400d19a0a8108dff9156a2f9a",
+      "bytes": 5217
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "63bf593d382940ad61a1d7386ae70174b0802bf7ad521ebba1aa76c48d572d0e",
-      "bytes": 2615
+      "sha256": "71dcb44a2f5738b8269c3f2185bd239255abac6cd30038e1379f11f2c9cfcfbc",
+      "bytes": 2944
     },
     {
       "path": "docs/annotation_corrections.json",
@@ -24747,8 +24747,13 @@
     },
     {
       "path": "generator/COMPARISON.md",
-      "sha256": "fc23e3a87cb02d81b32d65a7a45aa358d6a341b87c95131fdf9165f048a0aaf5",
-      "bytes": 14181
+      "sha256": "c327761b92c2bd4c031327b56edbc5ae6f1eefc636ad193e52afccfbe04ba062",
+      "bytes": 15708
+    },
+    {
+      "path": "generator/await_review.py",
+      "sha256": "b309fa0f10d9c87c04654753befee22b8e37d78e68a38852a66a14b540d7a632",
+      "bytes": 7186
     },
     {
       "path": "generator/budget.py",
@@ -24802,8 +24807,8 @@
     },
     {
       "path": "generator/tests/test_comparison.py",
-      "sha256": "08803f4c61606d16fcf1ffcbf188f40a27977607e27a6b94b97611b15d0855ca",
-      "bytes": 9089
+      "sha256": "c232765adf6d720eac3a957dbc2a34f955cb3c23d5fd85b166567f0bb90c30ed",
+      "bytes": 10288
     },
     {
       "path": "generator/tests/test_handoff.py",
