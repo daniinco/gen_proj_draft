@@ -196,9 +196,9 @@
       "bytes": 9072,
       "sha256": "5bbcb73740d902a68c7f5f6742c1fa4ba76bdde9938b4f9666db11485e6a2929",
       "status": "adapted",
-      "assembled_sha256": "84ecbf1760523d76031677fc2fa15f95fdc8dd8c4ce3cd7818534dd0b0b692f7",
+      "assembled_sha256": "888c9bf9de6a8b1e6b155ff0a5db8cacc1f49b721abd4d0faf78bc8c07b003d4",
       "adaptation": "Extended existing generator for LoRA/DoRA/LoCon comparison, staged parameter selection and deadline-safe restart; see generator/COMPARISON.md. Original SHA-256 retained.",
-      "assembled_bytes": 9821
+      "assembled_bytes": 10104
     },
     {
       "source": "final_project/generator/config.yaml",
@@ -207,9 +207,9 @@
       "bytes": 643,
       "sha256": "9d9f3234c716ec32c6b84fca7492a5bd1e6e4354ca8f66e73b024b420b8c038e",
       "status": "adapted",
-      "assembled_sha256": "6bf959f5f8b2f37a02bb47bcc73e232549fb8150674198c8083a95d15fcf217c",
+      "assembled_sha256": "7d570a84ed3656d82932365e74e3c74e9f9ee24d72d1e28b9b36f1f3b1f2be27",
       "adaptation": "Extended existing generator for LoRA/DoRA/LoCon comparison, staged parameter selection and deadline-safe restart; see generator/COMPARISON.md. Original SHA-256 retained.",
-      "assembled_bytes": 820
+      "assembled_bytes": 927
     },
     {
       "source": "final_project/generator/data.py",
@@ -229,9 +229,9 @@
       "bytes": 9751,
       "sha256": "6284f5b1678608055722a030cb48761bf9d75f4affb25376dff5459a6b6d7b1c",
       "status": "adapted",
-      "assembled_sha256": "a6b47299cf9727dd8b0d737093c4c77f4f5566fd76d06f60d28cfc4255bbb23e",
+      "assembled_sha256": "60cbb07073cfa58056e582fa5d686de9d04ddffeb456e0051ceab8d72b91d714",
       "adaptation": "Integrated and repaired for the current runnable pipeline; see docs/INTEGRATION.md and docs/KNOWN_ISSUES.md. Original SHA-256 retained.",
-      "assembled_bytes": 10023
+      "assembled_bytes": 10987
     },
     {
       "source": "final_project/generator/h1.py",
@@ -297,8 +297,8 @@
       "bytes": 6446,
       "sha256": "b3a1f20d56d7001ae96f0299505ede4ba14bb1a4c1fc37e081c629ebb294c531",
       "status": "adapted",
-      "assembled_sha256": "670f0d13ee807917c023e15f4589618867ffd6777a9caa2f81a3487cad5c674d",
-      "assembled_bytes": 7861,
+      "assembled_sha256": "44c93cd60ee80d4325024d7487400cf4822f4d61c400ef6992c2a8f2e182e0ed",
+      "assembled_bytes": 8603,
       "adaptation": "Extended existing generator for LoRA/DoRA/LoCon comparison, staged parameter selection and deadline-safe restart; see generator/COMPARISON.md. Original SHA-256 retained."
     },
     {
@@ -24722,8 +24722,8 @@
     },
     {
       "path": "docs/KNOWN_ISSUES.md",
-      "sha256": "39c457a75487e3e9d1442dd41db3615d3b91927400d19a0a8108dff9156a2f9a",
-      "bytes": 5217
+      "sha256": "77f042e5fc6a9f63abb6529ade400ce09f7e383dd4ffbd3615e820170b9638dc",
+      "bytes": 5773
     },
     {
       "path": "docs/STATUS.md",
@@ -24747,8 +24747,8 @@
     },
     {
       "path": "generator/COMPARISON.md",
-      "sha256": "c327761b92c2bd4c031327b56edbc5ae6f1eefc636ad193e52afccfbe04ba062",
-      "bytes": 15708
+      "sha256": "7857003c7753249d84fc6484f570e1cdaf47d219a2d822c22934a02ed18768ce",
+      "bytes": 16501
     },
     {
       "path": "generator/await_review.py",

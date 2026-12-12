@@ -116,6 +116,8 @@ def load_config(path, seen=None):
     if parent:
         config = _merge(load_config(path.parent / parent, seen), config)
     config.setdefault("validation", {"seed": 137, "noise_samples": 2})
+    if isinstance(config.get('generation'), dict):
+        config['generation'].setdefault('safety_checker', 'replace')
     if isinstance(config.get("train"), dict):
         for key, value in {"variant": "lora", "conv_rank": 4, "conv_alpha": 4}.items():
             config["train"].setdefault(key, value)
@@ -126,7 +128,7 @@ def load_config(path, seen=None):
         "train": {"seed", "rank", "alpha", "learning_rate", "batch_size", "max_steps",
                   "checkpoint_every", "precision", "max_grad_norm", "variant", "conv_rank", "conv_alpha"},
         "generation": {"seed", "prompt", "negative_prompt", "scheduler", "steps", "strength",
-                       "guidance_scale", "lora_scale", "precision"},
+                       "guidance_scale", "lora_scale", "precision", "safety_checker"},
         "validation": {"seed", "noise_samples"},
     }
     for group, fields in expected.items():
@@ -145,6 +147,8 @@ def load_config(path, seen=None):
             if isinstance(value, (int, float)) and (isinstance(value, bool) or not math.isfinite(value)):
                 raise ValueError(f"Invalid {group}.{key}")
     train, gen = config["train"], config["generation"]
+    if gen['safety_checker'] not in {'replace', 'flag_only'}:
+        raise ValueError('generation.safety_checker must be replace or flag_only')
     if train["variant"] not in {"lora", "dora", "locon"}:
         raise ValueError("train.variant must be lora, dora or locon")
     for key in ("rank", "alpha", "conv_rank", "conv_alpha", "batch_size", "max_steps", "checkpoint_every"):

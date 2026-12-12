@@ -16,7 +16,7 @@ from PIL import UnidentifiedImageError
 
 from common import load_config, read_json, sha256
 from data import prepare
-from generation import generate, load_pipeline
+from generation import configure_safety_checker, generate, load_pipeline
 from training import add_adapter, train
 from test_workflow import crops_fixture, templates_fixture
 
@@ -66,6 +66,23 @@ def test_only_adapter_parameters_are_trainable(tiny_model):
     add_adapter(unet, {"rank": 2, "alpha": 4})
     assert all("lora_" in name for name, parameter in unet.named_parameters() if parameter.requires_grad)
     assert any(not p.requires_grad for p in unet.parameters())
+
+
+@pytest.mark.parametrize('array_type', ['torch', 'numpy'])
+def test_flag_only_keeps_pixels_and_reports_classifier_flags(array_type):
+    import numpy as np
+    class FakePipeline:
+        def run_safety_checker(self, image, device, dtype):
+            image[...] = 0
+            return image, [True]
+    pipeline = FakePipeline()
+    configure_safety_checker(pipeline, 'flag_only')
+    original = torch.ones((1, 3, 8, 8)) if array_type == 'torch' else np.ones((1, 8, 8, 3))
+    result, normalization_flags = pipeline.run_safety_checker(original, 'cpu', None)
+    assert result is original
+    assert bool((result == 1).all())
+    assert normalization_flags is None
+    assert pipeline._last_safety_flags == [True]
 
 
 @pytest.mark.parametrize("variant", ["lora", "dora", "locon"])

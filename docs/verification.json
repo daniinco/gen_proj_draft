@@ -74,9 +74,9 @@
     "tests": {
       "compositor": 6,
       "detector": 4,
-      "generator": 26,
+      "generator": 28,
       "tools": 1,
-      "total_passed": 37,
+      "total_passed": 39,
       "failed": 0,
       "commands": [
         "python -m pytest compositor/tests -q",
@@ -84,7 +84,7 @@
         "python -m pytest generator/tests -q",
         "python -m pytest tools/tests -q"
       ],
-      "note": "Full generator suite: 25 passed after volunteer review changes; follow-up comparison suite: 6 passed after automatic continuation and deadline checks, including one new test. Unchanged compositor/detector/tools suites retain earlier checks."
+      "note": "Full generator suite: 28 passed after flag-only generation fix and automatic continuation. Unchanged compositor/detector/tools suites retain earlier checks."
     },
     "real_data": {
       "A": {
@@ -281,6 +281,15 @@
       ],
       "exit_code": 0,
       "not_final_experimental_results": true
+    },
+    "generation_safety_policy": {
+      "policy": "flag_only",
+      "native_classifier_retained": true,
+      "pixel_preservation_and_flags_tested": [
+        "torch",
+        "numpy"
+      ],
+      "real_gpu_regeneration_checked": false
     }
   }
 }

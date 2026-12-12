@@ -37,12 +37,31 @@ def adapter_metadata(directory, reference):
     return metadata
 
 
-def load_pipeline(model_path, device, dtype, adapter=None, scale=1.0):
+def configure_safety_checker(pipeline, policy):
+    if policy == 'replace':
+        return
+    if policy != 'flag_only':
+        raise ValueError('Unknown safety checker policy')
+    original = pipeline.run_safety_checker
+
+    def flag_only(image, device, dtype):
+        # The stock checker can zero its input in place. Keep the original pixels.
+        checked = image.clone() if hasattr(image, 'clone') else image.copy()
+        _, flags = original(checked, device, dtype)
+        pipeline._last_safety_flags = flags
+        # None makes Diffusers denormalize every original image normally.
+        return image, None
+
+    pipeline.run_safety_checker = flag_only
+
+
+def load_pipeline(model_path, device, dtype, adapter=None, scale=1.0, safety_checker='replace'):
     from diffusers import DDIMScheduler, StableDiffusionImg2ImgPipeline
     pipeline = StableDiffusionImg2ImgPipeline.from_pretrained(
         model_path, torch_dtype=dtype, local_files_only=True, use_safetensors=True,
     )
     pipeline.scheduler = DDIMScheduler.from_config(pipeline.scheduler.config)
+    configure_safety_checker(pipeline, safety_checker)
     if adapter is not None:
         pipeline.load_lora_weights(str(adapter), adapter_name="plates")
         pipeline.set_adapters("plates", adapter_weights=scale)
@@ -128,7 +147,7 @@ def generate(manifest, output, config, pool, modes, adapter=None, template_root=
             complete = {row["template_id"]: row for row in verified_records(directory, mode_protocol)}
             pending = [row for row in selected if row["template_id"] not in complete]
             pipeline = load_pipeline(model_path, device, dtype, adapter if mode == "D" else None,
-                                     settings["lora_scale"]) if pending else None
+                                     settings["lora_scale"], settings.get('safety_checker', 'replace')) if pending else None
             try:
                 for template in pending:
                     image_id = template["template_id"]
@@ -155,9 +174,11 @@ def generate(manifest, output, config, pool, modes, adapter=None, template_root=
                         image.convert("RGB").save(buffer, format="PNG")
                         destination = directory / f"{image_id}.png"
                         atomic_bytes(destination, buffer.getvalue())
-                        flags = generated.nsfw_content_detected
+                        flags = (pipeline._last_safety_flags if settings.get('safety_checker') == 'flag_only'
+                                 else generated.nsfw_content_detected)
                         record.update(status="complete", output_sha256=sha256(destination),
-                                      safety_flagged=bool(flags and flags[0]), seconds=time.monotonic() - started)
+                                      safety_flagged=None if flags is None else bool(flags[0]),
+                                      seconds=time.monotonic() - started)
                         record["record_sha256"] = fingerprint(record)
                         write_json(directory / "records" / f"{image_id}.json", record)
                         complete[image_id] = record

@@ -20,6 +20,7 @@ validation:
   seed: 137
   noise_samples: 2
 generation:
+  safety_checker: flag_only  # Keep classifier flags, preserve plate images instead of black replacements.
   seed: 42
   prompt: a close-up photograph of a Russian license plate
   negative_prompt: deformed plate, extra plates, watermark, large visual artifacts
