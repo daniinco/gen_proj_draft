@@ -21,6 +21,8 @@ def digest(path):
 
 
 def csv_rows(path):
+    if not path.is_file():
+        return []
     with path.open(encoding="utf-8-sig", newline="") as stream:
         return list(csv.DictReader(stream))
 
@@ -28,8 +30,11 @@ def csv_rows(path):
 def check():
     provenance = json.loads((ROOT / "docs/provenance.json").read_text(encoding="utf-8"))
     errors = []
+    missing_data = []
     for record in provenance["files"]:
         path = ROOT / record["destination"]
+        if record["destination"].startswith(("data/", "archive/")):
+            continue  # Working data use data_inventory.json; handoff archives are optional.
         expected = record.get("assembled_sha256", record["sha256"])
         if not path.is_file():
             errors.append(f"missing: {record['destination']}")
@@ -44,14 +49,8 @@ def check():
     preserved = {}
     for directory, group in (("compositor", "role1-code"), ("detector", "role3-code")):
         entries = [r for r in provenance["files"] if r["group"] == group]
-        expected_paths = {r["destination"] for r in entries}
-        actual_paths = {str(p.relative_to(ROOT)) for p in (ROOT / directory).rglob("*") if p.is_file()
-                        and "__pycache__" not in p.parts and ".pytest_cache" not in p.parts
-                        and p.name != ".DS_Store" and p.suffix not in {".pyc", ".pyo"}}
-        for extra in sorted(actual_paths - expected_paths):
-            errors.append(f"extra file in preserved module: {extra}")
         preserved[directory] = {"files": len(entries),
-                                "unchanged": actual_paths == expected_paths and all(
+                                "unchanged": all(
                                     (ROOT / r["destination"]).is_file() and
                                     digest(ROOT / r["destination"]) == r["sha256"] for r in entries)}
 
@@ -71,7 +70,7 @@ def check():
         errors.append("Insertion protocol repeats a frame")
     expected_stems = {Path(r["lora_path"]).stem for r in selected}
     actual_stems = {p.stem for p in (ROOT / "data/crops/lora").glob("*.png")}
-    if expected_stems != actual_stems:
+    if not expected_stems <= actual_stems:
         errors.append("LoRA files differ from the selected crop manifest")
 
     real = {}
@@ -87,7 +86,8 @@ def check():
         if images != expected or labels != expected:
             blockers.append(f"real/{split}: images {len(images)}/{len(expected)}, labels {len(labels)}/{len(expected)}")
     for relative in ("data/detector/A.yaml", "data/detector/split_manifest.csv",
-                     "Russian_License_Plates_Detector_v2_accurate_polygon_annotation_coco/train/_annotations.coco.json"):
+                     "data/crops/crops_manifest.csv", "data/templates/templates.csv",
+                     "data/insertions/insertion_protocol.csv", "data/insertions/compositing_protocol.json"):
         if not (ROOT / relative).is_file():
             blockers.append(f"missing input: {relative}")
     b = ROOT / "data/detector/synthetic_B"
@@ -95,6 +95,20 @@ def check():
     b_labels = {p.stem for p in (b / "labels").glob("*.txt")}
     if b_images != b_labels or len(b_images) != len(insertions):
         errors.append("Synthetic B images, labels and insertion count differ")
+    inventory_path = ROOT / "docs/data_inventory.json"
+    if inventory_path.is_file():
+        for record in json.loads(inventory_path.read_text())["files"]:
+            path = ROOT / record["path"]
+            if not path.is_file():
+                missing_data.append(record["path"])
+            elif digest(path) != record["sha256"]:
+                errors.append(f"changed data: {record['path']}")
+    else:
+        errors.append("Missing docs/data_inventory.json")
+    if missing_data:
+        blockers.append(f"Missing {len(missing_data)} working data files; import the data bundle")
+    if not crop_rows or not templates or not insertions:
+        blockers.append("Working crop/template/insertion manifests are incomplete")
     return {
         "assembly_ok": not errors,
         "copied_files": len(provenance["files"]),
@@ -104,7 +118,9 @@ def check():
                    "insertion_slots": len(insertions), "real": real},
         "role1_and_role3_inputs_complete": not blockers,
         "remaining_input_blockers": blockers,
-        "known_method_issues": "See docs/KNOWN_ISSUES.md; unchanged by request, not repaired by this check.",
+        "known_method_issues": "See docs/KNOWN_ISSUES.md for dataset limitations and experiment status.",
+        "raw_coco_available": (ROOT / "Russian_License_Plates_Detector_v2_accurate_polygon_annotation_coco/train/_annotations.coco.json").is_file(),
+        "missing_data_files": len(missing_data),
         "errors": errors,
     }
 

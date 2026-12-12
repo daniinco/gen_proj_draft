@@ -1,0 +1,20 @@
+[
+  {
+    "frame_id": "5bfa452e0c402f57b1c2c7811548c97eed4dc70e0a250744fc6d2bc9aa980879",
+    "split": "train",
+    "original_label_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "corrected_label_sha256": "055d6634642474bda3c917818578e2b88cc3a725100600ab3681cac88af75444",
+    "bbox_xyxy": [
+      24,
+      13,
+      123,
+      43
+    ],
+    "image_size": [
+      174,
+      63
+    ],
+    "reason": "Visible plate had an empty YOLO label; inspected original and contrast-enhanced preview. Original image unchanged.",
+    "reviewer": "assistant_visual_audit_2026-12-12"
+  }
+]

@@ -113,7 +113,7 @@ def write_markdown(blocks, output):
     atomic_bytes(output / "report.md", ("\n\n".join(pieces) + "\n").encode())
 
 
-def write_pdf(blocks, output):
+def write_pdf(blocks, output, title="Генерация российских номеров: эксперимент участника 2"):
     from matplotlib import font_manager
     from reportlab.lib import colors
     from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
@@ -133,7 +133,7 @@ def write_pdf(blocks, output):
     small = ParagraphStyle("CellRu", parent=body, fontSize=8, leading=11, spaceAfter=0)
     document = SimpleDocTemplate(str(output / "report.pdf"), pagesize=(595.28, 841.89),
                                  rightMargin=42, leftMargin=42, topMargin=36, bottomMargin=38,
-                                 title="Генерация российских номеров: эксперимент участника 2")
+                                 title=title)
     flow = []
     for block in blocks:
         if block["kind"] in {"heading", "text"}:
@@ -257,11 +257,15 @@ def build_report(root, output, pdf=False):
                 "участник 3 оценивает детектор и H2. Имена, фактический вклад людей и благодарности оформляются в общем отчёте."),
               {"kind": "references", "items": [f"[{i}] {reference}" for i, reference in enumerate(REFERENCES, 1)]}]
     write_markdown(blocks, output)
+    write_json(output / "report_blocks.json", blocks)
     if pdf:
         write_pdf(blocks, output)
     write_json(output / "report_provenance.json", {"study_sha256": plan["sha256"],
                                                    "selection_sha256": selection["sha256"],
-                                                   "summary_sha256": sha256(output / "summary.json")})
+                                                   "summary_sha256": sha256(output / "summary.json"),
+                                                   "artifacts": {str(p.relative_to(output)): sha256(p)
+                                                                 for p in sorted(output.rglob("*"))
+                                                                 if p.is_file() and p.name != "report_provenance.json"}})
     return {"status": "complete", "markdown": str(output / "report.md"),
             "pdf": str(output / "report.pdf") if pdf else None, "final_generation_runs": summary["generation_runs"]}
 

@@ -55,6 +55,11 @@ def train(YOLO, torch, version, config, args, data, mode, seed):
     run = args.out / "train" / mode / str(seed)
     run.mkdir(parents=True, exist_ok=True)
     if (run / "trained.json").exists():
+        completed = read_json(run / "trained.json")
+        if completed["inventory_sha256"] != read_json(data / "manifest.json")["inventory_sha256"] or (
+            sha256(run / "weights/best.pt") != completed["checkpoint_sha256"]
+        ):
+            raise ValueError(f"Completed run {mode}/{seed} has changed data or weights")
         print(f"Already trained: {mode}/{seed}")
         return
     lock = run / ".training"
@@ -98,7 +103,7 @@ def train(YOLO, torch, version, config, args, data, mode, seed):
             "checkpoint_sha256": sha256(best),
             "torch": torch.__version__, "ultralytics": version,
             "platform": platform.platform(), "device": str(model.trainer.device),
-            "hardware": (torch.cuda.get_device_name(0) if model.trainer.device.type == "cuda"
+            "hardware": (torch.cuda.get_device_name(model.trainer.device) if model.trainer.device.type == "cuda"
                          else platform.machine()),
             "inventory_sha256": read_json(data / "manifest.json")["inventory_sha256"],
         })
@@ -113,14 +118,18 @@ def evaluate(YOLO, config, args, data, mode, seed):
         raise ValueError(f"{mode}/{seed}: train stage has not finished")
     target = args.out / "evaluation" / mode / str(seed)
     target.mkdir(parents=True, exist_ok=True)
-    if (target / "metrics.json").exists():
-        print(f"Already evaluated: {mode}/{seed}")
-        return
     info = read_json(info_path)
     manifest = read_json(data / "manifest.json")
     weights = run / "weights" / "best.pt"
     if info["inventory_sha256"] != manifest["inventory_sha256"] or sha256(weights) != info["checkpoint_sha256"]:
         raise ValueError(f"{mode}/{seed}: prepared dataset or checkpoint was replaced")
+    if (target / "metrics.json").exists():
+        previous = read_json(target / "metrics.json")
+        if (previous.get("checkpoint_sha256") != info["checkpoint_sha256"] or
+                previous.get("inventory_sha256") != manifest["inventory_sha256"]):
+            raise ValueError(f"{mode}/{seed}: saved evaluation does not match this run")
+        print(f"Already evaluated: {mode}/{seed}")
+        return
     model = YOLO(str(weights), task="detect")
     options = dict(device=args.device, imgsz=config["imgsz"], batch=config["batch"],
                    conf=0.001, iou=0.7, max_det=100, half=False)
@@ -141,6 +150,8 @@ def evaluate(YOLO, config, args, data, mode, seed):
         "mode": mode, "seed": seed, "unique_train": manifest["unique_train"],
         "optimizer_steps": info["optimizer_steps"], "test_images": len(predictions),
         "test_sha256": manifest["test_sha256"], "threshold": threshold,
+        "checkpoint_sha256": info["checkpoint_sha256"],
+        "inventory_sha256": manifest["inventory_sha256"],
         "ap50_95": float(ap.box.map), "ap50": float(ap.box.map50),
         **metrics, "training_seconds": info["training_seconds"],
     })

@@ -3,7 +3,7 @@ seed: 42
 plate_width: 512
 plate_height: 128
 
-# Paths relative to the project root (CV/final_project/).
+# Paths relative to the united project root.
 coco_root: Russian_License_Plates_Detector_v2_accurate_polygon_annotation_coco
 detector_data: data/detector
 manifest: data/detector/split_manifest.csv
@@ -18,7 +18,7 @@ min_plate_height_px: 40
 min_aspect: 2.8
 max_aspect: 5.8
 # Soft floor: among plates with height >= min_plate_height_px we still keep
-# the sharpest ones first. 12 keeps ~200+ usable crops on this dataset.
+# the sharpest ones first. 12 is a prefilter; the hash-bound visual review selects the final crops.
 min_laplacian_var: 12.0
 max_lora_crops: 250
 

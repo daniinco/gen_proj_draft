@@ -5,6 +5,8 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
+import json
 import random
 import sys
 from pathlib import Path
@@ -26,6 +28,53 @@ from utils import (
     write_json,
     yolo_box_from_quad,
 )
+
+
+def freeze_compositing(protocol: list[dict], config: dict) -> str:
+    """Use exactly the same backgrounds, geometry, templates and compositor for B/C/D."""
+    root = config["detector_data"]
+    with config["manifest"].open(newline="", encoding="utf-8") as stream:
+        splits = {row["frame_id"]: row["split"] for row in csv.DictReader(stream)}
+    with (config["templates_dir"] / "templates.csv").open(newline="", encoding="utf-8") as stream:
+        templates = {row["template_id"]: row for row in csv.DictReader(stream) if row["pool"] == "train"}
+    if len(protocol) != config["n_insertions"] or len({r["frame_id"] for r in protocol}) != len(protocol):
+        raise ValueError("Insertion count or unique background count differs from the frozen design")
+    if {r["template_id"] for r in protocol} != set(templates) or len(templates) != len(protocol):
+        raise ValueError("Insertion slots must match the complete train template pool")
+    inputs = []
+    for row in protocol:
+        frame_id = row["frame_id"]
+        if splits.get(frame_id) != "train":
+            raise ValueError("An insertion background is outside train")
+        background = root / "real/images/train" / f"{frame_id}.jpg"
+        label = root / "real/labels/train" / f"{frame_id}.txt"
+        digest = sha256_file(background)
+        if digest != frame_id:
+            raise ValueError("A source frame differs from its fixed SHA-256 ID")
+        template = config["templates_dir"] / templates[row["template_id"]]["path"]
+        if row["template_path"] != templates[row["template_id"]]["path"]:
+            raise ValueError("Insertion template path changed")
+        quad = quad_from_row(row)
+        width, height = int(row["image_width"]), int(row["image_height"])
+        if not np.isfinite(quad).all() or not cv2.isContourConvex(quad) or cv2.contourArea(quad) <= 0:
+            raise ValueError("Invalid insertion quadrilateral")
+        if (quad[:, 0].min() < -1 or quad[:, 1].min() < -1 or
+                quad[:, 0].max() > width or quad[:, 1].max() > height):
+            raise ValueError("Insertion is outside the source frame")
+        inputs.append({"frame_id": frame_id, "background_sha256": digest,
+                       "label_sha256": sha256_file(label), "template_id": row["template_id"],
+                       "template_sha256": sha256_file(template)})
+    value = {"schema": 1, "slots": [{key: str(value) for key, value in row.items()} for row in protocol], "inputs": inputs,
+             "settings": {key: config[key] for key in ("plate_width", "plate_height", "feather_px", "brightness_match")},
+             "implementation": {name: sha256_file(Path(__file__).with_name(name))
+                                for name in ("utils.py", "insert_plates.py")}}
+    digest = hashlib.sha256(json.dumps(value, sort_keys=True).encode()).hexdigest()
+    value["sha256"] = digest
+    path = config["insertions_dir"] / "compositing_protocol.json"
+    if path.exists() and json.loads(path.read_text()) != value:
+        raise ValueError("Compositing inputs changed. Start a new B/C/D data version together.")
+    write_json(path, value)
+    return digest
 
 
 def load_crop_rows(path: Path) -> list[dict]:
@@ -82,6 +131,8 @@ def select_insertions(crop_rows: list[dict], templates: list[dict], config: dict
         for row in leftover:
             if len(unique) >= config["n_insertions"]:
                 break
+            if row["frame_id"] in seen_frames:
+                continue
             seen_frames.add(row["frame_id"])
             unique.append(row)
     if len(unique) < config["n_insertions"]:
@@ -228,6 +279,7 @@ def render_frames(
             "output_image": str(out_image.relative_to(synth_root.parent)),
             "output_label": str(out_label.relative_to(synth_root.parent)),
             "output_sha256": sha256_file(out_image),
+            "output_label_sha256": sha256_file(out_label),
         })
 
     write_csv(synth_root / "insertions.csv", rows)
@@ -239,10 +291,16 @@ def export_mode(
     detector_root = config["detector_data"]
     synth_root = detector_root / f"synthetic_{mode}"
     yaml_name = detector_root / f"{mode}.yaml"
+    common_sha256 = freeze_compositing(protocol, config)
     with TemporaryDirectory(dir=detector_root) as scratch:
         stage = Path(scratch) / synth_root.name
         previous = Path(scratch) / "previous"
         render_frames(mode, protocol, plate_lookup, config, stage)
+        generation = (json.loads((config["insertions_dir"] / "generation_protocol.json").read_text())
+                      if mode != "B" else None)
+        write_json(stage / "protocol.json", {"mode": mode, "compositing_sha256": common_sha256,
+                                             "generation": generation,
+                                             "plate_sha256": {key: sha256_file(path) for key, path in sorted(plate_lookup.items())}})
         staged_yaml = Path(scratch) / yaml_name.name
         write_mode_yaml(staged_yaml, "real/images/train", f"{synth_root.name}/images")
         if synth_root.exists():
@@ -259,8 +317,8 @@ def export_mode(
     return {
         "mode": mode,
         "frames": len(protocol),
-        "yaml": str(yaml_name.relative_to(project_root())),
-        "synthetic_dir": str(synth_root.relative_to(project_root())),
+        "yaml": str(yaml_name),
+        "synthetic_dir": str(synth_root),
     }
 
 
@@ -295,17 +353,40 @@ def plate_sources_for_mode(mode: str, protocol: list[dict], config: dict, genera
         }
     if generations is None:
         raise ValueError(f"Mode {mode} requires --generations directory from Role 2")
+    generation_protocol = json.loads((generations / "protocol.json").read_text())
+    expected = {row["template_id"] for row in protocol}
+    if generation_protocol["mode"] != mode or {r["template_id"] for r in generation_protocol["templates"]} != expected:
+        raise ValueError("Generation mode or train template IDs differ from insertion slots")
+    if any(row["pool"] != "train" for row in generation_protocol["templates"]):
+        raise ValueError("Only production train generations can be inserted")
+    pair = {key: generation_protocol[key] for key in ("parent_sha256", "base_model", "generation")}
+    pair_path = config["insertions_dir"] / "generation_protocol.json"
+    if pair_path.exists() and json.loads(pair_path.read_text()) != pair:
+        raise ValueError("C and D must share generation settings and base model")
+    source_templates = {row["template_id"]: row for row in generation_protocol["templates"]}
     lookup = {}
     for item in protocol:
         template_id = item["template_id"]
-        matches = list(generations.glob(f"{template_id}.*"))
-        if not matches:
-            matches = list(generations.glob(f"*{template_id}*.*"))
-        if not matches:
+        path = generations / f"{template_id}.png"
+        if not path.is_file():
             raise FileNotFoundError(
                 f"{mode}: missing generation for template {template_id} in {generations}"
             )
-        lookup[template_id] = matches[0]
+        record = json.loads((generations / "records" / f"{template_id}.json").read_text())
+        protocol_digest = hashlib.sha256(json.dumps(generation_protocol, sort_keys=True,
+                                         ensure_ascii=False, allow_nan=False).encode()).hexdigest()
+        if record["protocol_sha256"] != protocol_digest or record["template_id"] != template_id or record["mode"] != mode:
+            raise ValueError("Generation record does not match its protocol")
+        original = config["templates_dir"] / item["template_path"]
+        if source_templates[template_id]["sha256"] != sha256_file(original):
+            raise ValueError("Generation used a different template version")
+        if record["status"] != "complete" or record["output_sha256"] != sha256_file(path):
+            raise ValueError("Generated plate is incomplete or changed")
+        plate = cv2.imread(str(path))
+        if plate is None or plate.shape[:2] != (config["plate_height"], config["plate_width"]):
+            raise ValueError("Generated plate has the wrong size")
+        lookup[template_id] = path
+    write_json(pair_path, pair)
     return lookup
 
 

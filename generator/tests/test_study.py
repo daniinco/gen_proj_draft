@@ -1,5 +1,6 @@
 """Synthetic end-to-end evidence fixtures; never project experiment results."""
 import shutil
+from pathlib import Path
 
 import pytest
 import torch
@@ -128,6 +129,40 @@ def test_complete_study_locks_selection_and_builds_pdf(tmp_path, tiny_model):
     assert len(pdf.pages) >= 3
     assert (output / "figures/method.png").exists()
     assert "2099" not in text
+    # The team report requires every declared mode/seed. Synthetic H2 values
+    # below are test fixtures and are never exported as project measurements.
+    import hashlib
+    import importlib.util
+    import json
+    spec = importlib.util.spec_from_file_location("team_report", Path(__file__).resolve().parents[2] / "tools/build_report.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    detector = tmp_path / "detector-fixture"
+    with pytest.raises(FileNotFoundError):
+        module.build(output, detector, tmp_path / "team-report", ["TEST FIXTURE"], [42, 137])
+    detector.mkdir()
+    (detector / "protocol.json").write_text(json.dumps(dict(model="test-fixture", imgsz=32, batch=1, epochs=1, samples_per_epoch=2, lr0=.001, small_area=.01)))
+    for mode in "ABCD":
+        for seed in [42, 137]:
+            directory = detector / "train" / mode / str(seed)
+            (directory / "weights").mkdir(parents=True)
+            (directory / "weights/best.pt").write_bytes(b"SYNTHETIC TEST CHECKPOINT")
+            (directory / "trained.json").write_text(json.dumps({"checkpoint_sha256": hashlib.sha256(b"SYNTHETIC TEST CHECKPOINT").hexdigest(), "inventory_sha256": "fixture", "optimizer_steps": 2}))
+            target = detector / "evaluation" / mode / str(seed)
+            target.mkdir(parents=True)
+            (target / "metrics.json").write_text(json.dumps(dict(mode=mode, seed=seed, test_sha256="test-fixture", optimizer_steps=2, ap50_95=.5, ap50=.5, precision=.5, recall=.5, small_recall=None, unique_train=2, inventory_sha256="fixture", checkpoint_sha256=hashlib.sha256(b"SYNTHETIC TEST CHECKPOINT").hexdigest())))
+    team_pdf = module.build(output, detector, tmp_path / "team-report", ["TEST FIXTURE"], [42, 137])
+    assert len(PdfReader(team_pdf).pages) > len(pdf.pages)
+    import re
+    for relative in re.findall(r'!\[[^\]]*\]\(([^)]+)\)', (team_pdf.parent / "report.md").read_text()):
+        assert (team_pdf.parent / relative).is_file()
+    changed = detector / "evaluation/A/42/metrics.json"
+    row = json.loads(changed.read_text())
+    row["checkpoint_sha256"] = "wrong"
+    changed.write_text(json.dumps(row))
+    with pytest.raises(ValueError, match="Metrics do not match"):
+        module.build(output, detector, tmp_path / "bad-report", ["TEST FIXTURE"], [42, 137])
+
     # Selection is bound to the exact development evidence.
     evidence = next(iter(chosen["evidence"]))
     with (root / evidence).open("a") as stream:

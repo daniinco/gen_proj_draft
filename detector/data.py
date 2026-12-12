@@ -1,5 +1,6 @@
 """Validate prepared YOLO data and stage equally sized training sets."""
 
+import csv
 import hashlib
 import json
 import math
@@ -119,7 +120,11 @@ def verify_holdouts(root, manifest):
 
 def load_modes(data_dir, modes):
     datasets = {}
+    composition = []
+    generation = []
     for mode in MODES:
+        if mode not in {*modes, "A"}:
+            continue
         location = data_dir / f"{mode}.yaml"
         if not location.exists() and mode not in {*modes, "A"}:
             continue
@@ -131,6 +136,25 @@ def load_modes(data_dir, modes):
         if not (len(names) == 1 and (isinstance(names, list) or set(map(str, names)) == {"0"})):
             raise ValueError(f"{location}: нужен единственный класс с индексом 0")
         datasets[mode] = {}
+        if mode != "A":
+            synthetic = data_dir / f"synthetic_{mode}"
+            proof = synthetic / "protocol.json"
+            if proof.exists():
+                record = read_json(proof)
+                if record["mode"] != mode:
+                    raise ValueError(f"{mode}: wrong synthetic provenance")
+                composition.append(record["compositing_sha256"])
+                if record.get("generation") is not None:
+                    generation.append(record["generation"])
+                with (synthetic / "insertions.csv").open(newline="", encoding="utf-8") as stream:
+                    slots = list(csv.DictReader(stream))
+                for slot in slots:
+                    image = synthetic / "images" / Path(slot["output_image"]).name
+                    if sha256(image) != slot["output_sha256"]:
+                        raise ValueError(f"{mode}: a synthetic frame changed")
+                    label = synthetic / "labels" / Path(slot["output_label"]).name
+                    if sha256(label) != slot["output_label_sha256"]:
+                        raise ValueError(f"{mode}: a synthetic label changed")
         for split in ("train", "val", "test"):
             if split in config:
                 paths = split_paths(config[split], root)
@@ -157,6 +181,10 @@ def load_modes(data_dir, modes):
                 raise ValueError(f"{mode}: {split} отличается от {split} варианта A")
     if 0 in extra_counts or len(extra_counts) > 1:
         raise ValueError("В B, C и D нужно одинаковое ненулевое число дополнительных кадров")
+    if len(set(composition)) > 1 or (composition and len(composition) != len(datasets) - 1):
+        raise ValueError("B/C/D must share one complete compositing provenance")
+    if generation and any(value != generation[0] for value in generation[1:]):
+        raise ValueError("C/D generation settings differ")
     return datasets
 
 

@@ -1,0 +1,3 @@
+-r generator/requirements-report.txt
+-r compositor/requirements.txt
+-r detector/requirements.txt

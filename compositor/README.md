@@ -1,84 +1,31 @@
-# Данные и композитинг (Роль 1)
+# Подготовка данных и вставка номеров
 
-Модуль готовит вырезки для LoRA, процедурные шаблоны номеров РФ и YOLO-наборы со вставками для режимов `B` / `C` / `D`.
+Канонический формат: PNG 512×128; ID `tpl_XXXX` для 350 train-шаблонов и `h1_XXXX` для 100 H1-шаблонов. Все команды — из корня проекта, зависимости — `requirements.txt`.
 
-Запускайте команды **из корня проекта** `CV/final_project/`.
-
-## Окружение
+В готовом пакете уже есть реальные фотографии, проверенные кропы, шаблоны, слоты вставки и B. Для обучения повторно готовить их не нужно.
 
 ```bash
-source .venv/bin/activate
-python -m pip install -r compositor/requirements.txt
+python compositor/insert_plates.py --mode C --generations runs/role2/study/final/production/train/C
+python compositor/insert_plates.py --mode D --generations runs/role2/study/final/production/train/D
 ```
 
-Если `.venv` ещё нет:
+Принимаются полные production-выходы генератора: PNG, `protocol.json` и `records/`. Проверяются ID, хеши изображений и исходных шаблонов, группа train и одинаковые параметры C/D. H1-вставки запрещены. Фоны и YOLO-разметка берутся из `data/detector/real/train` через фактические подпапки `images/train` и `labels/train`.
+
+В `data/insertions/compositing_protocol.json` фиксируются слоты, фоны, исходная разметка, шаблоны, настройки и контрольные суммы кода вставки. При изменении условий нужно пересоздать B/C/D в новой версии данных. Исходная версия до исправления хранится локально в `archive/handoffs/pre_readiness_fix/`.
+
+## Пересоздание с нуля
+
+Для извлечения кропов нужен исходный COCO-экспорт по `coco_root` в `config.yaml`. Его нет в готовом пакете; это не мешает вставке по сохранённому протоколу. Чтобы исключить перезапись подготовленного исследования, используйте копию конфигурации с новыми `crops_dir`, `templates_dir`, `insertions_dir`, `detector_data`.
 
 ```bash
-uv venv .venv --python 3.12
-source .venv/bin/activate
-uv pip install -r compositor/requirements.txt
+python compositor/extract_crops.py --config /path/to/new-config.yaml
+python compositor/render_templates.py --config /path/to/new-config.yaml
+python compositor/insert_plates.py --config /path/to/new-config.yaml --mode protocol
+python compositor/insert_plates.py --config /path/to/new-config.yaml --mode B
 ```
 
-## Конфигурация по умолчанию
+После автоматического отбора кропы нужно просмотреть. Текущий `docs/crop_quality_review.csv` относится только к хешам имеющихся 207 файлов и оставляет 145. Воспроизвести его применение: `python tools/apply_crop_review.py`. Новый набор требует новой проверки.
 
-Файл `compositor/config.yaml`:
+Рендерер использует поставляемый с Matplotlib DejaVu Sans, белое поле региона, чёрные символы, правильный порядок полос флага и допустимые буквы/регионы. Это приближённая процедурная графика, а не сертифицированный шрифт ГОСТ. Цвета по краям при перспективном преобразовании продолжаются за границу изображения: размытие маски больше не подмешивает чёрный фон.
 
-| Параметр | Значение |
-|---|---|
-| Размер вырезок и шаблонов | `512 × 128` |
-| Число вставок для `B/C/D` | `350` |
-| Шаблоны для H1 | `100` |
-| Отбор кадров для вставки | сначала полноразмерные сцены, затем добор крупными планами |
-| Seed | `42` |
-
-## Пайплайн
-
-```bash
-# 1. Выпрямленные кропы реальных номеров из train + отбор для LoRA
-python compositor/extract_crops.py
-
-# 2. Процедурные шаблоны РФ (train + отдельный пул H1)
-python compositor/render_templates.py
-
-# 3. Зафиксировать протокол вставок и собрать режим B (шаблонные номера)
-python compositor/insert_plates.py --mode B
-```
-
-После генераций от Роли 2:
-
-```bash
-python compositor/insert_plates.py --mode C --generations data/generations/C
-python compositor/insert_plates.py --mode D --generations data/generations/D
-```
-
-Файлы в `--generations` должны называться по `template_id` из протокола, например `tpl_0007.png`.
-
-## Что куда отдавать
-
-### Роли 2 (диффузия / LoRA)
-
-| Артефакт | Путь | Назначение |
-|---|---|---|
-| Кропы для LoRA | `data/crops/lora/*.png` | дообучение SD 1.5 |
-| Манифест кропов | `data/crops/crops_manifest.csv` | фильтры и метаданные |
-| Шаблоны для генерации | `data/templates/train/*.png` | вход `img2img` для режимов C/D |
-| Шаблоны для H1 | `data/templates/h1/*.png` | слепая оценка 100 пар |
-| Список шаблонов | `data/templates/templates.csv` | `template_id`, текст, регион |
-
-### Роли 3 (детектор)
-
-| Артефакт | Путь | Назначение |
-|---|---|---|
-| Протокол вставок | `data/insertions/insertion_protocol.csv` | общие слоты для B/C/D |
-| Режим A | `data/detector/A.yaml` | уже готов |
-| Режим B | `data/detector/B.yaml` + `data/detector/synthetic_B/` | шаблонные вставки |
-| Режимы C/D | появятся после генераций Роли 2 | диффузия без/с LoRA |
-
-`B.yaml` / `C.yaml` / `D.yaml` устроены так, как ожидает `detector/data.py`: `train` = реальные кадры A + синтетические вставки, `val`/`test` = те же, что у A.
-
-## Важные правила
-
-1. Протокол `insertion_protocol.csv` замораживается один раз. Режимы `B`, `C` и `D` должны использовать **одни и те же** `frame_id`, полигоны и `template_id`.
-2. В каждом синтетическом кадре заменяется один номер. Его рамка YOLO вычисляется по полигону вставки, а рамки остальных номеров копируются из исходной разметки `real/labels/train/`. Каждый `frame_id` встречается в протоколе один раз.
-3. Полигоны читаются из исходного COCO JSON; замкнутая 5-я точка Roboflow отбрасывается автоматически.
-4. Сырые фото и генерации остаются локально (`/data/` в `.gitignore`).
+Альтернативный квадратный препроцессор объединён с этим модулем: перенесены отрисовка символов и устойчивое упорядочивание углов. Отдельный квадратный формат 512×512 и `cases.jsonl` больше не являются входами рабочего конвейера.

@@ -4,15 +4,15 @@
   "preserved_modules": {
     "compositor": {
       "files": 7,
-      "unchanged": true
+      "unchanged": false
     },
     "detector": {
       "files": 10,
-      "unchanged": true
+      "unchanged": false
     }
   },
   "inputs": {
-    "lora_crops": 207,
+    "lora_crops": 145,
     "templates": {
       "train": 350,
       "h1": 100
@@ -23,18 +23,18 @@
     "real": {
       "train": {
         "expected": 500,
-        "images": 118,
-        "labels": 118,
-        "missing_images": 382,
-        "missing_labels": 382,
+        "images": 500,
+        "labels": 500,
+        "missing_images": 0,
+        "missing_labels": 0,
         "unexpected_ids": 0
       },
       "val": {
         "expected": 120,
-        "images": 0,
-        "labels": 0,
-        "missing_images": 120,
-        "missing_labels": 120,
+        "images": 120,
+        "labels": 120,
+        "missing_images": 0,
+        "missing_labels": 0,
         "unexpected_ids": 0
       },
       "test": {
@@ -47,76 +47,156 @@
       }
     }
   },
-  "role1_and_role3_inputs_complete": false,
-  "remaining_input_blockers": [
-    "real/train: images 118/500, labels 118/500",
-    "real/val: images 0/120, labels 0/120",
-    "missing input: data/detector/A.yaml",
-    "missing input: data/detector/split_manifest.csv",
-    "missing input: Russian_License_Plates_Detector_v2_accurate_polygon_annotation_coco/train/_annotations.coco.json"
-  ],
-  "known_method_issues": "See docs/KNOWN_ISSUES.md; unchanged by request, not repaired by this check.",
+  "role1_and_role3_inputs_complete": true,
+  "remaining_input_blockers": [],
+  "known_method_issues": "See docs/KNOWN_ISSUES.md for dataset limitations and experiment status.",
+  "raw_coco_available": false,
+  "missing_data_files": 0,
   "errors": [],
   "verified_on": "2026-12-12",
   "runtime_checks": {
-    "generator_pytest": {
-      "command": "python -m pytest generator/tests -q",
-      "passed": 17,
+    "environment": {
+      "python": "3.12.13",
+      "device": "CPU",
+      "packages": {
+        "torch": "2.8.0",
+        "torchvision": "0.23.0",
+        "diffusers": "0.35.1",
+        "peft": "0.17.1",
+        "transformers": "4.56.2",
+        "ultralytics": "8.3.228",
+        "opencv-python": "4.12.0.88",
+        "numpy": "2.2.6",
+        "Pillow": "11.3.0"
+      },
+      "dependency_check": "uv pip check: all installed packages are compatible"
+    },
+    "tests": {
+      "compositor": 6,
+      "detector": 4,
+      "generator": 18,
+      "tools": 1,
+      "total_passed": 29,
       "failed": 0,
-      "environment": "Python 3.12; local CPU; tiny offline Diffusers model",
-      "synthetic_test_ratings_are_not_project_results": true
+      "commands": [
+        "python -m pytest compositor/tests -q",
+        "python -m pytest detector/tests -q",
+        "python -m pytest generator/tests -q",
+        "python -m pytest tools/tests -q"
+      ],
+      "note": "Suites use separate processes because participant modules have overlapping data.py names. Final report changes also passed their targeted end-to-end test."
+    },
+    "real_data": {
+      "A": {
+        "train": {
+          "images": 500,
+          "boxes": 541
+        },
+        "val": {
+          "images": 120,
+          "boxes": 123
+        },
+        "test": {
+          "images": 250,
+          "boxes": 263
+        }
+      },
+      "B": {
+        "train": {
+          "images": 850,
+          "boxes": 932
+        },
+        "val": {
+          "images": 120,
+          "boxes": 123
+        },
+        "test": {
+          "images": 250,
+          "boxes": 263
+        }
+      },
+      "decoded_images": 1877
     },
     "real_crop_prepare": {
-      "images": 207,
-      "output": "temporary directory outside the project"
+      "images": 145,
+      "unique_frames": 145,
+      "output": "temporary directory outside project"
     },
-    "template_loading": {
-      "train": 350,
-      "h1": 100,
-      "both_text_columns_preserved": 450
-    },
-    "detector_load_split_B": {
-      "images": 350,
-      "boxes": 391
-    },
-    "compositor_default_paths": {
-      "resolve_inside_united": true,
-      "handoff_directories_exist": true
-    },
-    "require_complete_exit_code": 1,
-    "gpu_training_executed": false,
-    "role1_regeneration_executed": false,
     "study_initialization": {
-      "real_crops": 207,
-      "unique_frame_ids": 206,
       "folds": 3,
       "development_trials": 9,
       "dev_templates": 24,
       "h1_templates": 100,
-      "output": "temporary directory outside the project",
-      "training_executed": false,
       "fold_train_validation_crops": [
         [
-          138,
-          69
+          96,
+          49
         ],
         [
-          138,
-          69
+          97,
+          48
         ],
         [
-          138,
-          69
+          97,
+          48
         ]
       ],
-      "group_disjointness_and_h1_isolation_checked": true
+      "group_disjointness_and_h1_isolation_checked": true,
+      "training_executed": false
     },
-    "generator_report_pdf": {
-      "pages": 5,
-      "fixture": "tiny offline model and synthetic test ratings, not project measurements",
+    "handoff": {
+      "fixture": "tiny offline Diffusers model -> B/C/D compositor -> detector loader",
+      "train_counts": {
+        "A": 2,
+        "B": 4,
+        "C": 4,
+        "D": 4
+      },
+      "not_project_experimental_results": true
+    },
+    "yolo_inference": {
+      "images": 2,
+      "predictions": [
+        4,
+        0
+      ],
+      "training": false
+    },
+    "visual_review": {
+      "real_lora_crops_reviewed": 207,
+      "selected": 145,
+      "excluded": 62,
+      "review": "docs/crop_quality_review.csv",
+      "reviewer": "assistant_visual_audit_2026-12-12",
+      "template_and_B_samples_reviewed": true,
+      "not_human_h1": true
+    },
+    "team_report_pdf": {
+      "pages": 6,
+      "fixture": "tiny model and synthetic test ratings/metrics, not project measurements",
       "cyrillic_text_extraction": true,
       "all_pages_rendered_and_visually_checked": true,
-      "renderer": "pdftoppm"
-    }
+      "renderer": "pdftoppm",
+      "markdown_image_links_checked": true,
+      "not_committed_as_experimental_results": true
+    },
+    "data_bundle": {
+      "path": "artifacts/project-data.tar.gz",
+      "files": 3110,
+      "bytes": 157748259,
+      "sha256": "7794ed37e2bf8bea094d81588edc3eaf143a91e7c886c4db909d2df680f8bb99",
+      "clean_code_copy_missing_data_exit": 1,
+      "after_import_require_complete_exit": 0,
+      "all_files_verified": true
+    },
+    "require_complete_exit_code": 0,
+    "real_training_executed": false,
+    "real_h1_h2_executed": false,
+    "role1_template_and_B_regeneration_executed": true,
+    "limitations": [
+      "Real A100 training, generation quality and H1/H2 measurements are deferred by the user.",
+      "Raw COCO export is unavailable; the complete prepared dataset bundle is available.",
+      "Vehicle-level independence across splits is not proven."
+    ]
   }
 }

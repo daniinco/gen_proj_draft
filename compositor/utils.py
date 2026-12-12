@@ -86,36 +86,52 @@ def load_coco(coco_root: Path, source_split: str) -> tuple[dict, dict]:
 def ordered_quad(points: np.ndarray) -> np.ndarray:
     """Order four corners as TL, TR, BR, BL."""
     pts = np.asarray(points, dtype=np.float32).reshape(4, 2)
-    sums = pts.sum(axis=1)
-    diffs = np.diff(pts, axis=1).reshape(-1)
-    top_left = pts[np.argmin(sums)]
-    bottom_right = pts[np.argmax(sums)]
-    top_right = pts[np.argmin(diffs)]
-    bottom_left = pts[np.argmax(diffs)]
-    return np.stack([top_left, top_right, bottom_right, bottom_left]).astype(np.float32)
+    if not np.isfinite(pts).all() or len(np.unique(pts, axis=0)) != 4:
+        raise ValueError("A plate needs four distinct finite corners")
+    quad = cv2.convexHull(pts).reshape(-1, 2)
+    if len(quad) != 4 or cv2.contourArea(quad) <= 0:
+        raise ValueError("Degenerate plate polygon")
+    # Ported from the alternative preparer: preserve four distinct corners even
+    # when sum/difference heuristics tie (e.g. a rotated plate).
+    lengths = np.linalg.norm(np.roll(quad, -1, axis=0) - quad, axis=1)
+    edge = 0 if lengths[0] + lengths[2] >= lengths[1] + lengths[3] else 1
+    sides = (quad[[edge, (edge + 1) % 4]], quad[[(edge + 2) % 4, (edge + 3) % 4]])
+    top, bottom = sorted(sides, key=lambda pair: pair[:, 1].mean())
+    top, bottom = (pair[np.argsort(pair[:, 0])] for pair in (top, bottom))
+    result = np.asarray([top[0], top[1], bottom[1], bottom[0]], dtype=np.float32)
+    if not cv2.isContourConvex(result):
+        raise ValueError("Plate corners do not form a convex quadrilateral")
+    return result
 
 
 def parse_polygon(segmentation) -> np.ndarray | None:
     """Return an ordered 4-corner polygon, or None if unavailable."""
     if not isinstance(segmentation, list) or not segmentation:
         return None
-    ring = segmentation[0]
-    if not isinstance(ring, list) or len(ring) < 8:
+    if len(segmentation) != 1:
         return None
-    coords = [(float(ring[i]), float(ring[i + 1])) for i in range(0, len(ring), 2)]
+    ring = segmentation[0]
+    if not isinstance(ring, list) or len(ring) < 8 or len(ring) % 2:
+        return None
+    try:
+        coords = np.asarray(ring, dtype=np.float32).reshape(-1, 2)
+    except (TypeError, ValueError):
+        return None
+    if not np.isfinite(coords).all():
+        return None
     if math.hypot(coords[0][0] - coords[-1][0], coords[0][1] - coords[-1][1]) < 1e-2:
         coords = coords[:-1]
-    if len(coords) == 4:
-        return ordered_quad(np.asarray(coords, dtype=np.float32))
     if len(coords) < 4:
         return None
-    contour = np.asarray(coords, dtype=np.float32).reshape(-1, 1, 2)
+    contour = cv2.convexHull(np.asarray(coords, dtype=np.float32))
     peri = cv2.arcLength(contour, True)
     approx = cv2.approxPolyDP(contour, 0.02 * peri, True)
-    if len(approx) == 4:
+    if len(approx) != 4:
+        return None
+    try:
         return ordered_quad(approx.reshape(4, 2))
-    rect = cv2.minAreaRect(contour)
-    return ordered_quad(cv2.boxPoints(rect))
+    except ValueError:
+        return None
 
 
 def edge_lengths(quad: np.ndarray) -> tuple[float, float]:
@@ -138,7 +154,8 @@ def warp_plate(image: np.ndarray, quad: np.ndarray, width: int, height: int) -> 
         dtype=np.float32,
     )
     matrix = cv2.getPerspectiveTransform(quad.astype(np.float32), destination)
-    return cv2.warpPerspective(image, matrix, (width, height), flags=cv2.INTER_LINEAR)
+    return cv2.warpPerspective(image, matrix, (width, height), flags=cv2.INTER_LINEAR,
+                               borderMode=cv2.BORDER_REPLICATE)
 
 
 def laplacian_variance(image: np.ndarray) -> float:
@@ -206,7 +223,9 @@ def composite_plate(
         dtype=np.float32,
     )
     matrix = cv2.getPerspectiveTransform(source, quad.astype(np.float32))
-    warped = cv2.warpPerspective(plate, matrix, (width, height), flags=cv2.INTER_LINEAR)
+    # Extend edge colours under the feathered mask; zero padding created a black halo.
+    warped = cv2.warpPerspective(plate, matrix, (width, height), flags=cv2.INTER_LINEAR,
+                                 borderMode=cv2.BORDER_REPLICATE)
     mask = soft_mask(quad, width, height, feather_px)
     if brightness_match:
         warped = match_brightness(warped, background, mask)
@@ -216,18 +235,10 @@ def composite_plate(
 
 
 def resolve_font(bold: bool = True) -> str:
-    candidates = [
-        "/System/Library/Fonts/Supplemental/Arial Bold.ttf",
-        "/System/Library/Fonts/Supplemental/Arial Unicode.ttf",
-        "/System/Library/Fonts/Supplemental/Arial.ttf",
-        "/Library/Fonts/Arial Bold.ttf",
-        "/Library/Fonts/Arial.ttf",
-    ]
-    for path in candidates:
-        if Path(path).is_file():
-            if bold and "Bold" in path:
-                return path
-    for path in candidates:
-        if Path(path).is_file():
-            return path
-    raise FileNotFoundError("No suitable system font found for plate rendering")
+    # Matplotlib ships the same licensed DejaVu font on Linux/macOS/Windows.
+    from matplotlib import get_data_path
+    name = "DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf"
+    path = Path(get_data_path()) / "fonts/ttf" / name
+    if not path.is_file():
+        raise FileNotFoundError("Install the project requirements (Matplotlib fonts are required)")
+    return str(path)

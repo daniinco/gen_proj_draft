@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+from functools import lru_cache
 import random
 import sys
 from pathlib import Path
@@ -17,6 +18,7 @@ from utils import (
     CYRILLIC_MAP,
     load_config,
     resolve_font,
+    sha256_file,
     write_csv,
     write_json,
 )
@@ -26,8 +28,7 @@ def random_text(rng: random.Random) -> tuple[str, str, str]:
     series_left = rng.choice(ALLOWED_LETTERS)
     digits = f"{rng.randint(0, 999):03d}"
     series_right = "".join(rng.choice(ALLOWED_LETTERS) for _ in range(2))
-    region_len = 3 if rng.random() < 0.35 else 2
-    region = f"{rng.randint(1, 199):0{region_len}d}" if region_len == 3 else f"{rng.randint(1, 99):02d}"
+    region = rng.choice(REGIONS)
     latin = f"{series_left}{digits}{series_right}"
     cyrillic = (
         f"{CYRILLIC_MAP[series_left]}{digits}"
@@ -36,88 +37,71 @@ def random_text(rng: random.Random) -> tuple[str, str, str]:
     return latin, cyrillic, region
 
 
-def fit_font(path: str, text: str, max_width: int, max_height: int, start: int) -> ImageFont.FreeTypeFont:
-    size = start
-    font = ImageFont.truetype(path, size=size)
-    while size > 8:
-        bbox = font.getbbox(text)
-        width = bbox[2] - bbox[0]
-        height = bbox[3] - bbox[1]
-        if width <= max_width and height <= max_height:
-            return font
-        size -= 1
-        font = ImageFont.truetype(path, size=size)
-    return font
+PLATE_SIZE = (480, 104)
+RENDER_SCALE = 3
+RENDERER_VERSION = "white_plate_v2"
+REGIONS = "01 02 03 16 23 25 42 50 52 54 59 61 63 66 70 71 72 74 77 78 86 89 90 96 97 99 102 116 123 150 152 159 161 163 177 178 197 199 750 777 797 799".split()
 
 
-def draw_centered(
-    draw: ImageDraw.ImageDraw,
-    box: tuple[int, int, int, int],
-    text: str,
-    font: ImageFont.ImageFont,
-    fill,
-) -> None:
-    left, top, right, bottom = box
-    bbox = draw.textbbox((0, 0), text, font=font)
-    text_w = bbox[2] - bbox[0]
-    text_h = bbox[3] - bbox[1]
-    x = left + (right - left - text_w) / 2 - bbox[0]
-    y = top + (bottom - top - text_h) / 2 - bbox[1]
-    draw.text((x, y), text, font=font, fill=fill)
+@lru_cache(maxsize=128)
+def glyph_mask(text, font_path, stroke):
+    font = (ImageFont.truetype(str(font_path), size=144) if font_path
+            else ImageFont.load_default(size=144))
+    left, top, right, bottom = font.getbbox(text, stroke_width=stroke)
+    padding = 2
+    mask = Image.new("L", (right - left + 2 * padding, bottom - top + 2 * padding))
+    ImageDraw.Draw(mask).text((padding - left, padding - top), text, font=font,
+                              fill=255, stroke_width=stroke, stroke_fill=255)
+    return mask.crop(mask.getbbox())
 
 
-def render_plate(width: int, height: int, cyrillic: str, region: str, font_path: str) -> Image.Image:
-    # Approximate GOST R 50577 single-line layout in relative units.
-    image = Image.new("RGB", (width, height), (255, 255, 255))
-    draw = ImageDraw.Draw(image)
+def place_text(plate, text, bounds, color, font_path, stroke=2):
+    left, top, right, bottom = (value * RENDER_SCALE for value in bounds)
+    mask = glyph_mask(text, font_path, stroke)
+    height = bottom - top
+    # Give the characters a common baseline, keeping narrow glyphs such as 1 narrow.
+    width = min(right - left, max(1, round(height * mask.width / mask.height)))
+    mask = mask.resize((width, height), Image.Resampling.LANCZOS)
+    plate.paste(color, ((left + right - width) // 2, bottom - height), mask)
 
-    margin = max(2, round(0.02 * height))
-    outer = [margin, margin, width - margin - 1, height - margin - 1]
-    draw.rounded_rectangle(outer, radius=max(4, height // 16), outline=(20, 20, 20), width=max(2, height // 32))
 
-    region_left = int(width * 0.72)
-    draw.rectangle([region_left, outer[1] + 1, outer[2] - 1, outer[3] - 1], fill=(20, 70, 180))
+def render_plate(width, height, cyrillic, region, font_path):
+    w, h = PLATE_SIZE
+    scale = RENDER_SCALE
+    paper = (255, 255, 255)
+    ink = (8, 8, 9)
+    plate = Image.new("RGB", (w * scale, h * scale), paper)
+    draw = ImageDraw.Draw(plate)
 
-    # Main series area.
-    main_box = (outer[0] + margin, outer[1] + margin, region_left - margin, outer[3] - margin)
-    main_font = fit_font(font_path, cyrillic, main_box[2] - main_box[0], int(0.72 * height), start=int(0.62 * height))
-    draw_centered(draw, main_box, cyrillic, main_font, fill=(15, 15, 15))
+    def scaled(bounds):
+        return tuple(round(value * scale) for value in bounds)
 
-    # Region code.
-    flag_h = max(8, int(0.18 * height))
-    rus_h = max(10, int(0.18 * height))
-    region_top = outer[1] + margin
-    region_bottom = outer[3] - margin - flag_h - rus_h - margin
-    region_box = (region_left + margin, region_top, outer[2] - margin, region_bottom)
-    region_font = fit_font(font_path, region, region_box[2] - region_box[0], region_box[3] - region_box[1], start=int(0.42 * height))
-    draw_centered(draw, region_box, region, region_font, fill=(255, 255, 255))
+    draw.rounded_rectangle(scaled((2, 2, w - 2, h - 2)), radius=10 * scale,
+                           outline=ink, width=3 * scale)
+    draw.line(scaled((354, 5, 354, h - 5)), fill=ink, width=3 * scale)
+    for center in (23, 457):
+        draw.ellipse(scaled((center - 3, 49, center + 3, 55)), fill=ink)
 
-    # RUS label.
-    rus_top = region_bottom + 1
-    rus_box = (region_left + margin, rus_top, outer[2] - margin, rus_top + rus_h)
-    rus_font = fit_font(font_path, "RUS", rus_box[2] - rus_box[0], rus_box[3] - rus_box[1], start=int(0.16 * height))
-    draw_centered(draw, rus_box, "RUS", rus_font, fill=(255, 255, 255))
-
-    # Tricolor under RUS.
-    flag_top = rus_top + rus_h + 1
-    flag_box = [region_left + 2 * margin, flag_top, outer[2] - 2 * margin, min(outer[3] - margin, flag_top + flag_h)]
-    if flag_box[3] > flag_box[1] + 3 and flag_box[2] > flag_box[0] + 3:
-        band = (flag_box[3] - flag_box[1]) / 3
-        colors = [(255, 255, 255), (0, 57, 166), (213, 43, 30)]
-        for index, color in enumerate(colors):
-            y0 = flag_box[1] + int(round(index * band))
-            y1 = flag_box[1] + int(round((index + 1) * band))
-            draw.rectangle([flag_box[0], y0, flag_box[2], y1], fill=color)
-        draw.rectangle(flag_box, outline=(255, 255, 255), width=1)
-
-    # Thin separator before the region strip.
-    draw.line([(region_left, outer[1] + 2), (region_left, outer[3] - 2)], fill=(30, 30, 30), width=max(1, height // 64))
-    return image
+    if len(cyrillic) != 6 or not region.isdigit() or len(region) not in (2, 3):
+        raise ValueError("Expected a single-line six-character plate and a two/three-digit region")
+    prefix, serial, tail = cyrillic[0], cyrillic[1:4], cyrillic[4:]
+    place_text(plate, prefix, (48, 32, 90, 86), ink, font_path)
+    for digit, left in zip(serial, (100, 145, 190)):
+        place_text(plate, digit, (left, 18, left + 42, 86), ink, font_path)
+    for letter, left in zip(tail, (244, 291)):
+        place_text(plate, letter, (left, 34, left + 43, 86), ink, font_path)
+    place_text(plate, region, (362, 15, 450, 63), ink, font_path)
+    place_text(plate, "RUS", (360, 72, 409, 87), ink, font_path, stroke=0)
+    draw.rectangle(scaled((414, 69, 451, 88)), fill=ink)
+    for row, color in enumerate(("#fcfcfc", "#07549d", "#d9162a")):
+        draw.rectangle(scaled((415.25, 70.25 + 5.5 * row, 449.75, 75.75 + 5.5 * row)),
+                       fill=color)
+    return plate.resize((width, height), Image.Resampling.LANCZOS)
 
 
 def export_templates(config: dict) -> dict:
     rng = random.Random(config["seed"])
-    font_path = resolve_font(bold=True)
+    font_path = resolve_font(bold=False)
     width, height = config["plate_width"], config["plate_height"]
     out_dir = config["templates_dir"]
     train_dir = out_dir / "train"
@@ -174,7 +158,9 @@ def export_templates(config: dict) -> dict:
     write_csv(out_dir / "templates.csv", rows)
     summary = {
         "plate_size": [width, height],
-        "font": font_path,
+        "font": Path(font_path).name,
+        "font_sha256": sha256_file(Path(font_path)),
+        "renderer": RENDERER_VERSION,
         "train_templates": config["n_train_templates"],
         "h1_templates": config["n_h1_templates"],
         "seed": config["seed"],
