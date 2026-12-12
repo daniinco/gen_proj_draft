@@ -174,6 +174,11 @@ def build_report(root, output, pdf=False):
     settings = plan["input"]["settings"]
     model = read_json(root / "execution.json")["base_model"]
     variant = config['train'].get('variant', 'lora')
+    dev_rater_counts = sorted({read_json(root / 'trials' / trial['id'] / 'report/inputs.json').get('rater_count', 2)
+                               for trial in plan['trials']})
+    dev_observers = ('один человек; межэкспертное согласие на dev не измерялось' if dev_rater_counts == [1]
+                     else 'два независимых оценщика' if dev_rater_counts == [2]
+                     else 'число оценщиков по trial: ' + str(dev_rater_counts))
     write_json(output / "experiment_config.json", {"config": config, "study_settings": settings,
                                                    "base_model": model, "selection": selection})
     # Plot/PDF dependencies are imported only for this reporting command.
@@ -210,7 +215,7 @@ def build_report(root, output, pdf=False):
               image("validation", "Validation-кривые всех CV-запусков."),
               h("Выбор гиперпараметров и абляция"),
               p(f"Проверены strength={settings['strengths']} на {settings['development_templates']} заранее выбранных train-шаблонах. "
-                "Оценка слепая, два независимых оценщика. Выбор: максимум средней пригодности D, затем реалистичности D, затем меньшая strength. "
+                f"Оценка слепая; {dev_observers}. Выбор: максимум средней пригодности D, затем реалистичности D, затем меньшая strength. "
                 "Число шагов финального обучения - медиана лучших шагов CV. Правило зафиксировано до финального H1."),
               t([["Параметр", "Значение"], ["Выбранная strength", selection["strength"]],
                  ["Шаги финального обучения", selection["training_steps"]], ["LoRA rank / alpha", f"{config['train']['rank']} / {config['train']['alpha']}"],
@@ -230,7 +235,7 @@ def build_report(root, output, pdf=False):
                 "Полная конфигурация и неизменная версия базовой модели сохранены в experiment_config.json."),
               image("development", "Сравнение силы img2img на dev; C/D используют одни шаблоны, настройки и seed."),
               h("Финальная оценка H1"),
-              p(f"После фиксации выбора LoRA переобучена на всех {full} кропах с выбранным бюджетом. "
+              p(f"Финальный адаптер обучен на всех {full} кропах с бюджетом, выбранным по CV. Настройки генерации зафиксированы до H1. "
                 f"Финальные {settings['h1_pairs']} H1-шаблонов не участвовали в подборе. "
                 "Пригодность означает целую табличку, узнаваемую компоновку и отсутствие крупных артефактов. "
                 "Реалистичность оценивается отдельно; брак остаётся в знаменателе. Расхождения оценщиков согласованы."),

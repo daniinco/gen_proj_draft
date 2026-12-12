@@ -206,13 +206,18 @@ def verified_report(directory, generation):
     if summary["design"] != pack["design"]:
         raise ValueError("Report design changed")
     ids = {r["sample_id"] for r in mapping}
+    single = inputs.get('evaluation') == 'single_human_dev'
+    if single and (pool != 'dev' or inputs.get('rater_count') != 1 or
+                   summary.get('evaluation') != 'single_human_dev' or summary.get('rater_count') != 1 or
+                   inputs.get('rater_2_sha256') is not None or summary.get('agreement') is not None):
+        raise ValueError('Invalid single-observer development evidence')
     ratings = []
-    for name in ("rater_1", "rater_2"):
+    for name in (("rater_1",) if single else ("rater_1", "rater_2")):
         path = directory / f"{name}.csv"
         if sha256(path) != inputs[f"{name}_sha256"]:
             raise ValueError("Source ratings changed")
         ratings.append(read_ratings(path, ids))
-    disputed = {key for key in ids if any(ratings[0][key][f] != ratings[1][key][f] for f in CRITERIA)}
+    disputed = set() if single else {key for key in ids if any(ratings[0][key][f] != ratings[1][key][f] for f in CRITERIA)}
     consensus = {}
     if disputed:
         path = directory / "consensus.csv"

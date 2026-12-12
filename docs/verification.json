@@ -74,9 +74,9 @@
     "tests": {
       "compositor": 6,
       "detector": 4,
-      "generator": 24,
+      "generator": 25,
       "tools": 1,
-      "total_passed": 35,
+      "total_passed": 36,
       "failed": 0,
       "commands": [
         "python -m pytest compositor/tests -q",
@@ -84,7 +84,7 @@
         "python -m pytest generator/tests -q",
         "python -m pytest tools/tests -q"
       ],
-      "note": "Generator suite rerun after adapter comparison changes: 24 passed (CPU, 79.60 s). Other suites retain the earlier passing checks on unchanged code: compositor 6, detector 4, tools 1. Suites use separate processes because participant modules have overlapping data.py names. Follow-up: 4 comparison tests passed after separating CV-based final refit from visual selection."
+      "note": "Generator suite: 25 passed after adding single-observer blinded dev review and deduplication (47.09 seconds). Other suites retain prior passing checks on unchanged code. Browser verified navigation and persistence; download was not completed in the browser test."
     },
     "real_data": {
       "A": {
@@ -248,6 +248,13 @@
       "all_pages_rendered_and_visually_checked": true,
       "renderer": "pdftoppm",
       "not_committed_as_experimental_results": true
+    },
+    "volunteer_review": {
+      "single_observer_dev_and_h1_isolation_checked": true,
+      "exact_duplicate_expansion_checked": true,
+      "incomplete_ratings_rejected": true,
+      "browser_navigation_and_persistence_checked": true,
+      "browser_csv_download_completed": false
     }
   }
 }

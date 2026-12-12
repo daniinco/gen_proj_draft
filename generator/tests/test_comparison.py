@@ -49,7 +49,8 @@ def test_watchdog_cancels_worker_and_rejects_naive_time(tmp_path):
         supervise([sys.executable, '-c', code], '2000-01-01T00:00:00+00:00')
 
 
-def test_full_comparison_selects_on_dev_and_reports_all_methods(tmp_path, tiny_model):
+@pytest.mark.parametrize('observers', [1, 2])
+def test_full_comparison_selects_on_dev_and_reports_all_methods(tmp_path, tiny_model, observers):
     config = tiny_config(tiny_model)
     config['train'].update(conv_rank=1, conv_alpha=1)
     crops, splits = crops_fixture(tmp_path)
@@ -91,15 +92,39 @@ def test_full_comparison_selects_on_dev_and_reports_all_methods(tmp_path, tiny_m
         folds = study['datasets']
         assert first_folds is None or folds == first_folds
         first_folds = folds
-        for trial in study['trials']:
-            dummy_ratings(root / 'studies' / variant / 'trials' / trial['id'], d_usable=variant == 'dora')
+        if observers == 2:
+            for trial in study['trials']:
+                dummy_ratings(root / 'studies' / variant / 'trials' / trial['id'], d_usable=variant == 'dora')
+    expected_winner = 'dora'
+    if observers == 1:
+        import zipfile
+        from review import build, import_ratings
+        from h1 import CRITERIA, RATING_FIELDS
+        from common import write_csv
+        review = tmp_path / 'volunteer'
+        built = build(root, review)
+        assert 0 < built['unique_images'] < built['total_occurrences']
+        assert build(root, review) == built
+        with zipfile.ZipFile(built['archive']) as archive:
+            assert 'index.html' in archive.namelist()
+            assert all('private' not in name for name in archive.namelist())
+        key = read_json(review / 'private/key.json')
+        ratings = tmp_path / 'human.csv'
+        samples = sorted({r['review_id'] for r in key})
+        rows = [dict(sample_id=s, **{c: 1 for c in CRITERIA}, notes='fixture') for s in samples]
+        write_csv(ratings, rows[:-1], RATING_FIELDS)
+        with pytest.raises(ValueError, match='exactly'):
+            import_ratings(root, review, ratings)
+        write_csv(ratings, rows, RATING_FIELDS)
+        assert import_ratings(root, review, ratings)['evaluation'] == 'single_human_dev'
+        expected_winner = 'lora'  # All good: apply the declared tie break.
     selection = select_comparison(root)
-    assert selection['winner'] == 'dora'
+    assert selection['winner'] == expected_winner
     assert select_comparison(root) == selection
     with pytest.raises(ValueError, match='locked'):
         run_comparison(root, 'cpu')
     handoff = final_comparison(root, 'cpu')
-    assert handoff['variant'] == 'dora'
+    assert handoff['variant'] == expected_winner
     for row in refit['variants']:
         assert sha256(root / f"studies/{row['variant']}/final/training/adapter/pytorch_lora_weights.safetensors") == row['adapter_sha256']
     assert (root / handoff['D']).is_dir()
@@ -110,7 +135,7 @@ def test_full_comparison_selects_on_dev_and_reports_all_methods(tmp_path, tiny_m
             dummy_ratings(root / f'studies/{variant}/final/h1/seed_{seed}', d_usable=variant == 'locon')
     output = tmp_path / 'report'
     report_comparison(root, output, pdf=True)
-    assert read_json(root / 'selection.json')['winner'] == 'dora'
+    assert read_json(root / 'selection.json')['winner'] == expected_winner
     result = read_json(output / 'adapter_comparison.json')
     assert len(result['variants']) == 3
     assert len(result['paired_differences']) == 2
@@ -118,6 +143,12 @@ def test_full_comparison_selects_on_dev_and_reports_all_methods(tmp_path, tiny_m
     assert len(PdfReader(output / 'report.pdf').pages) >= 5
     text = '\n'.join(p.extract_text() for p in PdfReader(output / 'report.pdf').pages)
     assert 'LoCon' in text and 'dora' in text
+    if observers == 1:
+        assert 'один человек' in text
+        from h1 import report
+        h1 = root / 'studies/lora/final/h1' / f"seed_{settings()['final_generation_seeds'][0]}"
+        with pytest.raises(ValueError, match='only for development'):
+            report(h1 / 'pack', h1 / 'report/rater_1.csv', None, tmp_path / 'invalid-h1')
     evidence = next(iter(screening['evidence']))
     with (root / evidence).open('a') as stream:
         stream.write('\n')

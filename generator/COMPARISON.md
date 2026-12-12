@@ -54,6 +54,24 @@ CUDA_VISIBLE_DEVICES=0 python generator/run.py comparison-refit \
 
 После `comparison-run` есть 27 пакетов (3 метода × 3 folds × 3 strengths). В каждом `studies/<метод>/trials/<id>/pack/blind` — 48 изображений и формы. Два человека оценивают изображения независимо. Передавайте только содержимое `blind` в анонимно названных папках, без `private`, названий методов и настроек.
 
+Для текущего запуска согласован **один доброволец на dev**. Используйте объединённый пакет:
+
+```bash
+python generator/review.py build --comparison runs/role2/comparison --out runs/role2/review_dev
+```
+
+Передайте только `runs/role2/review_dev/volunteer_dev.zip`. Внутри — инструкция, офлайн-форма с сохранением прогресса и анонимные картинки. Точные дубликаты PNG показаны один раз; оценка затем разворачивается во все исходные позиции. При совпадении контрольных C получится 720 изображений вместо 1296. Частичный CSV можно сохранить, но подбор требует полного набора.
+
+После возвращения `ratings.csv`:
+
+```bash
+python generator/review.py import --comparison runs/role2/comparison \
+  --out runs/role2/review_dev --ratings /path/to/ratings.csv
+python generator/run.py comparison-select --comparison runs/role2/comparison
+```
+
+В отчёте это помечается как оценка одного человека; межэкспертное согласие на dev не заявляется. Два файла одного человека не заменяют двух оценщиков. Итоговый H1 этим режимом оценить нельзя: он остаётся отдельной оценкой с двумя людьми. Ниже сохранён альтернативный путь dev с двумя оценщиками; не смешивайте пути в одном исследовании.
+
 Для каждого trial:
 
 ```bash
