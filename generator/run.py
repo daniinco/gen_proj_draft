@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Commands for role 2. Run from final_project, or supply absolute paths."""
+"""Commands for role 2. Run from united, or supply absolute paths."""
 from __future__ import annotations
 
 import argparse
@@ -25,13 +25,14 @@ def parser():
     train.add_argument("--config", type=Path, default=default_config)
     train.add_argument("--device", default="cuda:0")
     train.add_argument("--resume", action="store_true")
+    train.add_argument("--validation-data", type=Path, help="Disjoint prepared crops for checkpoint selection")
     train.add_argument("--stop-after", type=int, help="Diagnostic pause after this global step")
     generate = commands.add_parser("generate", help="Generate paired C/D images")
     generate.add_argument("--templates", type=Path, required=True)
     generate.add_argument("--template-root", type=Path)
     generate.add_argument("--out", type=Path, required=True)
     generate.add_argument("--config", type=Path, default=default_config)
-    generate.add_argument("--pool", choices=["train", "h1"], required=True)
+    generate.add_argument("--pool", choices=["train", "dev", "h1"], required=True)
     generate.add_argument("--modes", choices=["C", "D"], nargs="+", default=["C", "D"])
     generate.add_argument("--adapter", type=Path)
     generate.add_argument("--device", default="cuda:0")
@@ -41,12 +42,28 @@ def parser():
     pack.add_argument("--out", type=Path, required=True)
     pack.add_argument("--expected-pairs", type=int, default=100)
     pack.add_argument("--seed", type=int, default=42)
+    pack.add_argument("--pool", choices=["dev", "h1"], default="h1")
     report = commands.add_parser("h1-report", help="Compare two raters and compute H1")
     report.add_argument("--pack", type=Path, required=True)
     report.add_argument("--rater-1", type=Path, required=True)
     report.add_argument("--rater-2", type=Path, required=True)
     report.add_argument("--consensus", type=Path)
     report.add_argument("--out", type=Path, required=True)
+    init = commands.add_parser("study-init", help="Freeze grouped CV folds and development templates")
+    init.add_argument("--data", type=Path, required=True)
+    init.add_argument("--templates", type=Path, required=True)
+    init.add_argument("--template-root", type=Path)
+    init.add_argument("--config", type=Path, default=default_config)
+    init.add_argument("--study-config", type=Path, default=Path(__file__).with_name("study.yaml"))
+    init.add_argument("--out", type=Path, required=True)
+    for name in ("study-run", "study-select", "study-final", "study-report"):
+        command = commands.add_parser(name)
+        command.add_argument("--study", type=Path, required=True)
+        if name in {"study-run", "study-final"}:
+            command.add_argument("--device", default="cuda:0")
+        if name == "study-report":
+            command.add_argument("--out", type=Path, required=True)
+            command.add_argument("--pdf", action="store_true", help="Build PDF using requirements-report.txt")
     return root
 
 
@@ -62,17 +79,35 @@ def main():
         from training import train
         if args.stop_after is not None and args.stop_after < 1:
             raise ValueError("stop-after must be positive")
-        result = train(args.data, args.out, load_config(args.config), args.device, args.resume, args.stop_after)
+        result = train(args.data, args.out, load_config(args.config), args.device, args.resume, args.stop_after,
+                       args.validation_data)
     elif args.command == "generate":
         from generation import generate
         result = generate(args.templates, args.out, load_config(args.config), args.pool, args.modes,
                           args.adapter, args.template_root, args.device, args.limit)
     elif args.command == "h1-pack":
         from h1 import make_pack
-        result = make_pack(args.generation, args.out, args.expected_pairs, args.seed)
-    else:
+        result = make_pack(args.generation, args.out, args.expected_pairs, args.seed, args.pool)
+    elif args.command == "h1-report":
         from h1 import report
         result = report(args.pack, args.rater_1, args.rater_2, args.out, args.consensus)
+    elif args.command == "study-init":
+        from study import initialize, load_settings
+        plan = initialize(args.data, args.templates, args.out, load_config(args.config),
+                          load_settings(args.study_config), args.template_root)
+        result = {"folds": len(plan["folds"]), "trials": len(plan["trials"]), "sha256": plan["sha256"]}
+    elif args.command == "study-run":
+        from study import run_development
+        result = run_development(args.study, args.device)
+    elif args.command == "study-select":
+        from study import select
+        result = select(args.study)
+    elif args.command == "study-final":
+        from study import run_final
+        result = run_final(args.study, args.device)
+    else:
+        from reporting import build_report
+        result = build_report(args.study, args.out, args.pdf)
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return 2 if isinstance(result, dict) and result.get("status") == "needs_consensus" else 0
 

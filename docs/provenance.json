@@ -155,8 +155,8 @@
       "bytes": 18130,
       "sha256": "b625fdd799a35491ba7f9d8d1210dcfdf6db56ea4ecee78a459c226ee1e3102f",
       "status": "adapted",
-      "assembled_sha256": "f10af24878e90ed43fc6d7c68b656fb9ed8b562820820a6bbfea70839f10e578",
-      "adaptation": "Use united data paths and current handoff status."
+      "assembled_sha256": "816a4363ad368bd8e3f6ea0f8e838839e243c20c8cd00be88c962847afda973e",
+      "adaptation": "Use united data paths and current handoff status. Document grouped CV, blind development selection, locked final H1 and PDF reporting."
     },
     {
       "source": "final_project/generator/common.py",
@@ -164,7 +164,9 @@
       "group": "role2-code",
       "bytes": 9072,
       "sha256": "5bbcb73740d902a68c7f5f6742c1fa4ba76bdde9938b4f9666db11485e6a2929",
-      "status": "unchanged"
+      "status": "adapted",
+      "assembled_sha256": "863f9966adf3cc1f4213c938e0c258dc0448090abc84131b46f9de1deb44830b",
+      "adaptation": "Validate held-out noise settings; preserve defaults for existing configurations."
     },
     {
       "source": "final_project/generator/config.yaml",
@@ -172,7 +174,9 @@
       "group": "role2-code",
       "bytes": 643,
       "sha256": "9d9f3234c716ec32c6b84fca7492a5bd1e6e4354ca8f66e73b024b420b8c038e",
-      "status": "unchanged"
+      "status": "adapted",
+      "assembled_sha256": "a2e4bc3230fe02d457dd976769bc12738aec505180404297b22b3376b6ba7f2e",
+      "adaptation": "Declare fixed-noise validation settings."
     },
     {
       "source": "final_project/generator/data.py",
@@ -181,8 +185,8 @@
       "bytes": 5527,
       "sha256": "36fc1ef1c5a78fcb2a62626a63293d3426bc9fe8c810d7727e8209e68e7d38c9",
       "status": "adapted",
-      "assembled_sha256": "1a15dddb186ff69b0c0b4e3bc3962ab688c8933a50158df5a62303616cb83450",
-      "adaptation": "Accept and preserve role-1 text_latin/text_cyrillic metadata."
+      "assembled_sha256": "9d82d6d87a19687c4657fc06e918b0dd19366433d0dcabf25707c2967262cd2b",
+      "adaptation": "Accept and preserve role-1 text_latin/text_cyrillic metadata. Accept a separate development template pool in addition to original train/h1."
     },
     {
       "source": "final_project/generator/generation.py",
@@ -190,7 +194,9 @@
       "group": "role2-code",
       "bytes": 9751,
       "sha256": "6284f5b1678608055722a030cb48761bf9d75f4affb25376dff5459a6b6d7b1c",
-      "status": "unchanged"
+      "status": "adapted",
+      "assembled_sha256": "a6b47299cf9727dd8b0d737093c4c77f4f5566fd76d06f60d28cfc4255bbb23e",
+      "adaptation": "Accept validation-selected adapters from completed training runs."
     },
     {
       "source": "final_project/generator/h1.py",
@@ -198,7 +204,9 @@
       "group": "role2-code",
       "bytes": 12732,
       "sha256": "ad01484a1d81c65e1321ced4d4a018b1ebff49ee78d322ad9d634e540eccc9ef",
-      "status": "unchanged"
+      "status": "adapted",
+      "assembled_sha256": "734827488f040c2f9d83c5fe750d2843f3f206c9f6ea1154b115ca08d21f0d04",
+      "adaptation": "Support dev packs, paired uncertainty, design provenance and archived source ratings."
     },
     {
       "source": "final_project/generator/pilot.yaml",
@@ -214,7 +222,9 @@
       "group": "role2-code",
       "bytes": 34,
       "sha256": "3c3ad6730cf0c0417b77bae38e53c11fa8cd96a34f2f8956998bafc0aaf3ef17",
-      "status": "unchanged"
+      "status": "adapted",
+      "assembled_sha256": "f5e8a3c9b3165b7d8dcdf6bfe8472ef5c5d889e9041711916ffaadd4c028856b",
+      "adaptation": "Include report dependencies and PDF extraction for study tests."
     },
     {
       "source": "final_project/generator/requirements.txt",
@@ -230,7 +240,9 @@
       "group": "role2-code",
       "bytes": 4192,
       "sha256": "f4bb4711fc88839650c8f495d70846bb6941570a7e6e242e761bb357ffb0be12",
-      "status": "unchanged"
+      "status": "adapted",
+      "assembled_sha256": "3c24612c37d097e9f1d2f6d733de05a49aa5eaf3a74e1317cfccccdd770f5aa9",
+      "adaptation": "Expose validation data and the study-init/run/select/final/report CLI."
     },
     {
       "source": "final_project/generator/tests/conftest.py",
@@ -264,7 +276,9 @@
       "group": "role2-code",
       "bytes": 13178,
       "sha256": "33297f3e221c3152606a9cd9feb5c5ba1a538afb471c2e06ebfff97869b85109",
-      "status": "unchanged"
+      "status": "adapted",
+      "assembled_sha256": "a63003901b54ad3865cab923650e30d479f9307fa0438c039a57644d7688b041",
+      "adaptation": "Add reproducible held-out checkpoint selection and resumable validation state."
     },
     {
       "source": "final_project/weights/yolo11n.pt",
@@ -24609,5 +24623,49 @@
     "docs/STATUS.md",
     "docs/INTEGRATION.md",
     "docs/KNOWN_ISSUES.md"
+  ],
+  "added_files": [
+    {
+      "path": "generator/reporting.py",
+      "group": "role2-research",
+      "bytes": 22460,
+      "sha256": "5313e02e4e0efebc58475cdfea418390f97624731cef26a041c46c8918acb62d"
+    },
+    {
+      "path": "generator/requirements-report.txt",
+      "group": "role2-research",
+      "bytes": 56,
+      "sha256": "804b1289230db9bdf019b7391caa9b2fbf6cf55b55f59976471083bd7b43c815"
+    },
+    {
+      "path": "generator/research_stats.py",
+      "group": "role2-research",
+      "bytes": 1284,
+      "sha256": "202962f2f338f89b1e8c5cfe56e5f2091ef7edd1ac5ca8a879c62629c1633a08"
+    },
+    {
+      "path": "generator/study.py",
+      "group": "role2-research",
+      "bytes": 24901,
+      "sha256": "b623f97207333e8e1fe752275d82939c57b4acb0eaf622ca25d2246a07ac9d50"
+    },
+    {
+      "path": "generator/study.yaml",
+      "group": "role2-research",
+      "bytes": 282,
+      "sha256": "de73b3db5bed0c42b1712e4dd4301dba6da8721b54d8f64ab15d98d46eb7ed36"
+    },
+    {
+      "path": "generator/tests/test_study.py",
+      "group": "role2-research",
+      "bytes": 6449,
+      "sha256": "e64fd22ef89ffeb2ec8adabc45e8da7ac2b54c01758ca78ec111f151db4a4601"
+    },
+    {
+      "path": "generator/validation.py",
+      "group": "role2-research",
+      "bytes": 2960,
+      "sha256": "e6fe662ba62a13e9820d331066949e52e0cd756d861cf09f6914f98d583eda35"
+    }
   ]
 }

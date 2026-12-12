@@ -61,8 +61,10 @@
   "runtime_checks": {
     "generator_pytest": {
       "command": "python -m pytest generator/tests -q",
-      "passed": 13,
-      "failed": 0
+      "passed": 17,
+      "failed": 0,
+      "environment": "Python 3.12; local CPU; tiny offline Diffusers model",
+      "synthetic_test_ratings_are_not_project_results": true
     },
     "real_crop_prepare": {
       "images": 207,
@@ -83,6 +85,38 @@
     },
     "require_complete_exit_code": 1,
     "gpu_training_executed": false,
-    "role1_regeneration_executed": false
+    "role1_regeneration_executed": false,
+    "study_initialization": {
+      "real_crops": 207,
+      "unique_frame_ids": 206,
+      "folds": 3,
+      "development_trials": 9,
+      "dev_templates": 24,
+      "h1_templates": 100,
+      "output": "temporary directory outside the project",
+      "training_executed": false,
+      "fold_train_validation_crops": [
+        [
+          138,
+          69
+        ],
+        [
+          138,
+          69
+        ],
+        [
+          138,
+          69
+        ]
+      ],
+      "group_disjointness_and_h1_isolation_checked": true
+    },
+    "generator_report_pdf": {
+      "pages": 5,
+      "fixture": "tiny offline model and synthetic test ratings, not project measurements",
+      "cyrillic_text_extraction": true,
+      "all_pages_rendered_and_visually_checked": true,
+      "renderer": "pdftoppm"
+    }
   }
 }

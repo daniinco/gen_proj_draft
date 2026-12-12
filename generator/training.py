@@ -52,7 +52,7 @@ def adapter_state(unet):
             get_peft_model_state_dict(unet).items()}
 
 
-def export_adapter(unet, directory, protocol, step):
+def export_adapter(unet, directory, protocol, step, selection=None):
     from diffusers import StableDiffusionPipeline
     from diffusers.utils import convert_state_dict_to_diffusers
     directory = Path(directory)
@@ -66,6 +66,7 @@ def export_adapter(unet, directory, protocol, step):
         "schema": SCHEMA, "base_model": protocol["base_model"],
         "train": protocol["train"], "caption": protocol["caption"], "step": step,
         "protocol_sha256": fingerprint(protocol), "weights_sha256": sha256(weights),
+        "selection": selection,
     })
 
 
@@ -90,7 +91,7 @@ def restore_rng(state, device):
         torch.cuda.set_rng_state(state["cuda"].cpu(), device)
 
 
-def save_checkpoint(output, unet, optimizer, protocol, step, history, elapsed, device):
+def save_checkpoint(output, unet, optimizer, protocol, step, history, elapsed, device, validation_state=None):
     import torch
     output = Path(output)
     checkpoints = output / "checkpoints"
@@ -103,7 +104,7 @@ def save_checkpoint(output, unet, optimizer, protocol, step, history, elapsed, d
         export_adapter(unet, temporary / "adapter", protocol, step)
         torch.save({"lora": adapter_state(unet), "optimizer": optimizer.state_dict(),
                     "rng": rng_state(device), "step": step, "history": history,
-                    "elapsed": elapsed}, temporary / "state.pt")
+                    "elapsed": elapsed, "validation": validation_state}, temporary / "state.pt")
         write_json(temporary / "checkpoint.json", {
             "protocol_sha256": fingerprint(protocol), "step": step,
             "state_sha256": sha256(temporary / "state.pt"),
@@ -116,16 +117,20 @@ def save_checkpoint(output, unet, optimizer, protocol, step, history, elapsed, d
     return destination
 
 
-def train(data, output, config, device_name="cuda:0", resume=False, stop_after=None):
+def train(data, output, config, device_name="cuda:0", resume=False, stop_after=None, validation_data=None):
     import numpy as np
     import torch
     from peft import set_peft_model_state_dict
     from PIL import Image
+    from validation import disjoint, noise_loss
 
     if int(os.environ.get("WORLD_SIZE", "1")) != 1:
         raise ValueError("Use one process/GPU per training run; distributed training is not enabled")
     data, output = Path(data).resolve(), Path(output).resolve()
     inventory = load_prepared(data)
+    validation_inventory = load_prepared(validation_data) if validation_data else None
+    if validation_inventory:
+        disjoint(inventory, validation_inventory)
     if inventory["caption"] != config["caption"]:
         raise ValueError("Caption changed; prepare a new dataset")
     settings = config["train"]
@@ -136,6 +141,9 @@ def train(data, output, config, device_name="cuda:0", resume=False, stop_after=N
         protocol = {"schema": SCHEMA, "base_model": reference, "model_spec": config["model"],
                     "data_sha256": inventory["sha256"], "caption": config["caption"],
                     "train": settings, "versions": versions(), "device_type": device.type}
+        if validation_inventory:
+            protocol["validation"] = {"data_sha256": validation_inventory["sha256"],
+                                      **config["validation"], "selection": "minimum_fixed_noise_mse"}
         if old and old != protocol:
             raise ValueError("Training protocol changed; choose a new output directory")
         if (output / "trained.json").exists():
@@ -172,6 +180,7 @@ def train(data, output, config, device_name="cuda:0", resume=False, stop_after=N
         with torch.no_grad():
             prompt = text_encoder(tokens)[0]
         step, history, previous_time = 0, [], 0.0
+        validation_state = {"history": [], "best_step": None, "best_loss": None}
         if resume:
             checkpoint = output / read_json(output / "latest.json")["checkpoint"]
             metadata = read_json(checkpoint / "checkpoint.json")
@@ -184,6 +193,7 @@ def train(data, output, config, device_name="cuda:0", resume=False, stop_after=N
                 raise ValueError("Checkpoint adapter does not match UNet")
             optimizer.load_state_dict(state["optimizer"])
             step, history, previous_time = state["step"], state["history"], state["elapsed"]
+            validation_state = state.get("validation") or validation_state
             restore_rng(state["rng"], device)
             if stop_after is not None and stop_after <= step:
                 raise ValueError("stop-after must be greater than the resumed step")
@@ -199,6 +209,10 @@ def train(data, output, config, device_name="cuda:0", resume=False, stop_after=N
         start = time.monotonic()
         max_steps = min(settings["max_steps"], stop_after) if stop_after is not None else settings["max_steps"]
         last_saved = step if resume else -1
+        if validation_inventory and not validation_state["history"]:
+            baseline = noise_loss(components, prompt, validation_data, validation_inventory,
+                                  device, dtype, config["validation"])
+            validation_state["history"].append({"step": 0, "noise_mse": baseline})
         while step < max_steps:
             epoch, batch = divmod(step, batches_per_epoch)
             order = torch.randperm(len(rows), generator=torch.Generator().manual_seed(seed + epoch)).tolist()
@@ -239,17 +253,38 @@ def train(data, output, config, device_name="cuda:0", resume=False, stop_after=N
             if step % 25 == 0 or step == max_steps:
                 write_csv(output / "loss.csv", history, ["step", "loss", "seconds"])
             if step % settings["checkpoint_every"] == 0 or step == max_steps:
-                save_checkpoint(output, unet, optimizer, protocol, step, history, elapsed, device)
+                if validation_inventory and (step % settings["checkpoint_every"] == 0 or step == settings["max_steps"]):
+                    value = noise_loss(components, prompt, validation_data, validation_inventory,
+                                       device, dtype, config["validation"])
+                    validation_state["history"].append({"step": step, "noise_mse": value})
+                    if validation_state["best_loss"] is None or value < validation_state["best_loss"]:
+                        validation_state.update(best_step=step, best_loss=value)
+                    write_csv(output / "validation.csv", validation_state["history"], ["step", "noise_mse"])
+                elapsed = previous_time + time.monotonic() - start
+                save_checkpoint(output, unet, optimizer, protocol, step, history, elapsed, device, validation_state)
                 last_saved = step
         if step < settings["max_steps"]:
             return {"status": "paused", "step": step, "checkpoint_step": last_saved}
         # A completed checkpoint can be resumed just to reconstruct final artifacts.
         adapter = output / "adapter"
-        export_adapter(unet, adapter, protocol, step)
+        selected_step = validation_state["best_step"] if validation_inventory else step
+        selection = {"method": "minimum_fixed_noise_mse" if validation_inventory else "fixed_budget",
+                     "selected_step": selected_step, "completed_steps": step}
+        if validation_inventory:
+            best_dir = output / "checkpoints" / f"step-{selected_step:06d}"
+            best_metadata = read_json(best_dir / "checkpoint.json")
+            if sha256(best_dir / "state.pt") != best_metadata["state_sha256"]:
+                raise ValueError("Selected checkpoint is corrupted")
+            best = torch.load(best_dir / "state.pt", map_location="cpu", weights_only=True)
+            set_peft_model_state_dict(unet, best["lora"])
+            selection.update(validation_sha256=validation_inventory["sha256"],
+                             validation_loss=validation_state["best_loss"])
+            write_csv(output / "validation.csv", validation_state["history"], ["step", "noise_mse"])
+        export_adapter(unet, adapter, protocol, selected_step, selection)
         write_csv(output / "loss.csv", history, ["step", "loss", "seconds"])
         result = {"status": "complete", "step": step, "training_seconds":
                   previous_time + time.monotonic() - start,
                   "adapter_sha256": sha256(adapter / "pytorch_lora_weights.safetensors"),
-                  "protocol_sha256": fingerprint(protocol)}
+                  "protocol_sha256": fingerprint(protocol), "selection": selection}
         write_json(output / "trained.json", result)
         return result

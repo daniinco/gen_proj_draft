@@ -9,7 +9,7 @@
 ```text
 united/
 ├── compositor/       # Участник 1: кропы, шаблоны, вставки — исходный код
-├── generator/        # Участник 2: LoRA, C/D, слепая оценка H1
+├── generator/        # Участник 2: LoRA, CV, C/D, H1 и PDF-раздел
 ├── detector/         # Участник 3: YOLO и оценка — исходный код
 ├── data/
 │   ├── crops/        # 207 реальных кропов для LoRA + манифест
@@ -59,7 +59,7 @@ united/
 python3.12 -m venv .venv-role2
 source .venv-role2/bin/activate
 python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cu126
-python -m pip install -r generator/requirements.txt
+python -m pip install -r generator/requirements-report.txt
 ```
 
 ## Проверка сборки
@@ -75,39 +75,44 @@ python3 tools/check_project.py --json
 
 ## Рабочий процесс участника 2
 
-Подготовка кропов и короткое обучение не требуют ни исходных фотографий A, ни COCO:
+Полная последовательность — в [generator/README.md](generator/README.md). Для исследования добавлены внутренние CV-разбиения по исходным кадрам, выбор чекпоинта, подбор силы img2img на dev, отдельный финальный H1 и сборка PDF-раздела. Исходные splits детектора не меняются.
 
 ```bash
 python generator/run.py prepare --crops data/crops \
   --splits report/split_ids_v2.csv --out runs/role2/data
 
+# Сначала короткий технический пилот на A100:
 python generator/run.py train --data runs/role2/data \
   --config generator/pilot.yaml --out runs/role2/pilot --device cuda:0
+
+python generator/run.py study-init --data runs/role2/data \
+  --templates data/templates/templates.csv --out runs/role2/study
+python generator/run.py study-run --study runs/role2/study --device cuda:0
 ```
 
-Для основного обучения замените конфигурацию на `generator/config.yaml`, а выходной каталог — на `runs/role2/main`. Команды генерации ниже используют текущие переданные шаблоны; перед финальным сравнением нужно отдельно решить известные проблемы данных. Объединение их не меняет.
+Далее два человека независимо оценивают все dev-пакеты; `h1-report` сохраняет оценки в `trials/<id>/report`. Только после их согласования:
 
 ```bash
-python generator/run.py generate --templates data/templates/templates.csv \
-  --pool train --modes C D --adapter runs/role2/main/adapter \
-  --out runs/role2/generation --device cuda:0
-
-python generator/run.py generate --templates data/templates/templates.csv \
-  --pool h1 --modes C D --adapter runs/role2/main/adapter \
-  --out runs/role2/generation --device cuda:0
-
-python generator/run.py h1-pack --generation runs/role2/generation --out runs/role2/h1
+python generator/run.py study-select --study runs/role2/study
+python generator/run.py study-final --study runs/role2/study --device cuda:0
 ```
 
-Результаты для вставки лежат в `runs/role2/generation/train/C/` и `train/D/`, файлы называются по `template_id`. Группа `h1/` не используется для обучения детектора. Генератор принимает исходный CSV участника 1 и сохраняет оба поля `text_latin`/`text_cyrillic`.
+Результаты для вставки: `runs/role2/study/final/production/train/C/` и `D/`, файлы называются по `template_id`. Группа H1 не используется для обучения детектора. После независимой оценки всех финальных H1-пакетов и создания `final/h1/seed_<seed>/report`:
+
+```bash
+python generator/run.py study-report --study runs/role2/study \
+  --out runs/role2/study-report --pdf
+```
+
+Отчёт строится по завершённым запускам и реальным оценкам. Это раздел генератора: его нужно объединить с H2 и остальными разделами команды. CPU-тесты кода пройдены, реальные A100-эксперименты ещё предстоят.
 
 ## Передача между ролями
 
 **После пополнения исходных данных роли 1**, в её отдельном окружении, к существующему интерфейсу можно передать результаты генератора:
 
 ```bash
-python compositor/insert_plates.py --mode C --generations runs/role2/generation/train/C
-python compositor/insert_plates.py --mode D --generations runs/role2/generation/train/D
+python compositor/insert_plates.py --mode C --generations runs/role2/study/final/production/train/C
+python compositor/insert_plates.py --mode D --generations runs/role2/study/final/production/train/D
 ```
 
 Скрипт использует `data/insertions/insertion_protocol.csv` и создаёт `data/detector/C.yaml`, `D.yaml` и соответствующие `synthetic_C/D`. Извлечение кропов и рендер шаблонов при сборке не запускались: существующие изображения и B сохранены как получены.

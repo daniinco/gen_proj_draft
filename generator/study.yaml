@@ -1,0 +1,10 @@
+# Selection uses only crops from detector train and a subset of train templates.
+folds: 3
+split_seed: 2026
+training_seeds: [42]
+development_templates: 24
+development_seed: 42
+strengths: [0.25, 0.35, 0.5]
+final_training_seed: 42
+final_generation_seeds: [42, 137, 2026]
+h1_pairs: 100

@@ -13,6 +13,9 @@ train:
   checkpoint_every: 250
   precision: bf16
   max_grad_norm: 1.0
+validation:
+  seed: 137
+  noise_samples: 2
 generation:
   seed: 42
   prompt: a close-up photograph of a Russian license plate

@@ -27,8 +27,13 @@ def adapter_metadata(directory, reference):
         raise ValueError("LoRA was trained on a different base model")
     if sha256(directory / "pytorch_lora_weights.safetensors") != metadata["weights_sha256"]:
         raise ValueError("LoRA weights changed or are corrupted")
-    if metadata["step"] != metadata["train"]["max_steps"]:
-        raise ValueError("Use the completed training adapter, not an intermediate checkpoint")
+    selection = metadata.get("selection")
+    if selection:
+        if selection["completed_steps"] != metadata["train"]["max_steps"] or (
+            selection["selected_step"] != metadata["step"]):
+            raise ValueError("Adapter selection does not come from completed training")
+    elif metadata["step"] != metadata["train"]["max_steps"]:
+        raise ValueError("Use the completed or validation-selected adapter")
     return metadata
 
 

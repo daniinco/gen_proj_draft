@@ -35,6 +35,12 @@ def check():
             errors.append(f"missing: {record['destination']}")
         elif digest(path) != expected:
             errors.append(f"changed: {record['destination']}")
+    for record in provenance.get("added_files", []):
+        path = ROOT / record["path"]
+        if not path.is_file():
+            errors.append(f"missing: {record['path']}")
+        elif digest(path) != record["sha256"]:
+            errors.append(f"changed: {record['path']}")
     preserved = {}
     for directory, group in (("compositor", "role1-code"), ("detector", "role3-code")):
         entries = [r for r in provenance["files"] if r["group"] == group]

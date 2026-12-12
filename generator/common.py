@@ -115,14 +115,16 @@ def load_config(path, seen=None):
     parent = config.pop("extends", None)
     if parent:
         config = _merge(load_config(path.parent / parent, seen), config)
-    if set(config) != {"model", "caption", "train", "generation"}:
-        raise ValueError("Config needs model, caption, train, generation")
+    config.setdefault("validation", {"seed": 137, "noise_samples": 2})
+    if set(config) != {"model", "caption", "train", "generation", "validation"}:
+        raise ValueError("Config needs model, caption, train, generation, validation")
     expected = {
         "model": {"id", "revision", "local_files_only"},
         "train": {"seed", "rank", "alpha", "learning_rate", "batch_size", "max_steps",
                   "checkpoint_every", "precision", "max_grad_norm"},
         "generation": {"seed", "prompt", "negative_prompt", "scheduler", "steps", "strength",
                        "guidance_scale", "lora_scale", "precision"},
+        "validation": {"seed", "noise_samples"},
     }
     for group, fields in expected.items():
         if not isinstance(config[group], dict) or set(config[group]) != fields:
@@ -158,6 +160,10 @@ def load_config(path, seen=None):
             raise ValueError("Seed must be an integer in [0, 2**32)")
     if not isinstance(config["caption"], str) or not config["caption"].strip():
         raise ValueError("A nonempty caption is required")
+    for key in ("seed", "noise_samples"):
+        value = config["validation"][key]
+        if type(value) is not int or value < (1 if key == "noise_samples" else 0):
+            raise ValueError(f"Invalid validation.{key}")
     return config
 
 

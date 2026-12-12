@@ -97,17 +97,17 @@ def load_templates(manifest_path, root=None):
         if len(paths) != 1:
             raise ValueError("Provide one unambiguous path or template_path column")
         relative = paths.pop()
-        inferred = set(Path(relative).parts) & {"train", "h1"}
+        inferred = set(Path(relative).parts) & {"train", "h1", "dev"}
         pool = row.get("pool", "").strip()
         if not pool and len(inferred) == 1:
             pool = inferred.pop()
-        if pool not in {"train", "h1"} or (inferred and inferred != {pool}):
+        if pool not in {"train", "h1", "dev"} or (inferred and inferred != {pool}):
             raise ValueError(f"Missing or ambiguous pool: {template_id}")
         path = contained_file(root, relative)
         check_image(path)
         digest = sha256(path)
         if digest in content_pools and content_pools[digest] != pool:
-            raise ValueError("Identical template images overlap train and h1")
+            raise ValueError("Identical template images overlap pools")
         content_pools[digest] = pool
         ids.add(template_id)
         result.append({"template_id": template_id, "pool": pool, "path": str(path),
