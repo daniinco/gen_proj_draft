@@ -185,9 +185,9 @@
       "bytes": 18130,
       "sha256": "b625fdd799a35491ba7f9d8d1210dcfdf6db56ea4ecee78a459c226ee1e3102f",
       "status": "adapted",
-      "assembled_sha256": "a0a477798e60fed1972bfbc8fbd769c031cc54a7cde04f4b76e7ee3cfad11486",
+      "assembled_sha256": "b26f50a9e0592326a2beb2878f954bef6716ce5fdd6d733c136dc6a5dd504b35",
       "adaptation": "Extended existing generator for LoRA/DoRA/LoCon comparison, staged parameter selection and deadline-safe restart; see generator/COMPARISON.md. Original SHA-256 retained.",
-      "assembled_bytes": 25574
+      "assembled_bytes": 25740
     },
     {
       "source": "final_project/generator/common.py",
@@ -24692,8 +24692,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "46e3e818dd25e93d1a9f4c7edd540022d0a5e5e44b927088d6187d34ce25ac60",
-      "bytes": 11856
+      "sha256": "2f0f02c4b7676dd7ff8aabbee50b59fbbb6c5a035df74432a2beb98d468fec78",
+      "bytes": 12059
     },
     {
       "path": "compositor/tests/conftest.py",
@@ -24722,8 +24722,8 @@
     },
     {
       "path": "docs/KNOWN_ISSUES.md",
-      "sha256": "fd7e2b727148aa76ef5b0ca35f4b8d2ceb9bc70031ab22e1d48af14de800a818",
-      "bytes": 5993
+      "sha256": "63ceb9372504a2ef3950dd99b9baabd68435557e0f24b228ded7307a35bac684",
+      "bytes": 6602
     },
     {
       "path": "docs/STATUS.md",
@@ -24747,8 +24747,8 @@
     },
     {
       "path": "generator/COMPARISON.md",
-      "sha256": "5ce0bef0ea3b2d4ac5ca48324752cb2f740aee59843b019de0ed3a929597e622",
-      "bytes": 16667
+      "sha256": "da2b75c955b7366dd03681508122670f56fd71185f1d3123ff4e36dd67c0e75a",
+      "bytes": 17379
     },
     {
       "path": "generator/await_review.py",
@@ -24869,6 +24869,11 @@
       "path": "docs/training_run_20261213.json",
       "sha256": "144520653374ec4ec0f659083cb5991936212fe26e8ae709096eeff9734272a6",
       "bytes": 4743
+    },
+    {
+      "path": "docs/generation_run_20261213.json",
+      "sha256": "c58aa63918b11bb0b6fb9fc1f366b65103ba5adadc1bd0dd4cb0c286d5448154",
+      "bytes": 8127
     }
   ],
   "updated_on": "2026-12-12"

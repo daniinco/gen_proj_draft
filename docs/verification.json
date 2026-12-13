@@ -195,7 +195,7 @@
     "real_h1_h2_executed": false,
     "role1_template_and_B_regeneration_executed": true,
     "limitations": [
-      "A100 screening, CV and final adapter training completed. Human dev ratings and final H1/H2 measurements remain pending.",
+      "A100 training, dev selection and final generation completed. Held-out H1 ratings and H2 measurements remain pending; dev photorealism is weak.",
       "Raw COCO export is unavailable; the complete prepared dataset bundle is available.",
       "Vehicle-level independence across splits is not proven."
     ],
@@ -256,7 +256,9 @@
       "browser_navigation_and_persistence_checked": true,
       "browser_csv_download_completed": false,
       "automatic_submission_selection_generation_checked": true,
-      "expired_deadline_does_not_start_generation_checked": true
+      "expired_deadline_does_not_start_generation_checked": true,
+      "real_submission_received": true,
+      "real_submission_sha256": "e623dff81d32f3c0fa8e1282f1b060f7937c401b52bf74d9223a300b0891f2a8"
     },
     "real_main_experiment_completed": false,
     "gpu_pilot": {
@@ -305,8 +307,20 @@
       "review_unique_images": 720,
       "main_exit_code": 0,
       "all_artifact_checks_passed": true,
-      "review_controller": "waiting_for_ratings_csv",
+      "review_controller": "complete",
       "gpu_released_after_training": true
+    },
+    "gpu_final_generation": {
+      "record": "docs/generation_run_20261213.json",
+      "images": 3900,
+      "h1_packs": 9,
+      "blank_images": 0,
+      "all_artifact_checks_passed": true,
+      "controller_exit_code": 0,
+      "gpu_released_before_booking_end": true,
+      "selected_variant": "locon",
+      "strength": 0.25,
+      "reused_identical_control_images": 300
     }
   }
 }
