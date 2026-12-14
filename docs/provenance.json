@@ -96,8 +96,8 @@
       "bytes": 9812,
       "sha256": "401115449b4da745c395d720c828ef39d9f25a22b03d1c7d5a709369808ae87e",
       "status": "adapted",
-      "assembled_sha256": "ff7f26fbf0f84a5adde00e882184cc605bf68a3ee42f5969b42cc9b8f7525daa",
-      "assembled_bytes": 11726,
+      "assembled_sha256": "3e687f1dcbd32b88ecf52dab4d518d01abd01da0852617b2dc270d0d47013e3e",
+      "assembled_bytes": 11641,
       "adaptation": "Integrated and repaired for the current runnable pipeline; see docs/INTEGRATION.md and docs/KNOWN_ISSUES.md. Original SHA-256 retained."
     },
     {
@@ -311,9 +311,9 @@
       "bytes": 7817,
       "sha256": "cbd45a2ad47c6c82b0325c54e4c4e052c8119377076560fc1aa46b45594ec9f0",
       "status": "adapted",
-      "assembled_sha256": "db72b65a643b00a1828c988061b0eccd788b6d84a203971e995d2c044b6e461b",
+      "assembled_sha256": "ac9c731502c6683cc8ac906f2d1187f2bc0c7cbaf420c8625da91ff9ce6caff6",
       "adaptation": "Integrated and repaired for the current runnable pipeline; see docs/INTEGRATION.md and docs/KNOWN_ISSUES.md. Original SHA-256 retained.",
-      "assembled_bytes": 8305
+      "assembled_bytes": 8276
     },
     {
       "source": "final_project/generator/training.py",
@@ -6371,8 +6371,8 @@
       "bytes": 1944,
       "sha256": "cb328e22b217acdebe1d33e16bc1d1d98384be46f41e67826eccbbf83e47df58",
       "status": "adapted",
-      "assembled_sha256": "9e2e6bd8d8cd7a9cb2fa015e0d436436a37011504c54d80a6b0fd702e525fa3c",
-      "assembled_bytes": 5189,
+      "assembled_sha256": "932b383b861d3042d9cb679f7cd377c25486926b993f810ad4a66ade522585c9",
+      "assembled_bytes": 5316,
       "adaptation": "Reviewed for course submission on 2026-12-14; role attribution and reported 10-epoch budget aligned. Original hash retained."
     },
     {
@@ -24695,8 +24695,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "292a457f231739b650316fa758bff2a5acf4f0369987a971ed92b358ceb23f24",
-      "bytes": 7073
+      "sha256": "49764a8a445a158d1719f153416215e3fd875b0df7482f3f723385ee417b40db",
+      "bytes": 7805
     },
     {
       "path": "compositor/tests/conftest.py",
@@ -24705,8 +24705,8 @@
     },
     {
       "path": "compositor/tests/test_pipeline.py",
-      "sha256": "3a6b8db963cf9b42fe17bfeb4e5b9dada5005936a17855f731f4c1e8dfae117e",
-      "bytes": 6320
+      "sha256": "e05f52d095b3458d178c19d87bad784e8756e2fef07ad57b14eee447e52e8eb0",
+      "bytes": 6280
     },
     {
       "path": "detector/tests/conftest.py",
@@ -24725,8 +24725,8 @@
     },
     {
       "path": "docs/KNOWN_ISSUES.md",
-      "sha256": "3730c6ded44716eb76c1bc10e93dfa65b137ebb103fce146511d568b156f530f",
-      "bytes": 11287
+      "sha256": "3dd9524147d6c6074b53d153da38c976fd507d8791e3b289b8006064e14edf80",
+      "bytes": 11504
     },
     {
       "path": "docs/STATUS.md",
@@ -24755,8 +24755,8 @@
     },
     {
       "path": "generator/await_review.py",
-      "sha256": "b309fa0f10d9c87c04654753befee22b8e37d78e68a38852a66a14b540d7a632",
-      "bytes": 7186
+      "sha256": "b5897abbf73d3315e0ad967ec459a154baaae7c1ed84d7c8a985b3907897b70a",
+      "bytes": 7122
     },
     {
       "path": "generator/budget.py",
@@ -24815,13 +24815,13 @@
     },
     {
       "path": "generator/tests/test_handoff.py",
-      "sha256": "d8abf96aea029780b3ba337e25c3bfc7683e4f3d91c6f4690c1267ff13a3efe5",
-      "bytes": 2623
+      "sha256": "5203e8de22388a43e4b7a9df4558829bb2e2fa83427363be3adbd776efea6fc7",
+      "bytes": 2594
     },
     {
       "path": "generator/tests/test_study.py",
-      "sha256": "97c1506dd245f1c2edfe3ea19703bc52f3e0c1e22cccaa6153e13ee50b3468f0",
-      "bytes": 8818
+      "sha256": "4bb79bd494fcb6d0d7dc9a27697b158a7b78a0c3c3cfe920ab80dcce11805d88",
+      "bytes": 8806
     },
     {
       "path": "generator/validation.py",

@@ -5,9 +5,9 @@ from pathlib import Path
 import pytest
 from PIL import Image, ImageDraw
 
-from common import fingerprint, load_config, read_csv, read_json, sha256, write_csv, write_json
+from common import fingerprint, load_config, read_csv, sha256, write_csv, write_json
 from data import load_prepared, load_templates, prepare
-from generation import pair_seed, verified_records
+from generation import pair_seed
 from h1 import CRITERIA, RATING_FIELDS, make_pack, report
 
 

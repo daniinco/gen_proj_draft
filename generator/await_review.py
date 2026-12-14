@@ -71,7 +71,6 @@ def run_worker(args):
                 status(inbox, 'waiting_for_training_and_review_pack')
                 time.sleep(args.poll_seconds)
                 continue
-            accepted = review / 'private/submitted_ratings.csv'
             if not (root / 'selection.json').exists():
                 source = inbox / 'ratings.csv'
                 if not source.exists():

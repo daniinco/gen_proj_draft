@@ -6,7 +6,6 @@ from pathlib import Path
 
 from PIL import Image
 
-from common import read_json
 from data import prepare
 from generation import generate
 from training import train

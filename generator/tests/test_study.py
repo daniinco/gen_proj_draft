@@ -12,7 +12,7 @@ from data import prepare
 from h1 import CRITERIA, RATING_FIELDS, report
 from research_stats import clustered_delta, mean_ci
 from reporting import build_report
-from study import (grouped_folds, initialize, load_selection, load_study, materialize,
+from study import (grouped_folds, initialize, load_selection, materialize,
                    run_development, run_final, select, summarize_final)
 from validation import disjoint
 from training import train

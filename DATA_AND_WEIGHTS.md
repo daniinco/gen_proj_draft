@@ -4,7 +4,7 @@
 
 Основной набор — [Russian License Plates Detector v2, RU ANRP](https://universe.roboflow.com/ru-anrp/russian-license-plates-detector/dataset/2), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Чтобы получить данные, скачайте оригинальный экспорт COCO JSON и подготовьте его по [инструкции детектора](detector/README.md).
 
-В отчете доступны [ID кадров по выборкам](report/split_ids_v2.csv) и [параметры разбиения с контрольной суммой архива](report/data_split_v2.json). Рабочие изображения и разметка хранятся локально; исходный COCO ZIP в текущей передаче отсутствует. Для запуска используйте готовый пакет данных. Повторное извлечение из исходного ZIP — отдельный путь подготовки с нуля.
+В отчёте доступны ID кадров по выборкам и контрольная сумма исходного архива. Для запуска на зафиксированных данных используйте готовый пакет. Для подготовки с нуля исходный COCO ZIP будет доступен в папке Google Диска. [ID кадров](report/split_ids_v2.csv) · [Параметры разбиения и SHA-256](report/data_split_v2.json) · [Исходный экспорт](https://drive.google.com/drive/folders/1qgigOf7bAB33MkxIkfMRhQL7CZxXp9Wc) · [Подготовка данных](docs/REPRODUCE.md#подготовка-данных-из-исходного-coco)
 
 Для отдельного технического пилота использован [Car_plate_detecting_dataset, AY000554](https://huggingface.co/datasets/AY000554/Car_plate_detecting_dataset) на основе AUTO.RIA Numberplate Dataset, © 2018–2024 ARS Online OU, [CC BY 4.0](https://huggingface.co/datasets/AY000554/Car_plate_detecting_dataset/blob/main/license.txt). Метрики пилотов приведены в [разделе отчета](report/detection.md).
 

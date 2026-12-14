@@ -4,7 +4,6 @@
 Daniil Klochkov: generator/demo responsibility. Uses existing ratings; never rerates images.
 """
 import argparse
-import csv
 import hashlib
 import html
 import json

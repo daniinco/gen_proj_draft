@@ -131,8 +131,6 @@ def load_modes(data_dir, modes):
         if mode not in {*modes, "A"}:
             continue
         location = data_dir / f"{mode}.yaml"
-        if not location.exists() and mode not in {*modes, "A"}:
-            continue
         config = yaml.safe_load(location.read_text(encoding="utf-8"))
         root = location.parent / config.get("path", ".")
         if mode == "A" and ("val" not in config or "test" not in config):

@@ -22,16 +22,18 @@
 
 ## Воспроизведение
 
-**Начните с [пошаговой инструкции](docs/REPRODUCE.md).** Клонирования GitHub недостаточно: Даниил передаёт два отдельных архива, для которых пока нет публичного URL.
+Для запуска на подготовленных данных нужны два архива из таблицы. Их передаёт Даниил. [Пошаговая инструкция](docs/REPRODUCE.md)
 
 | Пакет | Содержимое |
 |---|---|
 | `project-data-20261214.tar.gz` | 500/120/250 реальных кадров; 207 кропов, из них 145 отобранных; 350 train + 100 H1-шаблонов; 350 вставок B; таблицы и протоколы |
 | `project-reproduction-20261214.tar.gz` | 3 адаптера, 24 детектора, новые dev/H1-входы, сохранённые production C/D и полная H1-галерея |
 
+Для **подготовки данных с нуля** нужны исходные фотографии и разметка **COCO JSON** из Russian License Plates Detector v2. Исходный экспорт будет доступен в папке Google Диска. Распакуйте его в `Russian_License_Plates_Detector_v2_accurate_polygon_annotation_coco/` в корне проекта для извлечения кропов. [Папка с сырыми данными](https://drive.google.com/drive/folders/1qgigOf7bAB33MkxIkfMRhQL7CZxXp9Wc) · [Подготовка из COCO](docs/REPRODUCE.md#подготовка-данных-из-исходного-coco)
+
 Реестры и контрольные суммы: [data](docs/data_inventory.json), [assets](docs/reproduction_inventory.json), [архивы](docs/submission_packages.json). Источники и условия использования: [DATA_AND_WEIGHTS.md](DATA_AND_WEIGHTS.md), [риски и этика](docs/ETHICS.md).
 
-После установки зависимостей по инструкции:
+Чтобы импортировать готовые пакеты после установки зависимостей, выполните команды из корня проекта.
 
 ```bash
 python tools/data_bundle.py import --archive /path/project-data-20261214.tar.gz

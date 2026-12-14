@@ -31,6 +31,21 @@ python tools/audit_submission.py
 
 Базовая SD 1.5 и ControlNet не дублируются в архиве. Их исходники закреплены в `configs/reproduction/{img,text,control}.json`: SD commit `451f4fe16113bff5a5d2269ed5ad43b0592e9a14`, ControlNet commit `115a470d547982438f70198e353a921996e2e819`. При первой генерации нужен интернет для Hugging Face или заранее заполненный кеш. Это не обучение новых весов.
 
+### Подготовка данных из исходного COCO
+
+Для подготовки с нуля скачайте исходный экспорт **Russian License Plates Detector v2 в формате COCO JSON** с фотографиями и разметкой. Экспорт будет доступен в общей папке Google Диска. Для повторения разбиения из отчёта сверьте SHA-256 исходного ZIP с полем `archive_sha256`. [Сырые данные](https://drive.google.com/drive/folders/1qgigOf7bAB33MkxIkfMRhQL7CZxXp9Wc) · [Контрольная сумма и параметры разбиения](../report/data_split_v2.json)
+
+1. Распакуйте копию экспорта в каталог `Russian_License_Plates_Detector_v2_accurate_polygon_annotation_coco/` в корне проекта. Внутри должны быть папки `train/`, `valid/` и `test/` с фотографиями и файлом `_annotations.coco.json` в каждой. Для другого пути укажите `coco_root` в копии `compositor/config.yaml`.
+2. Передайте исходный ZIP конвертеру, чтобы собрать базовую выборку A в новом каталоге.
+
+   ```bash
+   python detector/prepare_roboflow.py /path/to/roboflow-v2.zip runs/from_coco/detector
+   ```
+
+3. В копии конфига композитора задайте `detector_data: runs/from_coco/detector` и `manifest: runs/from_coco/detector/split_manifest.csv`. Продолжите с извлечения кропов, подготовки шаблонов и вставок B в новых выходных каталогах. [Инструкция композитора](../compositor/README.md#пересоздание-с-нуля)
+
+Готовый `project-data-20261214.tar.gz` уже содержит отобранные кропы и исправленную обучающую разметку эксперимента. Для повторения метрик с сохранёнными весами используйте этот пакет и архив воспроизведения из таблицы выше.
+
 ## 2. Проверить готовые результаты без GPU
 
 ```bash
