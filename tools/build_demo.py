@@ -40,7 +40,7 @@ def build(source, out):
 body{font:16px system-ui;margin:24px;background:#f3f5f7;color:#152435}header{max-width:1000px}label{display:inline-block;margin:8px}select,input{font:inherit;padding:8px}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px}article{background:white;padding:12px;border-radius:10px}img{width:100%;height:auto}h2{font-size:15px}p{line-height:1.5}article[hidden]{display:none}
 </style><header><h1>Генерация номеров: все 500 примеров H1</h1>
 <p>Синтетические изображения, не документы реальных автомобилей. C — без LoCon, D — с LoCon; text — из шума, control — с контурами. baseline_D — исходный img2img с LoCon.</p>
-<p>Критерии: целая табличка, компоновка, отсутствие крупных артефактов, реализм (1/0). Оценил один AI-ассистент, участвовавший в разработке. Это не независимая человеческая экспертиза и не проверка точного текста.</p>
+<p>Критерии: целая табличка, компоновка, отсутствие крупных артефактов, реализм (1/0). Оценил AI-ассистент Астра, участвовавший в разработке. Затем команда визуально проверила согласованность оценок с изображениями; отдельный протокол и доля совпадений не фиксировались. Это не независимая человеческая экспертиза и не проверка точного текста.</p>
 <p>Пригодны и реалистичны: baseline_D 0/100; text_C 0/100; text_D 99/100; control_C 0/100; control_D 95/100. Лучший средний mAP детектора — у реальных данных A (0,7417), а не у синтетики.</p>
 <label>Режим <select id="group"><option value="">Все</option>OPTIONS</select></label>
 <label><input type="checkbox" id="bad">Только не прошедшие совместный критерий</label>
