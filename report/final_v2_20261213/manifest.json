@@ -1,11 +1,13 @@
 {
   "report": "otchet.md",
-  "images": 9,
-  "version": 3,
+  "images": 11,
+  "version": 4,
+  "source_commit": "d9507d8",
   "files": {
     "base_vs_locon.png": "569767550fd159f93994a6c1cc07a85a9b0e6c30de0d2e66b7d7d1951dc1409e",
     "evidence/adapter_comparison.csv": "dad24f03d35f8487b3cffb6e766f7764bd708516a8f8aa027972d46cc6465504",
     "evidence/appearance_gap.json": "7f1cc491d1fea7233e8673c566ddcd1a73e7b86aab751ac37d399727c619f665",
+    "evidence/data_examples.json": "aaa5b6bcb0076f64c0b943d84da6a69fddaac6905d3561fae05c7f736491c003",
     "evidence/diagnosis_visual_notes.json": "33c7adc07b703384a0566ba5e4ce0ca947b12f2c3e2c2b321b76dbe77c60ea8f",
     "evidence/diagnostic_followup_notes.json": "e9f6389852ab640d447095120cfe0aea0562be61e8347b4427161fea67487252",
     "evidence/diagnostic_protocol.json": "c76cc379a7adfa06237ef5f650fb4addca995905041aac06d0097ced810946f2",
@@ -15,6 +17,7 @@
     "evidence/initial_h2_per_seed.csv": "209214f84421657bbbe7aed54e9a27ff0fe333c2b6831659075586a774b8f9b2",
     "evidence/initial_h2_summary.csv": "14399cc6dbcbad7491c31ffbfab41e4262853efcb622c5c1b6a1bf52758c6946",
     "evidence/neighbor_audit.json": "2f21828c049c6e304dc7e1034b72a2a766c7b1de1ce740a60018be172d284faa",
+    "evidence/refresh_checks.json": "230e7b330ba137f66d5dea5287c7280bbaeeead60a41555277c08aff7ea92b85",
     "evidence/revision_h1_ratings.csv": "cdd4425da1222aacc79a5ba6f9f43ffadec3878a492002a2adace08fcc951702",
     "evidence/revision_h1_summary.json": "92357ed307e7ecffa49afebe56c68d6980eea37a9eaec620b18eeeadf205b90a",
     "evidence/revision_h2_deltas.csv": "9efb39b22a59dde41be22a5a8776c86d5906c74df081fe840d2fe1d6be03ad1a",
@@ -23,6 +26,7 @@
     "evidence/scheduler_audit.json": "c8d12857b8fb929d02854d24b0163ad91de981596e743fe91647e605fe9aa19e",
     "evidence/selection.json": "92cb9b6644649c6cffd5f5f4f9c8fbfc4f3b7bf2d1f0ba6720e9557f50ad6c78",
     "images/composited_examples.png": "91b7200dc782d82487e0ea3822a7b1a0ee37a536c6ea05dad254a6ff1ec55f57",
+    "images/data_examples.png": "8bf2a581e7e847d4efc6becaffdf863015cfa4d5cca02ac4e8f581d5e3664ada",
     "images/dev_examples.png": "fbb2d6e280a0c374d102b128028c2491762e035e6557ec1ab569c4d35a390d5d",
     "images/failures.png": "e5ce2990f048e4abd04865b153e6d669109befa8496077032ff0dc3145873702",
     "images/h1_examples.png": "217b0f2de520e93ae573732c09af1c776566e19846ad4b3c582d4300798e7aa4",
@@ -30,6 +34,7 @@
     "images/initial_D_usable.png": "0d0cce12e099803ba4c4932db7ea74e3c58b6d7cf968e3eb429706a8aca79826",
     "images/initial_validation.png": "b2292d4c1e52da692d617dffeea9f03afc0fc4236e053ff6b5b46484ff64cfc0",
     "images/nearest_training.png": "23a736c2971d0332fc8f3facb7bfd593bf2d822fd0ab2e82671331bcba5a5f7b",
-    "otchet.md": "ad963113c30ee066f3c76def160b925d046d31b3362fe24dfb41bdbfb4b61cad"
+    "images/pipeline.png": "9f9719ab50a0d6658086c05e0fff0561b9ab466c7bf72b643e5b04fe2624a613",
+    "otchet.md": "ddb8aea77b734e375015b25b8dba28be3ab2df334bdfbeeab0b861da08e4a7ce"
   }
 }

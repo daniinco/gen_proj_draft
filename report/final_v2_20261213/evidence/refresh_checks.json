@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-14",
+  "source_commit": "1f63ffbf0543dd9a2dd35b8a8d90d28e10ef68b3",
+  "tests": {
+    "command": "python -m pytest tools/tests -q --disable-warnings",
+    "passed": 16,
+    "real_model_inference": false
+  },
+  "audit": {
+    "status": "passed",
+    "h2_summary_rows_recomputed": 10,
+    "h1_images_recomputed": 500,
+    "h1": {
+      "control_C": {
+        "n": 100,
+        "usable": 34,
+        "realistic": 0,
+        "joint": 0
+      },
+      "control_D": {
+        "n": 100,
+        "usable": 96,
+        "realistic": 99,
+        "joint": 95
+      },
+      "text_C": {
+        "n": 100,
+        "usable": 0,
+        "realistic": 0,
+        "joint": 0
+      },
+      "text_D": {
+        "n": 100,
+        "usable": 99,
+        "realistic": 100,
+        "joint": 99
+      },
+      "baseline_D": {
+        "n": 100,
+        "usable": 100,
+        "realistic": 0,
+        "joint": 0
+      }
+    },
+    "split_frame_ids": {
+      "train": 500,
+      "val": 120,
+      "test": 250
+    },
+    "selected_train_crops": 145,
+    "train_insertions": 350,
+    "fresh_template_pairs_disjoint": true,
+    "per_epoch_exposures": {
+      "A_real": 1000,
+      "B_real": 594,
+      "B_synthetic": 406
+    },
+    "limitations": [
+      "Frame IDs/content disjointness does not rule out different views of the same car.",
+      "Cannot establish chronological independence of every historical decision.",
+      "Repeated test use and non-nested CV remain limitations; no new model training performed."
+    ]
+  },
+  "report_checks": {
+    "previous_table_rows_preserved": 84,
+    "all_previous_images_and_evidence_unchanged": true,
+    "figure_count": 11,
+    "local_links_resolve": 16,
+    "new_model_training_or_inference": false
+  }
+}
