@@ -24695,8 +24695,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "5bc885947279e6342c4db9fe494ee2b2a22ea6d03d3505d787573a88048c8d8e",
-      "bytes": 7098
+      "sha256": "292a457f231739b650316fa758bff2a5acf4f0369987a971ed92b358ceb23f24",
+      "bytes": 7073
     },
     {
       "path": "compositor/tests/conftest.py",
@@ -24725,13 +24725,13 @@
     },
     {
       "path": "docs/KNOWN_ISSUES.md",
-      "sha256": "cd61455067cb047dba8e51c23d367296bc20bbc619db189d0192b1cafe561c94",
-      "bytes": 9735
+      "sha256": "c0cf23073049ab0be8be751edb9d790805da7b7be8ebff38174aeca9eec06aed",
+      "bytes": 10510
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "a64d2c708a3d242d7e98c5687697c405138854c1524c21cd8a168f0980c72ae2",
-      "bytes": 2416
+      "sha256": "58252795813071968f969bcadbfa7e15a324d7a2adfd326b631c7a193a532f6e",
+      "bytes": 2469
     },
     {
       "path": "docs/annotation_corrections.json",
