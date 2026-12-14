@@ -1,8 +1,8 @@
 {
   "report": "otchet.md",
   "images": 11,
-  "version": 8,
-  "source_commit": "34397cedb03d3bd5701eca4c86c83759d065409e",
+  "version": 9,
+  "source_commit": "476d00086f42a5b7343dcd7d30f9656f81c98cbb",
   "files": {
     "base_vs_locon.png": "569767550fd159f93994a6c1cc07a85a9b0e6c30de0d2e66b7d7d1951dc1409e",
     "evidence/adapter_comparison.csv": "dad24f03d35f8487b3cffb6e766f7764bd708516a8f8aa027972d46cc6465504",
@@ -36,6 +36,6 @@
     "images/initial_validation.png": "b2292d4c1e52da692d617dffeea9f03afc0fc4236e053ff6b5b46484ff64cfc0",
     "images/nearest_training.png": "23a736c2971d0332fc8f3facb7bfd593bf2d822fd0ab2e82671331bcba5a5f7b",
     "images/pipeline.png": "9f9719ab50a0d6658086c05e0fff0561b9ab466c7bf72b643e5b04fe2624a613",
-    "otchet.md": "f7da0d5ea959b69c0bf592a20be9a117763df9a3d2bfa905fec6f104d5f9ff10"
+    "otchet.md": "7616afbba3b38b6aadc6dabc3decf0c4ed291149feea0605e332b56fd81a760c"
   }
 }
