@@ -10,6 +10,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
+import tempfile
 
 import yaml
 import data_bundle
@@ -50,6 +51,59 @@ def initialize(out, recipe):
     (out / 'recipe.json').write_text(json.dumps({'recipe': recipe}, indent=2))
 
 
+def restore_weights(out, recipe):
+    """Restore the recorded H2 protocol and matching detector weights."""
+    detector = out / 'detector'
+    protocol = detector / 'protocol.json'
+    # All three recipes used the same recorded H2 settings and initial YOLO weights.
+    recorded = json.loads((ROOT / 'docs/h2_run_20261213.json').read_text())
+    settings = yaml.safe_load((out / 'detector.yaml').read_text())
+    seeds = settings.pop('seeds')  # detector/run.py locks settings independently of seeds.
+    settings['initial_weights_sha256'] = data_bundle.digest(ROOT / settings['model'])
+    if settings != recorded['protocol'] or seeds != recorded['seeds']:
+        raise ValueError('Detector settings or initial weights differ from the recorded H2 run')
+    if protocol.exists() and json.loads(protocol.read_text()) != settings:
+        raise ValueError(f'Incompatible detector protocol: {protocol}. Choose a new --out.')
+
+    # Each versioned trained.json binds a checkpoint to its mode, seed and data.
+    inventory = json.loads((ROOT / 'docs/reproduction_inventory.json').read_text())
+    hashes = {ROOT / row['path']: row['sha256'] for row in inventory['files']
+              if row['path'].endswith('/trained.json')}
+    targets = []
+    for mode in 'ABCD':
+        arm = mode if mode in 'AB' else f'{mode}_{recipe}'
+        manifest = json.loads((detector / 'data' / mode / 'manifest.json').read_text())
+        for seed in seeds:
+            source = ASSETS / 'detectors' / arm / str(seed)
+            target = detector / 'train' / mode / str(seed)
+            # Old restores may already contain the weights but lack protocol.json.
+            folder = target if target.exists() else source
+            metadata = folder / 'trained.json'
+            checkpoint = folder / 'weights/best.pt'
+            if (folder / '.training').exists() or not metadata.is_file() or not checkpoint.is_file():
+                raise ValueError(f'Incomplete detector run: {folder}')
+            if data_bundle.digest(metadata) != hashes.get(source / 'trained.json'):
+                raise ValueError(f'{metadata} differs from the reproduction inventory')
+            info = json.loads(metadata.read_text())
+            if info['inventory_sha256'] != manifest['inventory_sha256']:
+                raise ValueError(f'{arm}/{seed}: saved weights belong to different data')
+            if (info['mode'], info['seed']) != (mode, seed) or (
+                    data_bundle.digest(checkpoint) != info['checkpoint_sha256']):
+                raise ValueError(f'{arm}/{seed}: checkpoint does not match trained.json')
+            if folder == source:
+                targets.append((source, target))
+
+    with tempfile.TemporaryDirectory(dir=detector) as tmp:
+        for source, target in targets:
+            staged = shutil.copytree(source, Path(tmp) / 'checkpoint')
+            target.parent.mkdir(parents=True, exist_ok=True)
+            staged.rename(target)
+        if not protocol.exists():
+            staged = Path(tmp) / 'protocol.json'
+            staged.write_text(json.dumps(settings, indent=2) + '\n')
+            protocol.hardlink_to(staged)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('stage', choices=['init', 'generate', 'h1', 'restore-generations',
@@ -73,21 +127,7 @@ def main():
             raise ValueError('Saved production images are missing; import the reproduction bundle')
         shutil.copytree(source, out / 'production')
     elif args.stage == 'restore-weights':
-        targets = []
-        for mode in ['A', 'B', 'C', 'D']:
-            arm = mode if mode in ['A', 'B'] else f'{mode}_{args.recipe}'
-            manifest = json.loads((out / f'detector/data/{mode}/manifest.json').read_text())
-            for seed in [42, 137, 2026]:
-                source = ASSETS / f'detectors/{arm}/{seed}'
-                info = json.loads((source / 'trained.json').read_text())
-                if info['inventory_sha256'] != manifest['inventory_sha256']:
-                    raise ValueError('Saved weights belong to different data; do not attach them to a new run')
-                target = out / f'detector/train/{mode}/{seed}'
-                if target.exists():
-                    raise ValueError('Refusing to overwrite an existing detector run')
-                targets.append((source, target))
-        for source, target in targets:
-            shutil.copytree(source, target)
+        restore_weights(out, args.recipe)
     elif args.stage in {'generate', 'h1'}:
         pool = 'train' if args.stage == 'generate' else 'h1'
         templates = (out / 'inputs/data/templates/templates.csv' if pool == 'train'
