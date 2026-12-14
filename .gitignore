@@ -13,10 +13,8 @@ __pycache__/
 /Russian_License_Plates_Detector_v2_accurate_polygon_annotation_coco/
 *.zip
 
-# Keep the supplied historical pilot evidence, ignore new runs.
+# Local experiment runs.
 /runs/*
-!/runs/pilot_cpu_evidence/
-!/runs/roboflow_v2_validation_pilot/
 
 # Transfer bundles, regenerated reports and local caches.
 /artifacts/

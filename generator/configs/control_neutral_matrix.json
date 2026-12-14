@@ -1,8 +1,0 @@
-[
-  ["old_native_cfg3", "old", 512, 0.8, 3.0],
-  ["old_native_cfg75", "old", 512, 0.8, 7.5],
-  ["new_large_cfg3", "new", 1024, 0.8, 3.0],
-  ["new_large_cfg75", "new", 1024, 0.8, 7.5],
-  ["new_large_strong_control", "new", 1024, 1.1, 7.5],
-  ["no_adapter", "none", 1024, 0.8, 7.5]
-]

@@ -6,7 +6,7 @@
 
 В отчёте доступны ID кадров по выборкам и контрольная сумма исходного архива. Для запуска на зафиксированных данных используйте готовый пакет. Для подготовки с нуля исходный COCO ZIP будет доступен в папке Google Диска. [ID кадров](report/split_ids_v2.csv) · [Параметры разбиения и SHA-256](report/data_split_v2.json) · [Исходный экспорт](https://drive.google.com/drive/folders/1qgigOf7bAB33MkxIkfMRhQL7CZxXp9Wc) · [Подготовка данных](docs/REPRODUCE.md#подготовка-данных-из-исходного-coco)
 
-Для отдельного технического пилота использован [Car_plate_detecting_dataset, AY000554](https://huggingface.co/datasets/AY000554/Car_plate_detecting_dataset) на основе AUTO.RIA Numberplate Dataset, © 2018–2024 ARS Online OU, [CC BY 4.0](https://huggingface.co/datasets/AY000554/Car_plate_detecting_dataset/blob/main/license.txt). Метрики пилотов приведены в [разделе отчета](report/detection.md).
+Для исторического технического пилота использован Car_plate_detecting_dataset на основе AUTO.RIA Numberplate Dataset, © 2018–2024 ARS Online OU, CC BY 4.0. [Карточка набора](https://huggingface.co/datasets/AY000554/Car_plate_detecting_dataset) · [Лицензия](https://huggingface.co/datasets/AY000554/Car_plate_detecting_dataset/blob/main/license.txt)
 
 Начальный `weights/yolo11n.pt` получен из [релиза Ultralytics YOLO11](https://github.com/ultralytics/assets/releases/tag/v8.3.0). `best.pt` и `last.pt` получены дообучением этих весов на реальных кадрах v2. Для модели и контрольных точек применяются условия [Ultralytics YOLO11](https://docs.ultralytics.com/models/yolo11#what-license-does-yolo11-use), копия [AGPL-3.0](licenses/ULTRALYTICS-AGPL-3.0.txt) прилагается. Код и конфигурация обучения находятся в `detector`.
 

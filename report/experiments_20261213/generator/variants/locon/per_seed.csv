@@ -1,4 +1,0 @@
-generation_seed,training_seed,C_usable,D_usable,C_realistic,D_realistic,evaluation,rater_agreement_mean,disputed_images,delta_pp,ci_low,ci_high
-42,42,0.17,0.98,0.0,0.0,single_assistant_h1,,0,81.0,73.0,88.0
-137,42,0.14,1.0,0.0,0.0,single_assistant_h1,,0,86.0,79.0,92.0
-2026,42,0.15,0.99,0.0,0.0,single_assistant_h1,,0,84.0,77.0,91.0

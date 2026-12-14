@@ -1,9 +1,0 @@
-{
-  "pack_sha256": "51efbea868ed2490c63907bb9375703309cb08c154b4b32b1323d66f761fdb55",
-  "rater_1_sha256": "5a4526737dc94dedbe6eca77b66cbda6cb98b843d9ea02230659cf9962cecbb9",
-  "rater_2_sha256": null,
-  "consensus_sha256": null,
-  "evaluation": "single_assistant_h1",
-  "rater_count": 1,
-  "assessor": "assistant"
-}

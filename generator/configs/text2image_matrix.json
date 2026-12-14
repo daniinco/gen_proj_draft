@@ -1,7 +1,0 @@
-[
-  ["native_cfg3", 512, 1.0, 3.0, false, 1.0],
-  ["native_cfg75", 512, 1.0, 7.5, false, 1.0],
-  ["large_cfg3", 1024, 1.0, 3.0, false, 1.0],
-  ["large_cfg75", 1024, 1.0, 7.5, false, 1.0],
-  ["native_noadapter", 512, 1.0, 3.0, false, 0.0]
-]

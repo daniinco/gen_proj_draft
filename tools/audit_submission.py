@@ -28,9 +28,8 @@ def audit(root=ROOT):
             assert abs(statistics.mean(vals)-float(record['ap50_95_mean'])) < 1e-10
             assert abs(statistics.stdev(vals)-float(record['ap50_95_sd'])) < 1e-10
             checked += 1
-    review = root / 'report/revision_20261213/evidence/h1_review'
-    ratings = {r['sample_id']: r for r in rows(review / 'ratings.csv')}
-    mapping = json.loads((review / 'private_key.json').read_text())
+    ratings = {r['sample_id']: r for r in rows(evidence / 'revision_h1_ratings.csv')}
+    mapping = json.loads((evidence / 'revision_h1_key.json').read_text())
     assert len(mapping) == len(ratings) == 500
     totals = {}
     for row in mapping:
@@ -39,7 +38,7 @@ def audit(root=ROOT):
         usable = all(int(rating[k]) for k in ['whole_plate','layout','no_artifacts'])
         real = bool(int(rating['realistic']))
         group['n'] += 1; group['usable'] += usable; group['realistic'] += real; group['joint'] += usable and real
-    saved = json.loads((review / 'summary.json').read_text())['groups']
+    saved = json.loads((evidence / 'revision_h1_summary.json').read_text())['groups']
     for name,g in totals.items():
         assert g['n'] == 100
         for key,source in [('usable','usable'),('realistic','realistic'),('joint','usable_and_realistic')]:

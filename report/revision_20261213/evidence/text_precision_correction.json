@@ -1,9 +1,0 @@
-{
-  "finding": "Diffusers.from_pipe defaults to float32, upcasting previously BF16-rounded weights. Diagnostic text2image_old and text2image_scale2 therefore ran FP32, whereas core pipeline runs BF16.",
-  "scope": "Exploratory text2image diagnostics only; original training, original img2img outputs and ControlNet unaffected.",
-  "fix": "Explicit torch_dtype=torch.bfloat16 in diagnostic conversion. Rerun corrected old diagnostic and verify pixel parity before dev evaluation.",
-  "preserved": [
-    "text2image_old",
-    "text2image_scale2"
-  ]
-}
