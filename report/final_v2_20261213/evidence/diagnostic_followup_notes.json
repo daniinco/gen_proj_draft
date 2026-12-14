@@ -1,0 +1,21 @@
+{
+  "assessor": "assistant involved in development",
+  "purpose": "exploratory visual inspection, not independent H1",
+  "text2image_scale2": {
+    "reviewed": 40,
+    "large_cfg3": "Photographic surface; several misshapen glyphs and incomplete main rows; recognisable region layout",
+    "large_cfg75": "Stronger edge halos and malformed/merged glyphs; photographic appearance",
+    "native_cfg3_and_cfg75": "Resolution mismatch causes severe colourful cropped giant characters",
+    "native_noadapter": "No recognisable full plate layout"
+  },
+  "control_neutral": {
+    "reviewed": 48,
+    "old_native_cfg3": "Mostly plausible grey/white photographed plates, preserved main text/region; one bronze tint and one extraneous white stroke",
+    "old_native_cfg75": "Most promising diagnostic: plausible blur, shadows and wear with preserved layout; occasional character edits",
+    "new_large_cfg3": "Mostly intact layout but flat/metal-grey material in some examples",
+    "new_large_cfg75": "Recognisable structure, some engraved-metal appearance and unnaturally strong edge halos",
+    "new_large_strong_control": "Stronger contour signal makes imagery flatter and engravings more pronounced",
+    "no_adapter": "Layout preserved but wildly wrong colour/font/material (red blue silver letters)"
+  },
+  "conclusion": "Old adapter is functional. Weak RGB conditioning transformation explains initial flatness. Contour conditioning plus neutral prompt is promising. Final selection reserved for separate dev set."
+}

@@ -1,0 +1,41 @@
+{
+  "selection": "First up to two failed joint-criterion examples per D group sorted by original_id",
+  "examples": [
+    {
+      "group": "text_D",
+      "original_id": "h1_0012",
+      "path": "images/sample_0145.png",
+      "sha256": "9eda73752d270da72fff83e1f1aa45e9bdb458bf48d7c115da8af691dae4ecf6",
+      "sample_id": "sample_0145",
+      "whole_plate": "1",
+      "layout": "1",
+      "no_artifacts": "0",
+      "realistic": "1",
+      "notes": "Разрушены последние символы основной строки"
+    },
+    {
+      "group": "control_D",
+      "original_id": "h1_0010",
+      "path": "images/sample_0192.png",
+      "sha256": "1f1ad4124075c9b64b237d19699eb381cb53992427295c5d9d9360f8c354d852",
+      "sample_id": "sample_0192",
+      "whole_plate": "1",
+      "layout": "1",
+      "no_artifacts": "1",
+      "realistic": "0",
+      "notes": "Белые символы на серой поверхности не соответствуют целевому виду"
+    },
+    {
+      "group": "control_D",
+      "original_id": "h1_0019",
+      "path": "images/sample_0345.png",
+      "sha256": "d72f7f8c054d3b2c1c427f5a28af6ac09d7a68c1208db469c74270936cb8a594",
+      "sample_id": "sample_0345",
+      "whole_plate": "1",
+      "layout": "1",
+      "no_artifacts": "0",
+      "realistic": "1",
+      "notes": "Additional divider within the main character row"
+    }
+  ]
+}

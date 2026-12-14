@@ -11,9 +11,9 @@
       "bytes": 4257,
       "sha256": "86b0bf64daca22c5a28e6e96bae6713c573e45c0520db2384eea727ca85763dc",
       "status": "adapted",
-      "assembled_sha256": "4c9f1b6758b2f42b3107c5fabe67bc688445d919d97721482cc5bd180880d673",
-      "assembled_bytes": 4095,
-      "adaptation": "Integrated and repaired for the current runnable pipeline; see docs/INTEGRATION.md and docs/KNOWN_ISSUES.md. Original SHA-256 retained."
+      "assembled_sha256": "e63bae9530a432c0d126a11bcef62578a565fe8fa2fc5c0a11e3659281aa2c4c",
+      "assembled_bytes": 4362,
+      "adaptation": "Reviewed for course submission on 2026-12-14; role attribution and reported 10-epoch budget aligned. Original hash retained."
     },
     {
       "source": "role1_code_for_repo/compositor/config.yaml",
@@ -85,9 +85,9 @@
       "bytes": 9153,
       "sha256": "b64de02a04f6c10f3ff840177bd131292e42300a03cef6ee2d27632d31386d36",
       "status": "adapted",
-      "assembled_sha256": "e020f4d5a85206d0b30b4e9bcaefb84480cf1b5e09dd06ab76ec9ec5b705a715",
-      "assembled_bytes": 9852,
-      "adaptation": "Integrated and repaired for the current runnable pipeline; see docs/INTEGRATION.md and docs/KNOWN_ISSUES.md. Original SHA-256 retained."
+      "assembled_sha256": "8a0b21a41e5a6f6148f3aa5d075aced9a8581bd46537805de0d828b80d4ba6e1",
+      "assembled_bytes": 10107,
+      "adaptation": "Reviewed for course submission on 2026-12-14; role attribution and reported 10-epoch budget aligned. Original hash retained."
     },
     {
       "source": "final_project/detector/data.py",
@@ -114,7 +114,10 @@
       "group": "role3-code",
       "bytes": 216,
       "sha256": "b91b419b388ccd1be5edc4bf0e1f339d0d0881b77325d06ef30ad9038a54ab3a",
-      "status": "unchanged"
+      "status": "adapted",
+      "assembled_sha256": "1ae6b5547f41c05863fb178f888c9904b548e13d25a918556569d53eb46c64cc",
+      "assembled_bytes": 220,
+      "adaptation": "Reviewed for course submission on 2026-12-14; role attribution and reported 10-epoch budget aligned. Original hash retained."
     },
     {
       "source": "final_project/detector/pilot.yaml",
@@ -185,9 +188,9 @@
       "bytes": 18130,
       "sha256": "b625fdd799a35491ba7f9d8d1210dcfdf6db56ea4ecee78a459c226ee1e3102f",
       "status": "adapted",
-      "assembled_sha256": "897605e4fd4dbd1323058d3b227b835e52bfe8b3e8c827057878009ecb6aba40",
-      "adaptation": "Extended existing generator for LoRA/DoRA/LoCon comparison, staged parameter selection and deadline-safe restart; see generator/COMPARISON.md. Original SHA-256 retained.",
-      "assembled_bytes": 29172
+      "assembled_sha256": "cf162cb5a89639b7b772730acd2708f51977246adb70dfde9919c0376e4dbdde",
+      "adaptation": "Reviewed for course submission on 2026-12-14; role attribution and reported 10-epoch budget aligned. Original hash retained.",
+      "assembled_bytes": 29445
     },
     {
       "source": "final_project/generator/common.py",
@@ -6368,9 +6371,9 @@
       "bytes": 1944,
       "sha256": "cb328e22b217acdebe1d33e16bc1d1d98384be46f41e67826eccbbf83e47df58",
       "status": "adapted",
-      "assembled_sha256": "6a45dc0c3e2b5600709b5318d80b5784d3ae6c07c7b2719a82b26735d7af6ffb",
-      "assembled_bytes": 4473,
-      "adaptation": "Integrated and repaired for the current runnable pipeline; see docs/INTEGRATION.md and docs/KNOWN_ISSUES.md. Original SHA-256 retained."
+      "assembled_sha256": "6dc1b676534df472bd4224ea6855eceb57826b9039a806edfcedb1f638bb7c5b",
+      "assembled_bytes": 4733,
+      "adaptation": "Reviewed for course submission on 2026-12-14; role attribution and reported 10-epoch budget aligned. Original hash retained."
     },
     {
       "source": "idea.md",
@@ -24687,13 +24690,13 @@
     },
     {
       "path": "AGENTS.md",
-      "sha256": "2a3c2f7a0d2624ee3a6f8469547cc7264b648cd12cbf79b51ee2dc2007021ef0",
-      "bytes": 2842
+      "sha256": "5df595c0de65eec521dd2d5682c28751b6b4f036e40e46c483ce34cb9fed591e",
+      "bytes": 2890
     },
     {
       "path": "README.md",
-      "sha256": "6d306b134819f6e85ef9125f63b601a17dd5df1b69ed6c3493a289d3086f6752",
-      "bytes": 12940
+      "sha256": "221efaaca21b0a8cc380dd9534a79ca8935e21c72bde8bc1a4e9933a7c9eb0b0",
+      "bytes": 6321
     },
     {
       "path": "compositor/tests/conftest.py",
@@ -24722,13 +24725,13 @@
     },
     {
       "path": "docs/KNOWN_ISSUES.md",
-      "sha256": "96c0220b3bc9a72e7be8b4cf2a4114c7f8e3a512a10b772ff10b5448d0ab233b",
-      "bytes": 9055
+      "sha256": "c1a5511dcc4494071399b4c2567d7838c5802b50326c96c2a35b1e97759e426a",
+      "bytes": 9733
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "49da22aabd47011fafd8b2ff011ab98cae136f4055dabb0ac0d067e5bdf3b5ae",
-      "bytes": 4370
+      "sha256": "ab586d3fdb7d3293b1cf0edd168dbcefca0372a452b4795e2dcd628fdcacf06d",
+      "bytes": 2401
     },
     {
       "path": "docs/annotation_corrections.json",
@@ -24857,13 +24860,13 @@
     },
     {
       "path": "tools/data_bundle.py",
-      "sha256": "c53986c1b07fa53fe476ac7fe456905a44fb042d46489222100554fa713e4868",
-      "bytes": 3663
+      "sha256": "700084ac1fabd026e6cf65943b81e01216b98c0e70d42ae050a8b781989116e7",
+      "bytes": 4657
     },
     {
       "path": "tools/tests/test_bundle.py",
-      "sha256": "60cb99af83e36c28e46c7953be2831c91e3bca9247a0b35f0afb52459dc22292",
-      "bytes": 1035
+      "sha256": "3ef4d9cd180a0d53216afdf978690639800b57af58027f125ac2b948076aa27a",
+      "bytes": 2276
     },
     {
       "path": "docs/training_run_20261213.json",

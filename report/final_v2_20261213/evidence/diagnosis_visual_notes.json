@@ -1,0 +1,19 @@
+{
+  "assessor": "assistant",
+  "purpose": "qualitative diagnosis, not independent H1",
+  "reviewed_images": 96,
+  "cases": {
+    "old_native": "All 8 flat graphic-like outputs; geometry preserved",
+    "native_strong": "All 8 inspected; more mottled texture/blur, altered glyphs/regions; still weak physical lighting",
+    "native_lowcfg": "Similar texture and glyph problems; lowering CFG alone not sufficient",
+    "native_prompt": "Detailed prompt alone does not add convincing photographic appearance; some flags disappear",
+    "large_old": "Even closer to a vector template at low strength",
+    "large_strong": "Region text/flag corrupted across examples; little photographic texture",
+    "large_lowcfg": "Region corruption remains",
+    "large_prompt": "Detailed prompt does not resolve region corruption",
+    "large_cfg1": "Region corruption remains with minimal guidance",
+    "large_strong075": "More geometry and region corruption",
+    "large_halfadapter": "Mostly flat template with malformed region symbols",
+    "large_noadapter": "Flat template and malformed region; no photographic improvement"
+  }
+}

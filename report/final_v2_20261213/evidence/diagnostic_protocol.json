@@ -1,0 +1,222 @@
+{
+  "base_model": {
+    "kind": "hub",
+    "id": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+    "revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14"
+  },
+  "adapter": {
+    "schema": 1,
+    "base_model": {
+      "kind": "hub",
+      "id": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+      "revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14"
+    },
+    "train": {
+      "variant": "locon",
+      "conv_rank": 4,
+      "conv_alpha": 4,
+      "seed": 42,
+      "rank": 8,
+      "alpha": 8,
+      "learning_rate": 0.0001,
+      "batch_size": 4,
+      "max_steps": 1000,
+      "checkpoint_every": 250,
+      "precision": "bf16",
+      "max_grad_norm": 1.0
+    },
+    "caption": "a close-up photograph of a Russian license plate",
+    "step": 1000,
+    "protocol_sha256": "b2cd42b4022745ecd3a5a726bdd5939dcf7cac0dd23c99be5672275756663027",
+    "weights_sha256": "20531efeb97b7d84c7f9957ee822735e2056097203a77870d47afe0ca4e34093",
+    "selection": {
+      "method": "fixed_budget",
+      "selected_step": 1000,
+      "completed_steps": 1000
+    }
+  },
+  "cases": [
+    [
+      "old_native",
+      512,
+      0.25,
+      7.5,
+      false,
+      1.0
+    ],
+    [
+      "native_strong",
+      512,
+      0.6,
+      7.5,
+      false,
+      1.0
+    ],
+    [
+      "native_lowcfg",
+      512,
+      0.6,
+      3.0,
+      false,
+      1.0
+    ],
+    [
+      "native_prompt",
+      512,
+      0.6,
+      3.0,
+      true,
+      1.0
+    ],
+    [
+      "large_old",
+      1024,
+      0.25,
+      7.5,
+      false,
+      1.0
+    ],
+    [
+      "large_strong",
+      1024,
+      0.6,
+      7.5,
+      false,
+      1.0
+    ],
+    [
+      "large_lowcfg",
+      1024,
+      0.6,
+      3.0,
+      false,
+      1.0
+    ],
+    [
+      "large_prompt",
+      1024,
+      0.6,
+      3.0,
+      true,
+      1.0
+    ],
+    [
+      "large_cfg1",
+      1024,
+      0.6,
+      1.0,
+      true,
+      1.0
+    ],
+    [
+      "large_strong075",
+      1024,
+      0.75,
+      3.0,
+      true,
+      1.0
+    ],
+    [
+      "large_halfadapter",
+      1024,
+      0.6,
+      3.0,
+      true,
+      0.5
+    ],
+    [
+      "large_noadapter",
+      1024,
+      0.6,
+      3.0,
+      true,
+      0.0
+    ]
+  ],
+  "templates": [
+    {
+      "template_id": "tpl_0000",
+      "pool": "train",
+      "path": "/home/edu/gen_proj_revision_20261213/data/templates/train/tpl_0000.png",
+      "sha256": "f61d6ce53eedb8111ba5e24a81caaf987d6bf6a6264c2bdafb78ea0817343aea",
+      "text": "У114АХ",
+      "text_latin": "Y114AX",
+      "text_cyrillic": "У114АХ",
+      "region": "74"
+    },
+    {
+      "template_id": "tpl_0043",
+      "pool": "train",
+      "path": "/home/edu/gen_proj_revision_20261213/data/templates/train/tpl_0043.png",
+      "sha256": "4346f6a0a0e06f978c5238957e18d44ba706f85f363c750950ef4c456d03172f",
+      "text": "Е131УР",
+      "text_latin": "E131YP",
+      "text_cyrillic": "Е131УР",
+      "region": "178"
+    },
+    {
+      "template_id": "tpl_0087",
+      "pool": "train",
+      "path": "/home/edu/gen_proj_revision_20261213/data/templates/train/tpl_0087.png",
+      "sha256": "a16839832215309f407dbd4a7ed5165845db599358a491124992d3e4f93d7d9c",
+      "text": "М517РМ",
+      "text_latin": "M517PM",
+      "text_cyrillic": "М517РМ",
+      "region": "16"
+    },
+    {
+      "template_id": "tpl_0131",
+      "pool": "train",
+      "path": "/home/edu/gen_proj_revision_20261213/data/templates/train/tpl_0131.png",
+      "sha256": "fa26cb75a7164fb2fd6c11b6ce97cd16db41080514d50a28bd10f61631814cc0",
+      "text": "К939ВР",
+      "text_latin": "K939BP",
+      "text_cyrillic": "К939ВР",
+      "region": "52"
+    },
+    {
+      "template_id": "tpl_0175",
+      "pool": "train",
+      "path": "/home/edu/gen_proj_revision_20261213/data/templates/train/tpl_0175.png",
+      "sha256": "59398f6e7c4e080ae161c21fcc8e021e9b0f9d9d36897a67412b005702bce7d4",
+      "text": "Х606МН",
+      "text_latin": "X606MH",
+      "text_cyrillic": "Х606МН",
+      "region": "71"
+    },
+    {
+      "template_id": "tpl_0218",
+      "pool": "train",
+      "path": "/home/edu/gen_proj_revision_20261213/data/templates/train/tpl_0218.png",
+      "sha256": "0ec870a433432ad375baf9304390135a001662c1fa5000c6a4b3b80b1df6e0b4",
+      "text": "М512СР",
+      "text_latin": "M512CP",
+      "text_cyrillic": "М512СР",
+      "region": "123"
+    },
+    {
+      "template_id": "tpl_0262",
+      "pool": "train",
+      "path": "/home/edu/gen_proj_revision_20261213/data/templates/train/tpl_0262.png",
+      "sha256": "7c94c9ad709ad2adfd4f43260dedfc7a1bea43ae3c01a34af14df5806e598560",
+      "text": "Р170ХМ",
+      "text_latin": "P170XM",
+      "text_cyrillic": "Р170ХМ",
+      "region": "02"
+    },
+    {
+      "template_id": "tpl_0306",
+      "pool": "train",
+      "path": "/home/edu/gen_proj_revision_20261213/data/templates/train/tpl_0306.png",
+      "sha256": "539216ef31f2da3db0c9904d179500e85f43334a1881d788d96b3b2504ba188b",
+      "text": "У654ТА",
+      "text_latin": "Y654TA",
+      "text_cyrillic": "У654ТА",
+      "region": "16"
+    }
+  ],
+  "prompt": "A documentary close-up photograph of one long rectangular Russian vehicle license plate, black embossed characters on off-white reflective metal, subtle surface wear, natural uneven daylight, realistic camera texture, front view",
+  "negative_prompt": "illustration, vector graphic, cartoon, painting, plastic, extra plates, distorted characters",
+  "selection": "Fixed train templates; no H1 selection",
+  "seed": 42
+}

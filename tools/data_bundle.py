@@ -18,12 +18,20 @@ def digest(path):
 
 
 def records():
-    return json.loads(INVENTORY.read_text(encoding='utf-8'))['files']
+    rows = json.loads(INVENTORY.read_text(encoding='utf-8'))['files']
+    names = [row['path'] for row in rows]
+    if len(set(names)) != len(names) or any(
+        Path(name).is_absolute() or '..' in Path(name).parts for name in names
+    ):
+        raise ValueError('Inventory must contain unique relative paths inside the project')
+    return rows
 
 
 def verify(root, rows):
     for row in rows:
         path = root / row['path']
+        if not path.resolve().is_relative_to(root.resolve()):
+            raise ValueError(f"Path escapes the project: {row['path']}")
         if not path.is_file() or path.stat().st_size != row['bytes'] or digest(path) != row['sha256']:
             raise ValueError(f"Missing or changed data: {row['path']}")
 
@@ -66,6 +74,8 @@ def restore(source):
         verify(stage, rows)
         for row in rows:
             target = ROOT / row['path']
+            if not target.resolve().is_relative_to(ROOT.resolve()):
+                raise ValueError(f"Path escapes the project: {row['path']}")
             if target.exists() and digest(target) != row['sha256']:
                 raise ValueError(f'Existing data differs; move the old dataset aside: {target}')
         for row in rows:
@@ -80,7 +90,13 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('command', choices=['index', 'verify', 'export', 'import'])
     parser.add_argument('--archive', type=Path)
+    parser.add_argument('--root', type=Path, default=ROOT,
+                        help='Project root; useful for verifying an import into a clean directory')
+    parser.add_argument('--inventory', type=Path, default=Path('docs/data_inventory.json'),
+                        help='Versioned inventory relative to --root (data or reproduction assets)')
     args = parser.parse_args()
+    ROOT = args.root.resolve()
+    INVENTORY = (ROOT / args.inventory).resolve()
     if args.command in {'export', 'import'} and args.archive is None:
         parser.error('--archive is required')
     if args.command == 'index':

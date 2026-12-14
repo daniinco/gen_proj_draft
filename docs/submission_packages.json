@@ -1,0 +1,21 @@
+{
+  "packages": [
+    {
+      "filename": "project-data-20261214.tar.gz",
+      "bytes": 157748268,
+      "sha256": "050220793f7ce28fcce587d5a8f4f825d3c9277a99fef61af9ae7ad6ef4c3772",
+      "inventory": "docs/data_inventory.json",
+      "clean_import_verified": true
+    },
+    {
+      "filename": "project-reproduction-20261214.tar.gz",
+      "bytes": 414359100,
+      "sha256": "68c78a4598845b71da8ea1efd36b38114104e2fc621dac8d9294e27efff059d4",
+      "inventory": "docs/reproduction_inventory.json",
+      "clean_import_verified": true
+    }
+  ],
+  "adapters_verified": 3,
+  "detector_checkpoints_verified": 24,
+  "distribution": "Separate files provided by the team; no public hosting URL."
+}

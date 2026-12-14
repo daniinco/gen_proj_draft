@@ -1,0 +1,95 @@
+# Воспроизведение итогового эксперимента
+
+Рабочий корень — каталог репозитория `united`. Проверенный стек: Python 3.12, PyTorch 2.8.0, Diffusers 0.35.1, PEFT 0.17.1, Ultralytics 8.3.228. Для генерации/обучения использовалась одна A100; побитовое совпадение между разными GPU/библиотеками не гарантируется. Окружение реального запуска: `report/final_v2_20261213/evidence/final_environment.json`.
+
+## 1. Получить код и два отдельных пакета
+
+Даниил передаёт проверяющему вместе с кодом:
+
+| Пакет | Содержимое | Реестр в Git |
+|---|---|---|
+| `project-data-20261214.tar.gz` | 870 реальных кадров и разметка, 207 исходных кропов (145 выбраны флагом `for_lora`), 450 шаблонов, B, слоты и протоколы | `docs/data_inventory.json` |
+| `project-reproduction-20261214.tar.gz` | 3 финальных адаптера, 24 лучших детектора (8 условий × 3 seed), начальный YOLO, новые dev/H1-входы, сохранённые production C/D всех трёх рецептов, все 500 новых H1-кропов и оценки | `docs/reproduction_inventory.json` |
+
+**Клонирование GitHub не скачивает эти пакеты. Публичного URL для них пока нет.** Без передачи пакетов инструкции не обеспечивают доступ к точным данным/весам. Источники и условия использования: [ETHICS.md](ETHICS.md). Архивы исключены из Git, но являются частью сдаваемого комплекта. Контрольные суммы полных архивов: `docs/submission_packages.json`; каждый файл дополнительно проверяется по реестру.
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+# CUDA-сборка для A100; CPU/macOS установка описана в README.
+python -m pip install torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cu128
+python -m pip install -r requirements.txt -r requirements-test.txt
+python tools/data_bundle.py import --archive /path/project-data-20261214.tar.gz
+python tools/data_bundle.py import --inventory docs/reproduction_inventory.json --archive /path/project-reproduction-20261214.tar.gz
+python tools/data_bundle.py verify
+python tools/data_bundle.py verify --inventory docs/reproduction_inventory.json
+python tools/check_project.py --require-complete
+python tools/audit_submission.py
+```
+
+Базовая SD 1.5 и ControlNet не дублируются в архиве. Их исходники закреплены в `configs/reproduction/{img,text,control}.json`: SD commit `451f4fe16113bff5a5d2269ed5ad43b0592e9a14`, ControlNet commit `115a470d547982438f70198e353a921996e2e819`. При первой генерации нужен интернет для Hugging Face или заранее заполненный кеш. Это не обучение новых весов.
+
+## 2. Проверить готовые результаты без GPU
+
+```bash
+python tools/build_demo.py --out artifacts/submission_demo
+```
+
+Откройте `artifacts/submission_demo/index.html`: все 500 H1-кропов доступны без сервера и сети, с фильтром по режиму, ID и отказам. Оценки сохранённые, не генерируются заново. `tools/audit_submission.py` пересчитывает сводные H1 и mAP/SD H2 из исходных таблиц; это проверка арифметики, а не новый инференс.
+
+## 3. Повторить H2 на сохранённых генерациях
+
+Пример для text2img; для других рецептов замените `text` на `img` или `control`. Для каждого рецепта используется отдельный каталог. `init` не перезаписывает существующий запуск, `restore-generations` не перезаписывает генерацию.
+
+```bash
+python tools/reproduce.py init --recipe text
+python tools/reproduce.py restore-generations --recipe text
+python tools/reproduce.py insert --recipe text
+python tools/reproduce.py prepare --recipe text
+# Выберите одну ветку: повторить инференс готовых весов…
+python tools/reproduce.py restore-weights --recipe text
+python tools/reproduce.py evaluate --recipe text --device cuda:0
+```
+
+Либо в **новом** каталоге после `prepare` вместо `restore-weights` запустите:
+
+```bash
+python tools/reproduce.py train --recipe text --device cuda:0
+python tools/reproduce.py evaluate --recipe text --device cuda:0
+```
+
+Используются 10 эпох, 1000 предъявлений/эпоху, batch 8, 1250 обновлений, seeds 42/137/2026 — бюджет отчёта. A/B общие для рецептов; их повторное обучение не является дополнительным независимым свидетельством. `restore-weights` проверяет соответствие весов реестру подготовленных данных. `evaluate` повторно выбирает confidence по validation и оценивает test. Повторный запуск `evaluate` при уже сохранённых метриках пропускает готовые результаты; для нового инференса используйте новый `--out`.
+
+## 4. Повторить генерацию с готовым LoCon
+
+В новом каталоге вместо `restore-generations`:
+
+```bash
+python tools/reproduce.py init --recipe text --out runs/reproduction/text_new
+python tools/reproduce.py generate --recipe text --out runs/reproduction/text_new --device cuda:0
+python tools/reproduce.py h1 --recipe text --out runs/reproduction/text_new --device cuda:0
+python tools/reproduce.py insert --recipe text --out runs/reproduction/text_new
+python tools/reproduce.py prepare --recipe text --out runs/reproduction/text_new
+```
+
+Новые PNG могут иметь другие хеши на другом стеке: в этом случае старые веса H2 не прикрепляются к новым данным через `restore-weights`; обучите новый детектор. Для H1-оценок других изображений нужна новая оценка: копировать старый CSV на новые PNG нельзя. `img` в новой H1 генерирует только D-baseline, остальные рецепты — C/D.
+
+## 5. Повторить обучение адаптера
+
+```bash
+python generator/run.py prepare --crops data/crops --splits report/split_ids_v2.csv --out runs/refit/data
+python generator/run.py train --data runs/refit/data --config configs/reproduction/text.json --out runs/refit/locon --device cuda:0
+```
+
+Это финальное обучение LoCon на 145 кропах с уже выбранными параметрами, **не повтор скрининга и CV**. Полный выбор LoRA/DoRA/LoCon описан в `generator/COMPARISON.md`; он требует новых dev-оценок и отдельных каталогов. Скрининг не является nested CV. Нельзя выдавать новую оптимизацию на прежнем test за независимое подтверждение.
+
+## 6. Проверки реализации
+
+```bash
+python -m pytest compositor/tests -q
+python -m pytest detector/tests -q
+python -m pytest generator/tests -q
+python -m pytest tools/tests -q
+```
+
+Запускать отдельно: у модулей есть одноимённые `data.py`. Успешные технические тесты не заменяют метрики реального эксперимента.

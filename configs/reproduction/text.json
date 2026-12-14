@@ -1,0 +1,40 @@
+{
+  "model": {
+    "id": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+    "revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+    "local_files_only": false
+  },
+  "caption": "a close-up photograph of a Russian license plate",
+  "train": {
+    "variant": "locon",
+    "conv_rank": 4,
+    "conv_alpha": 4,
+    "seed": 42,
+    "rank": 8,
+    "alpha": 8,
+    "learning_rate": 0.0001,
+    "batch_size": 4,
+    "max_steps": 1000,
+    "checkpoint_every": 250,
+    "precision": "bf16",
+    "max_grad_norm": 1.0
+  },
+  "validation": {
+    "seed": 137,
+    "noise_samples": 2
+  },
+  "generation": {
+    "safety_checker": "flag_only",
+    "seed": 42,
+    "prompt": "a close-up photograph of a Russian license plate",
+    "negative_prompt": "deformed plate, extra plates, watermark, large visual artifacts",
+    "scheduler": "DDIM",
+    "steps": 30,
+    "strength": 1.0,
+    "guidance_scale": 7.5,
+    "lora_scale": 1.0,
+    "precision": "bf16",
+    "mode": "text2img",
+    "working_scale": 1
+  }
+}

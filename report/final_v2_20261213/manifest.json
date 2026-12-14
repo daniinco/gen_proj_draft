@@ -1,10 +1,15 @@
 {
   "report": "otchet.md",
-  "images": 7,
+  "images": 9,
+  "version": 3,
   "files": {
     "base_vs_locon.png": "569767550fd159f93994a6c1cc07a85a9b0e6c30de0d2e66b7d7d1951dc1409e",
     "evidence/adapter_comparison.csv": "dad24f03d35f8487b3cffb6e766f7764bd708516a8f8aa027972d46cc6465504",
     "evidence/appearance_gap.json": "7f1cc491d1fea7233e8673c566ddcd1a73e7b86aab751ac37d399727c619f665",
+    "evidence/diagnosis_visual_notes.json": "33c7adc07b703384a0566ba5e4ce0ca947b12f2c3e2c2b321b76dbe77c60ea8f",
+    "evidence/diagnostic_followup_notes.json": "e9f6389852ab640d447095120cfe0aea0562be61e8347b4427161fea67487252",
+    "evidence/diagnostic_protocol.json": "c76cc379a7adfa06237ef5f650fb4addca995905041aac06d0097ced810946f2",
+    "evidence/failure_examples.json": "a40804e0885b1f6761cd70079427c9850a4501c786e213e33b45b447214d54b0",
     "evidence/final_environment.json": "45514b052437baace363607196ac5707605aeeb42c73508bc7052c8b78993577",
     "evidence/initial_h2_deltas.csv": "5f3791f2656592cb7beb38b73d3de11a6baf7412542e2685cad0b7f2b2654b07",
     "evidence/initial_h2_per_seed.csv": "209214f84421657bbbe7aed54e9a27ff0fe333c2b6831659075586a774b8f9b2",
@@ -19,11 +24,12 @@
     "evidence/selection.json": "92cb9b6644649c6cffd5f5f4f9c8fbfc4f3b7bf2d1f0ba6720e9557f50ad6c78",
     "images/composited_examples.png": "91b7200dc782d82487e0ea3822a7b1a0ee37a536c6ea05dad254a6ff1ec55f57",
     "images/dev_examples.png": "fbb2d6e280a0c374d102b128028c2491762e035e6557ec1ab569c4d35a390d5d",
+    "images/failures.png": "e5ce2990f048e4abd04865b153e6d669109befa8496077032ff0dc3145873702",
     "images/h1_examples.png": "217b0f2de520e93ae573732c09af1c776566e19846ad4b3c582d4300798e7aa4",
     "images/h2_combined.png": "6073aca18f2bfb9c851e9794b03cd10647901c7b1c75bbcd60c90419089928af",
     "images/initial_D_usable.png": "0d0cce12e099803ba4c4932db7ea74e3c58b6d7cf968e3eb429706a8aca79826",
     "images/initial_validation.png": "b2292d4c1e52da692d617dffeea9f03afc0fc4236e053ff6b5b46484ff64cfc0",
     "images/nearest_training.png": "23a736c2971d0332fc8f3facb7bfd593bf2d822fd0ab2e82671331bcba5a5f7b",
-    "otchet.md": "3285c961b29df67105400c14276f78cca9620e04602992151a3cdb06ebff05b6"
+    "otchet.md": "d3bc3e64acb4daa918e0fb3c0d6c78f9e7af73168e0a36b7dfde53205b8ed9b1"
   }
 }
