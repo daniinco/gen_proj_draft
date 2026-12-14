@@ -1,0 +1,605 @@
+{
+  "assessor": "single assistant involved in development",
+  "independent_human_evaluation": false,
+  "ratings_sha256": "cdd4425da1222aacc79a5ba6f9f43ffadec3878a492002a2adace08fcc951702",
+  "images": 500,
+  "groups": {
+    "control_C": {
+      "usable": {
+        "n": 100,
+        "successes": 34,
+        "rate": 0.34,
+        "wilson_ci95": [
+          0.25461520797348164,
+          0.43722271145275377
+        ]
+      },
+      "realistic": {
+        "n": 100,
+        "successes": 0,
+        "rate": 0.0,
+        "wilson_ci95": [
+          3.469446951953614e-18,
+          0.03699349820698568
+        ]
+      },
+      "usable_and_realistic": {
+        "n": 100,
+        "successes": 0,
+        "rate": 0.0,
+        "wilson_ci95": [
+          3.469446951953614e-18,
+          0.03699349820698568
+        ]
+      }
+    },
+    "control_D": {
+      "usable": {
+        "n": 100,
+        "successes": 96,
+        "rate": 0.96,
+        "wilson_ci95": [
+          0.9016292856411208,
+          0.9843366960084523
+        ]
+      },
+      "realistic": {
+        "n": 100,
+        "successes": 99,
+        "rate": 0.99,
+        "wilson_ci95": [
+          0.9455138038212946,
+          0.9982325679358593
+        ]
+      },
+      "usable_and_realistic": {
+        "n": 100,
+        "successes": 95,
+        "rate": 0.95,
+        "wilson_ci95": [
+          0.8882495307680808,
+          0.9784563208456319
+        ]
+      }
+    },
+    "text_C": {
+      "usable": {
+        "n": 100,
+        "successes": 0,
+        "rate": 0.0,
+        "wilson_ci95": [
+          3.469446951953614e-18,
+          0.03699349820698568
+        ]
+      },
+      "realistic": {
+        "n": 100,
+        "successes": 0,
+        "rate": 0.0,
+        "wilson_ci95": [
+          3.469446951953614e-18,
+          0.03699349820698568
+        ]
+      },
+      "usable_and_realistic": {
+        "n": 100,
+        "successes": 0,
+        "rate": 0.0,
+        "wilson_ci95": [
+          3.469446951953614e-18,
+          0.03699349820698568
+        ]
+      }
+    },
+    "text_D": {
+      "usable": {
+        "n": 100,
+        "successes": 99,
+        "rate": 0.99,
+        "wilson_ci95": [
+          0.9455138038212946,
+          0.9982325679358593
+        ]
+      },
+      "realistic": {
+        "n": 100,
+        "successes": 100,
+        "rate": 1.0,
+        "wilson_ci95": [
+          0.9630065017930143,
+          1.0
+        ]
+      },
+      "usable_and_realistic": {
+        "n": 100,
+        "successes": 99,
+        "rate": 0.99,
+        "wilson_ci95": [
+          0.9455138038212946,
+          0.9982325679358593
+        ]
+      }
+    },
+    "baseline_D": {
+      "usable": {
+        "n": 100,
+        "successes": 100,
+        "rate": 1.0,
+        "wilson_ci95": [
+          0.9630065017930143,
+          1.0
+        ]
+      },
+      "realistic": {
+        "n": 100,
+        "successes": 0,
+        "rate": 0.0,
+        "wilson_ci95": [
+          3.469446951953614e-18,
+          0.03699349820698568
+        ]
+      },
+      "usable_and_realistic": {
+        "n": 100,
+        "successes": 0,
+        "rate": 0.0,
+        "wilson_ci95": [
+          3.469446951953614e-18,
+          0.03699349820698568
+        ]
+      }
+    }
+  },
+  "paired_deltas": [
+    {
+      "first": "baseline_D",
+      "second": "control_C",
+      "metric": "usable",
+      "first_minus_second_pp": {
+        "mean": 66.0,
+        "ci95": [
+          56.99999999999999,
+          75.0
+        ],
+        "units": 100,
+        "bootstrap_samples": 10000,
+        "seed": 42
+      }
+    },
+    {
+      "first": "baseline_D",
+      "second": "control_C",
+      "metric": "realistic",
+      "first_minus_second_pp": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "units": 100,
+        "bootstrap_samples": 10000,
+        "seed": 42
+      }
+    },
+    {
+      "first": "baseline_D",
+      "second": "control_C",
+      "metric": "usable_and_realistic",
+      "first_minus_second_pp": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "units": 100,
+        "bootstrap_samples": 10000,
+        "seed": 42
+      }
+    },
+    {
+      "first": "baseline_D",
+      "second": "control_D",
+      "metric": "usable",
+      "first_minus_second_pp": {
+        "mean": 4.0,
+        "ci95": [
+          1.0,
+          8.0
+        ],
+        "units": 100,
+        "bootstrap_samples": 10000,
+        "seed": 42
+      }
+    },
+    {
+      "first": "baseline_D",
+      "second": "control_D",
+      "metric": "realistic",
+      "first_minus_second_pp": {
+        "mean": -99.0,
+        "ci95": [
+          -100.0,
+          -97.0
+        ],
+        "units": 100,
+        "bootstrap_samples": 10000,
+        "seed": 42
+      }
+    },
+    {
+      "first": "baseline_D",
+      "second": "control_D",
+      "metric": "usable_and_realistic",
+      "first_minus_second_pp": {
+        "mean": -95.0,
+        "ci95": [
+          -99.0,
+          -90.0
+        ],
+        "units": 100,
+        "bootstrap_samples": 10000,
+        "seed": 42
+      }
+    },
+    {
+      "first": "baseline_D",
+      "second": "text_C",
+      "metric": "usable",
+      "first_minus_second_pp": {
+        "mean": 100.0,
+        "ci95": [
+          100.0,
+          100.0
+        ],
+        "units": 100,
+        "bootstrap_samples": 10000,
+        "seed": 42
+      }
+    },
+    {
+      "first": "baseline_D",
+      "second": "text_C",
+      "metric": "realistic",
+      "first_minus_second_pp": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "units": 100,
+        "bootstrap_samples": 10000,
+        "seed": 42
+      }
+    },
+    {
+      "first": "baseline_D",
+      "second": "text_C",
+      "metric": "usable_and_realistic",
+      "first_minus_second_pp": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "units": 100,
+        "bootstrap_samples": 10000,
+        "seed": 42
+      }
+    },
+    {
+      "first": "baseline_D",
+      "second": "text_D",
+      "metric": "usable",
+      "first_minus_second_pp": {
+        "mean": 1.0,
+        "ci95": [
+          0.0,
+          3.0
+        ],
+        "units": 100,
+        "bootstrap_samples": 10000,
+        "seed": 42
+      }
+    },
+    {
+      "first": "baseline_D",
+      "second": "text_D",
+      "metric": "realistic",
+      "first_minus_second_pp": {
+        "mean": -100.0,
+        "ci95": [
+          -100.0,
+          -100.0
+        ],
+        "units": 100,
+        "bootstrap_samples": 10000,
+        "seed": 42
+      }
+    },
+    {
+      "first": "baseline_D",
+      "second": "text_D",
+      "metric": "usable_and_realistic",
+      "first_minus_second_pp": {
+        "mean": -99.0,
+        "ci95": [
+          -100.0,
+          -97.0
+        ],
+        "units": 100,
+        "bootstrap_samples": 10000,
+        "seed": 42
+      }
+    },
+    {
+      "first": "control_C",
+      "second": "control_D",
+      "metric": "usable",
+      "first_minus_second_pp": {
+        "mean": -62.0,
+        "ci95": [
+          -72.0,
+          -52.0
+        ],
+        "units": 100,
+        "bootstrap_samples": 10000,
+        "seed": 42
+      }
+    },
+    {
+      "first": "control_C",
+      "second": "control_D",
+      "metric": "realistic",
+      "first_minus_second_pp": {
+        "mean": -99.0,
+        "ci95": [
+          -100.0,
+          -97.0
+        ],
+        "units": 100,
+        "bootstrap_samples": 10000,
+        "seed": 42
+      }
+    },
+    {
+      "first": "control_C",
+      "second": "control_D",
+      "metric": "usable_and_realistic",
+      "first_minus_second_pp": {
+        "mean": -95.0,
+        "ci95": [
+          -99.0,
+          -90.0
+        ],
+        "units": 100,
+        "bootstrap_samples": 10000,
+        "seed": 42
+      }
+    },
+    {
+      "first": "control_C",
+      "second": "text_C",
+      "metric": "usable",
+      "first_minus_second_pp": {
+        "mean": 34.0,
+        "ci95": [
+          25.0,
+          43.0
+        ],
+        "units": 100,
+        "bootstrap_samples": 10000,
+        "seed": 42
+      }
+    },
+    {
+      "first": "control_C",
+      "second": "text_C",
+      "metric": "realistic",
+      "first_minus_second_pp": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "units": 100,
+        "bootstrap_samples": 10000,
+        "seed": 42
+      }
+    },
+    {
+      "first": "control_C",
+      "second": "text_C",
+      "metric": "usable_and_realistic",
+      "first_minus_second_pp": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "units": 100,
+        "bootstrap_samples": 10000,
+        "seed": 42
+      }
+    },
+    {
+      "first": "control_C",
+      "second": "text_D",
+      "metric": "usable",
+      "first_minus_second_pp": {
+        "mean": -65.0,
+        "ci95": [
+          -74.0,
+          -55.00000000000001
+        ],
+        "units": 100,
+        "bootstrap_samples": 10000,
+        "seed": 42
+      }
+    },
+    {
+      "first": "control_C",
+      "second": "text_D",
+      "metric": "realistic",
+      "first_minus_second_pp": {
+        "mean": -100.0,
+        "ci95": [
+          -100.0,
+          -100.0
+        ],
+        "units": 100,
+        "bootstrap_samples": 10000,
+        "seed": 42
+      }
+    },
+    {
+      "first": "control_C",
+      "second": "text_D",
+      "metric": "usable_and_realistic",
+      "first_minus_second_pp": {
+        "mean": -99.0,
+        "ci95": [
+          -100.0,
+          -97.0
+        ],
+        "units": 100,
+        "bootstrap_samples": 10000,
+        "seed": 42
+      }
+    },
+    {
+      "first": "control_D",
+      "second": "text_C",
+      "metric": "usable",
+      "first_minus_second_pp": {
+        "mean": 96.0,
+        "ci95": [
+          92.0,
+          99.0
+        ],
+        "units": 100,
+        "bootstrap_samples": 10000,
+        "seed": 42
+      }
+    },
+    {
+      "first": "control_D",
+      "second": "text_C",
+      "metric": "realistic",
+      "first_minus_second_pp": {
+        "mean": 99.0,
+        "ci95": [
+          97.0,
+          100.0
+        ],
+        "units": 100,
+        "bootstrap_samples": 10000,
+        "seed": 42
+      }
+    },
+    {
+      "first": "control_D",
+      "second": "text_C",
+      "metric": "usable_and_realistic",
+      "first_minus_second_pp": {
+        "mean": 95.0,
+        "ci95": [
+          90.0,
+          99.0
+        ],
+        "units": 100,
+        "bootstrap_samples": 10000,
+        "seed": 42
+      }
+    },
+    {
+      "first": "control_D",
+      "second": "text_D",
+      "metric": "usable",
+      "first_minus_second_pp": {
+        "mean": -3.0,
+        "ci95": [
+          -7.000000000000001,
+          1.0
+        ],
+        "units": 100,
+        "bootstrap_samples": 10000,
+        "seed": 42
+      }
+    },
+    {
+      "first": "control_D",
+      "second": "text_D",
+      "metric": "realistic",
+      "first_minus_second_pp": {
+        "mean": -1.0,
+        "ci95": [
+          -3.0,
+          0.0
+        ],
+        "units": 100,
+        "bootstrap_samples": 10000,
+        "seed": 42
+      }
+    },
+    {
+      "first": "control_D",
+      "second": "text_D",
+      "metric": "usable_and_realistic",
+      "first_minus_second_pp": {
+        "mean": -4.0,
+        "ci95": [
+          -9.0,
+          0.0
+        ],
+        "units": 100,
+        "bootstrap_samples": 10000,
+        "seed": 42
+      }
+    },
+    {
+      "first": "text_C",
+      "second": "text_D",
+      "metric": "usable",
+      "first_minus_second_pp": {
+        "mean": -99.0,
+        "ci95": [
+          -100.0,
+          -97.0
+        ],
+        "units": 100,
+        "bootstrap_samples": 10000,
+        "seed": 42
+      }
+    },
+    {
+      "first": "text_C",
+      "second": "text_D",
+      "metric": "realistic",
+      "first_minus_second_pp": {
+        "mean": -100.0,
+        "ci95": [
+          -100.0,
+          -100.0
+        ],
+        "units": 100,
+        "bootstrap_samples": 10000,
+        "seed": 42
+      }
+    },
+    {
+      "first": "text_C",
+      "second": "text_D",
+      "metric": "usable_and_realistic",
+      "first_minus_second_pp": {
+        "mean": -99.0,
+        "ci95": [
+          -100.0,
+          -97.0
+        ],
+        "units": 100,
+        "bootstrap_samples": 10000,
+        "seed": 42
+      }
+    }
+  ]
+}

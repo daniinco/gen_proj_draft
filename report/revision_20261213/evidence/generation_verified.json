@@ -1,0 +1,38 @@
+[
+  {
+    "path": "final/h1/baseline/h1/D",
+    "verified": 100
+  },
+  {
+    "path": "final/h1/improved/h1/C",
+    "verified": 100
+  },
+  {
+    "path": "final/h1/improved/h1/D",
+    "verified": 100
+  },
+  {
+    "path": "final/production/train/C",
+    "verified": 350
+  },
+  {
+    "path": "final/production/train/D",
+    "verified": 350
+  },
+  {
+    "path": "control_final/h1/improved/h1/C",
+    "verified": 100
+  },
+  {
+    "path": "control_final/h1/improved/h1/D",
+    "verified": 100
+  },
+  {
+    "path": "control_final/production/train/C",
+    "verified": 350
+  },
+  {
+    "path": "control_final/production/train/D",
+    "verified": 350
+  }
+]

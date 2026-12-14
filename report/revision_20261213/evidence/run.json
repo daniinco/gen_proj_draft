@@ -1,0 +1,87 @@
+{
+  "host": "edu@45.155.205.98",
+  "root": "/home/edu/gen_proj_revision_20261213",
+  "gpu": 0,
+  "gpu_uuid": "GPU-e451b226-7ec9-24b4-927f-8da0f178e805",
+  "booking_end": "2026-12-13T18:00:00+03:00",
+  "deadline": "2026-12-13T17:50:00+03:00",
+  "status": "complete",
+  "baseline_preserved": true,
+  "github_push_authorized": false,
+  "visual_reviewer": "assistant",
+  "probe_scale2_complete": true,
+  "probe_scale2_steps": 1000,
+  "probe_scale2_training_seconds": 554.19,
+  "probe_scale2_backup_sha256": "2dc5c820b007a4873b15ad746fb56d0f0f3547fc44048d5981fbbaecf9f86b5a",
+  "remote_tmux": [
+    "plates_resume_h2_20261213"
+  ],
+  "queue_order": [
+    "fresh_H1_baseline",
+    "fresh_H1_text2img_CD",
+    "fresh_H1_controlnet_CD",
+    "production_text2img_CD",
+    "production_controlnet_CD",
+    "detector_ABCD_text2img",
+    "detector_CD_controlnet"
+  ],
+  "fresh_holdout": "artifacts/revision_20261213/fresh_holdout",
+  "fresh_dev": "artifacts/revision_20261213/dev_templates",
+  "dev_images": 144,
+  "final_h1_plan": {
+    "new_unseen_templates": 100,
+    "generation_seeds": [
+      42
+    ],
+    "arms": [
+      "baseline_D",
+      "text_C",
+      "text_D",
+      "control_C",
+      "control_D"
+    ],
+    "assessor": "single assistant involved in development"
+  },
+  "h2_plan": {
+    "modes": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "seeds": [
+      42,
+      137,
+      2026
+    ],
+    "epochs": 10,
+    "optimizer_steps": 1250
+  },
+  "selected": "old_text75",
+  "secondary": "old_control75",
+  "dev_review_complete": true,
+  "dev_review_images": 156,
+  "full_refit_complete": true,
+  "full_refit_backup_sha256": "e44aefb596be5509643a004c8a0419a16cc8d6baba92268787d4264ba803a2ee",
+  "h1_rated_images": 500,
+  "h1_summary_sha256": "92357ed307e7ecffa49afebe56c68d6980eea37a9eaec620b18eeeadf205b90a",
+  "resume_reason": "AppleDouble metadata file in transferred image directory; loader now ignores sidecars only",
+  "generation_backup_sha256": "be15350f409a340282c5dc7dc7c1be6501653953ea4a4e2b3ed860bb89393eec",
+  "composited_backup_sha256": "bb68f0e96f5afa63558516c0619a207db2dac4448cbd9938c129af8da86a88c8",
+  "composited_images_verified": 1400,
+  "generation_backup_verified": true,
+  "h1_backup_sha256": "5d27a6f7cba0a1e55421a210ab95fc7d1bb1e1ee9f9feddcc3d295d9ad36654a",
+  "baseline_snapshot_verified": true,
+  "neighbor_audit": "neighbor_audit/summary.json",
+  "project_check_passed": true,
+  "h2_trained_models": 18,
+  "h2_evaluated_models": 18,
+  "h2_exit_code": 0,
+  "primary_result_map": 0.7125401930676698,
+  "control_result_map": 0.7035732316724908,
+  "h2_backup_sha256": "29413f9ab76d61e993d1636630640e6038cbea2867785f18f37e5b0a0ae15607",
+  "h2_backup_verified": true,
+  "h2_primary_backup_sha256": "e5d9e1d1d4c7cce9793a685c40a71ee44e76a724c2026794ee5347706b06404f",
+  "gpu_free_observed_at": "2026-12-13T17:43:01+03:00",
+  "github_uploaded": false
+}

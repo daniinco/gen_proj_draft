@@ -1,0 +1,11 @@
+{
+  "model": "weights/yolo11n.pt",
+  "samples_per_epoch": 1000,
+  "epochs": 10,
+  "imgsz": 640,
+  "batch": 8,
+  "workers": 2,
+  "lr0": 0.001,
+  "small_area": 0.01,
+  "initial_weights_sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1"
+}

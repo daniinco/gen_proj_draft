@@ -1,0 +1,9 @@
+{
+  "extends": "../config.yaml",
+  "generation": {
+    "mode": "text2img",
+    "working_scale": 1,
+    "guidance_scale": 7.5,
+    "strength": 1.0
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "mode": "D",
+  "seed": 2026,
+  "unique_train": 850,
+  "optimizer_steps": 1250,
+  "test_images": 250,
+  "test_sha256": "d79b77edd00174d4baa8d6546e2fc0df487f3e2ef88d9d3b067770b56aee888b",
+  "threshold": 0.75,
+  "checkpoint_sha256": "87ebd35cc3310cd421bb122bd468c1c0b192bb421c46b10693bebc4cbbe985f3",
+  "inventory_sha256": "7444327b847b9428e75e46a54d76f34e3bd9d044e2bb33c5ea9d88c524ff88fa",
+  "ap50_95": 0.7066436364992583,
+  "ap50": 0.9579118075490409,
+  "tp": 248,
+  "fp": 2,
+  "fn": 15,
+  "small_count": 37,
+  "precision": 0.992,
+  "recall": 0.9429657794676806,
+  "small_recall": 0.7027027027027027,
+  "f1": 0.9668615984405458,
+  "training_seconds": 99.11
+}

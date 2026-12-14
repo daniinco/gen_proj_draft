@@ -1,0 +1,14 @@
+{
+  "seed": 20261213,
+  "count": 500,
+  "assessor": "single assistant involved in development",
+  "criteria": [
+    "whole_plate",
+    "layout",
+    "no_artifacts",
+    "realistic"
+  ],
+  "usable": "whole_plate AND layout AND no_artifacts",
+  "primary": "usable AND realistic",
+  "source_sha256": "b7669f9dab972fff7185d822c36e631a09f7efc5905b0c267bd67d655d6b97f4"
+}

@@ -1,0 +1,501 @@
+sample_id,whole_plate,layout,no_artifacts,realistic,notes
+sample_0001,1,1,0,0,Цветные пятна и разрушенное поле региона
+sample_0002,1,1,1,1,
+sample_0003,0,0,0,0,Нет целой таблички с узнаваемой компоновкой
+sample_0004,0,0,0,0,Обрезанная строка вместо целого номера
+sample_0005,0,0,0,0,Повторяющийся абстрактный рисунок
+sample_0006,0,0,0,0,Повторяющиеся фрагменты вместо номера
+sample_0007,1,1,1,1,
+sample_0008,1,1,1,1,
+sample_0009,1,1,1,0,Плоская белая графика
+sample_0010,1,1,0,0,Наложенные цветные формы и искажённые символы
+sample_0011,1,1,1,1,
+sample_0012,1,1,1,1,
+sample_0013,1,1,1,1,
+sample_0014,1,1,1,1,
+sample_0015,1,1,1,0,Неестественные металлические полосы и цветные символы
+sample_0016,1,1,1,1,
+sample_0017,1,1,1,0,Рисованный вид
+sample_0018,1,1,1,1,
+sample_0019,1,1,1,1,
+sample_0020,0,0,0,0,Абстрактные цветные полосы
+sample_0021,0,0,0,0,Обрезанные повторяющиеся фрагменты
+sample_0022,0,0,0,0,Фрагмент бампера вместо целого номера
+sample_0023,0,0,0,0,Повторяющийся абстрактный рисунок
+sample_0024,0,0,0,0,Полосы без компоновки номера
+sample_0025,1,1,1,1,
+sample_0026,1,1,1,1,
+sample_0027,1,1,1,1,
+sample_0028,1,1,1,1,
+sample_0029,1,1,1,1,
+sample_0030,1,1,1,1,
+sample_0031,1,1,1,1,
+sample_0032,1,1,0,0,Неестественная окраска и разрушенное поле региона
+sample_0033,1,1,0,0,Деформированные цветные символы и поверхность
+sample_0034,0,0,0,0,Фрагмент флага вместо номера
+sample_0035,1,1,1,0,Рисованный вид
+sample_0036,0,0,0,0,Фрагмент флага вместо номера
+sample_0037,1,1,1,1,
+sample_0038,1,1,1,1,
+sample_0039,1,1,1,0,Неестественная окраска и материал
+sample_0040,1,1,1,0,Рисованный вид
+sample_0041,1,1,0,0,Многослойные цветные артефакты
+sample_0042,1,1,1,1,
+sample_0043,1,1,1,1,
+sample_0044,1,1,1,0,Рисованный вид
+sample_0045,1,1,1,1,
+sample_0046,0,0,0,0,Нет структуры целого номера
+sample_0047,1,1,1,1,
+sample_0048,1,1,1,1,
+sample_0049,1,1,1,0,Рисованный вид
+sample_0050,1,1,1,1,
+sample_0051,1,1,0,0,Разрушенные символы и поле региона
+sample_0052,1,1,1,1,
+sample_0053,1,1,1,0,Неестественные цвета и белые символы
+sample_0054,1,1,1,0,Рисованный вид
+sample_0055,0,0,0,0,Повторяющиеся полосы вместо номера
+sample_0056,1,1,1,0,Цветная декоративная табличка
+sample_0057,1,1,1,0,Рисованный вид
+sample_0058,1,1,1,0,Рисованный вид
+sample_0059,0,0,0,0,Фрагмент флага вместо номера
+sample_0060,1,1,1,0,Рисованный вид
+sample_0061,1,1,1,1,
+sample_0062,1,0,0,0,Прямоугольная вывеска без узнаваемой компоновки номера
+sample_0063,1,1,1,0,Рисованный вид
+sample_0064,1,1,1,1,
+sample_0065,1,1,0,0,Неоновые и размытые деформированные символы
+sample_0066,1,1,1,0,Декоративная цветная поверхность
+sample_0067,1,1,1,0,Рисованный вид
+sample_0068,0,0,0,0,Фрагмент поверхности без номера
+sample_0069,1,1,0,0,Сильные искажения и наложения символов
+sample_0070,1,1,1,0,Рисованный вид
+sample_0071,1,1,1,1,
+sample_0072,1,1,1,0,Рисованный вид
+sample_0073,1,1,1,1,
+sample_0074,1,1,1,1,
+sample_0075,1,1,1,1,
+sample_0076,0,0,0,0,Повторяющийся рисунок без номера
+sample_0077,1,1,1,0,Рисованный вид
+sample_0078,0,0,0,0,Обрезанные деформированные символы
+sample_0079,1,1,1,0,Рисованный вид
+sample_0080,1,1,1,0,Рисованный вид
+sample_0081,1,1,1,1,
+sample_0082,0,0,0,0,Фрагмент автомобильной панели
+sample_0083,1,1,1,1,
+sample_0084,1,1,1,1,
+sample_0085,1,1,1,0,Рисованный вид
+sample_0086,1,1,1,1,
+sample_0087,1,1,1,0,Декоративная металлическая вывеска
+sample_0088,1,1,1,0,Рисованный вид
+sample_0089,1,1,1,1,
+sample_0090,0,0,0,0,Повторяющийся абстрактный рисунок
+sample_0091,1,1,0,0,Искажённое поле региона и цветная декоративная поверхность
+sample_0092,0,0,0,0,Полосы без структуры номера
+sample_0093,1,1,1,0,Неестественная огненная окраска
+sample_0094,0,0,0,0,Фрагмент автомобильной панели
+sample_0095,1,1,1,0,Рисованный вид
+sample_0096,1,1,1,1,
+sample_0097,0,0,0,0,Повторяющийся рисунок вместо номера
+sample_0098,0,0,0,0,Фрагмент поверхности без номера
+sample_0099,1,1,0,0,Цветные наложения и разрушенное поле региона
+sample_0100,0,0,0,0,Обрезанные фрагменты символов
+sample_0101,0,0,0,0,Крупный фрагмент без целой таблички
+sample_0102,1,1,1,1,
+sample_0103,1,1,0,0,Неестественные цвета и наложения в символах
+sample_0104,0,0,0,0,Повторяющийся рисунок
+sample_0105,1,1,1,1,
+sample_0106,1,1,1,0,Рисованный вид
+sample_0107,1,1,0,0,Символы перекрыты цветными артефактами
+sample_0108,1,1,1,0,Рисованный вид
+sample_0109,1,1,1,0,Декоративная светящаяся табличка
+sample_0110,1,1,1,1,
+sample_0111,1,1,1,0,Рисованный вид
+sample_0112,1,1,0,0,Множественные цветные контуры символов
+sample_0113,1,1,1,0,Рисованный вид
+sample_0114,1,1,1,0,Декоративные цвета и фактура
+sample_0115,1,1,1,1,
+sample_0116,1,1,1,1,
+sample_0117,1,1,1,0,Неестественная окраска таблички
+sample_0118,1,1,1,1,
+sample_0119,1,1,0,0,Неестественные цвета и наложения символов
+sample_0120,1,1,1,0,Рисованный вид
+sample_0121,0,0,0,0,Повторяющиеся полосы
+sample_0122,1,1,1,1,
+sample_0123,1,1,1,0,Рисованный вид
+sample_0124,1,1,1,1,
+sample_0125,1,1,0,0,Крупные наложения и деформация символов
+sample_0126,1,1,1,1,
+sample_0127,1,1,1,1,
+sample_0128,0,0,0,0,Фрагменты прямоугольников без номера
+sample_0129,1,1,0,0,Сильные цветные наложения и разрушенное поле региона
+sample_0130,1,1,1,1,
+sample_0131,1,1,1,0,Рисованный вид
+sample_0132,1,1,1,0,Рисованный вид
+sample_0133,1,1,1,1,Небольшой лишний разделитель внутри основной строки
+sample_0134,1,1,1,1,
+sample_0135,1,1,1,1,
+sample_0136,0,0,0,0,Фрагмент автомобиля без целого номера
+sample_0137,1,1,0,0,Деформированное поле региона и неестественная поверхность
+sample_0138,0,0,0,0,Фрагменты без структуры номера
+sample_0139,0,0,0,0,Повторяющийся рисунок
+sample_0140,1,1,1,0,Неестественные цветные полосы и материал
+sample_0141,0,0,0,0,Фрагмент автомобиля без номера
+sample_0142,0,0,0,0,Вертикальные полосы без номера
+sample_0143,1,1,1,1,
+sample_0144,1,1,1,1,
+sample_0145,1,1,0,1,Разрушены последние символы основной строки
+sample_0146,0,0,0,0,Цветные полосы без номера
+sample_0147,1,1,1,0,Рисованный вид
+sample_0148,1,1,1,0,Рисованный вид
+sample_0149,1,1,1,1,
+sample_0150,1,1,1,0,Декоративная поверхность и белые символы
+sample_0151,1,1,0,0,Наложения в поле региона и цветные артефакты
+sample_0152,1,1,1,0,Декоративные синие объёмные цифры
+sample_0153,1,1,1,1,
+sample_0154,0,0,0,0,Обрезанная строка без компоновки номера
+sample_0155,0,0,0,0,Повторяющиеся фрагменты символов
+sample_0156,1,1,1,0,Рисованный вид
+sample_0157,1,1,1,1,
+sample_0158,1,1,1,1,
+sample_0159,1,1,1,1,
+sample_0160,1,1,1,1,
+sample_0161,1,1,1,1,
+sample_0162,1,1,1,0,Рисованный вид
+sample_0163,0,0,0,0,Обрезанные фрагменты символов
+sample_0164,0,0,0,0,Абстрактные полосы
+sample_0165,1,1,1,1,
+sample_0166,1,1,1,1,
+sample_0167,1,1,1,1,
+sample_0168,1,1,1,0,Рисованный вид
+sample_0169,1,1,0,0,Сильные цветные наложения и дублирование символов
+sample_0170,1,1,0,0,Неестественные цвета и наложения в поле региона
+sample_0171,0,0,0,0,Фрагменты без компоновки номера
+sample_0172,1,1,1,1,
+sample_0173,1,1,1,0,Рисованный вид
+sample_0174,1,1,1,0,Цветная декоративная объёмная табличка
+sample_0175,1,1,1,1,
+sample_0176,1,1,1,1,
+sample_0177,1,1,1,0,Рисованный вид
+sample_0178,1,1,1,1,
+sample_0179,1,1,1,0,Рисованный вид
+sample_0180,0,0,0,0,Обрезанная строка без компоновки номера
+sample_0181,1,1,1,0,Рисованный вид
+sample_0182,1,1,1,0,Декоративная цветная поверхность
+sample_0183,1,1,0,0,Разрушенные символы и поле региона
+sample_0184,0,0,0,0,Повторяющийся рисунок
+sample_0185,1,1,0,0,Разрушено поле региона
+sample_0186,1,1,1,1,
+sample_0187,1,1,1,0,Рисованный вид
+sample_0188,1,1,1,1,
+sample_0189,1,1,1,1,
+sample_0190,1,1,1,1,
+sample_0191,1,1,1,1,
+sample_0192,1,1,1,0,Белые символы на серой поверхности не соответствуют целевому виду
+sample_0193,0,0,0,0,Полосы без структуры номера
+sample_0194,1,1,1,0,Неестественные отражения и материал
+sample_0195,1,1,0,0,Разрушенные цветными наложениями символы
+sample_0196,1,1,1,1,
+sample_0197,1,1,1,1,
+sample_0198,1,1,1,0,Декоративная цветная табличка
+sample_0199,1,1,1,1,
+sample_0200,0,0,0,0,Повторяющийся рисунок
+sample_0201,1,1,1,0,Рисованный вид
+sample_0202,1,1,1,1,
+sample_0203,0,0,0,0,Повторяющиеся объекты вместо одного номера
+sample_0204,1,1,1,1,
+sample_0205,0,0,0,0,Повторяющийся рисунок
+sample_0206,0,0,0,0,Фрагменты флага и поверхности
+sample_0207,1,1,0,0,Крупные наложения и дублирование символов
+sample_0208,0,0,0,0,Фрагмент поверхности без номера
+sample_0209,1,1,1,0,Рисованный вид
+sample_0210,1,1,1,1,
+sample_0211,1,1,1,1,
+sample_0212,1,1,1,0,Белые символы на декоративном цветном фоне
+sample_0213,1,1,1,1,
+sample_0214,1,1,0,0,Дублированные цветные контуры и разрушенное поле региона
+sample_0215,1,1,1,0,Неестественная светящаяся окраска
+sample_0216,1,1,1,0,Рисованный вид
+sample_0217,1,1,1,1,
+sample_0218,1,1,1,1,
+sample_0219,0,0,0,0,Сетка без структуры номера
+sample_0220,0,0,0,0,Повторяющиеся полосы
+sample_0221,0,0,0,0,Абстрактный рисунок
+sample_0222,1,1,1,1,
+sample_0223,1,1,1,0,Неестественная объёмная цветная поверхность
+sample_0224,1,1,1,0,Рисованный вид
+sample_0225,1,1,1,1,
+sample_0226,1,1,1,1,
+sample_0227,1,1,1,1,
+sample_0228,1,1,1,1,
+sample_0229,1,1,1,1,
+sample_0230,1,1,1,1,
+sample_0231,0,0,0,0,"Abstract colored texture, no plate"
+sample_0232,1,1,0,0,Severe glyph deformation and decorative red surface
+sample_0233,1,1,0,0,Multicolored distortion in region field
+sample_0234,1,1,1,1,
+sample_0235,0,0,0,0,"Abstract colored shapes, no plate"
+sample_0236,1,1,1,1,
+sample_0237,1,1,1,1,
+sample_0238,1,1,1,1,
+sample_0239,1,1,1,1,
+sample_0240,1,1,1,1,
+sample_0241,1,1,1,1,
+sample_0242,0,0,0,0,Repeating abstract pattern
+sample_0243,1,1,1,0,Flat drawn appearance
+sample_0244,1,1,1,0,Flat drawn appearance
+sample_0245,1,1,1,1,
+sample_0246,1,1,1,0,Flat drawn appearance
+sample_0247,1,1,1,0,Flat drawn appearance
+sample_0248,1,1,1,1,
+sample_0249,1,1,1,0,Decorative red surface and white lettering
+sample_0250,1,1,1,0,Flat drawn appearance
+sample_0251,1,1,1,1,
+sample_0252,0,0,0,0,Repeating abstract pattern
+sample_0253,1,1,1,1,
+sample_0254,1,1,1,0,Flat drawn appearance
+sample_0255,1,1,0,0,Severe colored glyph distortion
+sample_0256,0,0,0,0,"Abstract pattern, no plate"
+sample_0257,0,0,0,0,Cropped oversized lettering without plate layout
+sample_0258,1,1,0,0,Severe multicolored glyph and region artifacts
+sample_0259,1,1,1,1,
+sample_0260,1,1,0,0,Melted overlapping digits and decorative surface
+sample_0261,1,1,1,1,
+sample_0262,0,0,0,0,"Abstract repeated objects, no plate layout"
+sample_0263,1,1,1,1,
+sample_0264,1,1,1,1,
+sample_0265,1,1,1,1,
+sample_0266,1,1,0,0,Overlapping embossed glyphs and distorted region
+sample_0267,1,1,1,1,
+sample_0268,1,1,1,1,
+sample_0269,0,0,0,0,Cropped abstract lettering
+sample_0270,0,0,0,0,Repeated cropped panels without plate layout
+sample_0271,1,1,1,1,
+sample_0272,0,0,0,0,Cropped sign with incompatible layout
+sample_0273,1,1,0,0,Duplicated glyph contours and damaged region
+sample_0274,1,1,1,0,Decorative multicolored surface
+sample_0275,1,1,0,0,Distorted region and decorative surface
+sample_0276,1,1,1,1,
+sample_0277,1,1,1,1,
+sample_0278,1,1,1,1,
+sample_0279,1,1,1,1,
+sample_0280,1,1,1,1,
+sample_0281,1,1,1,0,Flat drawn appearance
+sample_0282,1,1,0,0,Duplicated glyph traces and artificial red surface
+sample_0283,1,1,1,0,Decorative red surface and pale lettering
+sample_0284,0,0,0,0,Abstract cropped shapes
+sample_0285,1,1,1,1,
+sample_0286,0,0,0,0,Flag-like pattern without plate
+sample_0287,1,1,1,0,Flat drawn appearance
+sample_0288,1,1,0,0,Overlapping decorative glyphs and multicolored surface
+sample_0289,1,1,1,1,
+sample_0290,0,0,0,0,Cropped repeated panels without plate layout
+sample_0291,0,0,0,0,Cropped distorted sign
+sample_0292,1,1,1,0,Flat drawn appearance
+sample_0293,1,1,1,0,Flat drawn appearance
+sample_0294,1,1,1,0,Flat drawn appearance
+sample_0295,0,0,0,0,Repeated abstract texture
+sample_0296,1,1,0,0,Destroyed region and colorful decorative surface
+sample_0297,1,1,1,0,Flat drawn appearance
+sample_0298,1,1,1,0,Flat drawn appearance
+sample_0299,1,1,1,1,
+sample_0300,1,1,1,1,
+sample_0301,0,0,0,0,Vehicle grille without plate
+sample_0302,0,0,0,0,Abstract colored shapes
+sample_0303,0,0,0,0,Repeated textured lines
+sample_0304,0,0,0,0,Cropped sign with incompatible layout
+sample_0305,0,0,0,0,Colored horizontal bands
+sample_0306,1,1,0,0,Malformed multicolored digits and region
+sample_0307,1,1,1,1,
+sample_0308,1,1,1,0,Decorative red blue and yellow surface
+sample_0309,1,1,1,1,
+sample_0310,1,1,0,0,Distorted digits and artificial colored glow
+sample_0311,0,0,0,0,Repeated ornamental shapes
+sample_0312,1,1,1,1,
+sample_0313,1,1,1,1,
+sample_0314,1,1,1,1,
+sample_0315,0,0,0,0,Abstract diagonal bands
+sample_0316,1,1,1,1,
+sample_0317,0,0,0,0,Repeating abstract pattern
+sample_0318,0,0,0,0,Pattern without plate layout
+sample_0319,1,1,1,0,Flat drawn appearance
+sample_0320,1,1,0,0,Multicolored duplicated glyphs and damaged region
+sample_0321,0,0,0,0,Cropped flag and lettering
+sample_0322,1,1,1,0,Flat drawn appearance
+sample_0323,1,1,1,1,
+sample_0324,1,1,1,0,Flat drawn appearance
+sample_0325,1,1,1,1,
+sample_0326,1,1,0,1,Stray vertical divider cuts through main character row
+sample_0327,1,1,0,0,Distorted region and decorative colored glyphs
+sample_0328,1,1,1,1,
+sample_0329,1,1,0,0,Malformed overlapping region digits and colored surface
+sample_0330,1,1,1,0,Flat drawn appearance
+sample_0331,1,1,0,0,Overlapping multicolored characters
+sample_0332,1,1,0,0,Split glyph contours and decorative surface
+sample_0333,1,1,1,1,
+sample_0334,0,0,0,0,Cropped sign with incompatible layout
+sample_0335,1,1,1,1,
+sample_0336,1,1,1,1,
+sample_0337,1,1,1,1,
+sample_0338,1,1,0,0,Destroyed region glyphs and decorative blue surface
+sample_0339,1,1,0,0,Duplicated contours and distorted region
+sample_0340,1,1,1,0,Flat drawn appearance
+sample_0341,1,1,1,0,Decorative red blue surface and white lettering
+sample_0342,1,1,1,1,
+sample_0343,1,1,1,0,Flat drawn appearance
+sample_0344,1,1,1,0,Flat drawn appearance
+sample_0345,1,1,0,1,Additional divider within the main character row
+sample_0346,1,1,1,1,
+sample_0347,0,0,0,0,Cropped sign with incompatible layout
+sample_0348,1,1,1,1,
+sample_0349,1,1,0,0,Split glyph contours and decorative texture
+sample_0350,1,1,1,1,
+sample_0351,1,1,1,0,Flat drawn appearance
+sample_0352,1,1,0,0,Overlapping multicolored characters
+sample_0353,0,0,0,0,Cropped colored pattern
+sample_0354,1,1,0,0,Ghosted region digits and colored artifacts
+sample_0355,1,1,1,0,Flat drawn appearance
+sample_0356,1,1,1,1,
+sample_0357,1,1,1,0,Flat drawn appearance
+sample_0358,1,1,1,1,
+sample_0359,1,1,1,1,
+sample_0360,1,1,1,1,
+sample_0361,1,1,1,1,
+sample_0362,1,1,1,0,Flat drawn appearance
+sample_0363,1,1,0,0,Duplicate contours and multicolored artifacts
+sample_0364,1,1,0,0,Distorted multicolored glyph contours
+sample_0365,1,1,1,1,
+sample_0366,1,1,1,1,
+sample_0367,1,1,0,0,Melted characters and region
+sample_0368,1,1,1,0,Flat drawn appearance
+sample_0369,1,1,1,1,
+sample_0370,1,1,1,1,
+sample_0371,1,1,1,0,Flat drawn appearance
+sample_0372,1,1,1,0,Flat drawn appearance
+sample_0373,1,1,0,0,Overlapping distorted characters
+sample_0374,0,0,0,0,Repeating abstract pattern
+sample_0375,1,1,1,0,Flat drawn appearance
+sample_0376,1,1,1,0,Flat drawn appearance
+sample_0377,1,1,0,0,Malformed glyph and region against decorative surface
+sample_0378,0,0,0,0,Repeated cropped characters without plate layout
+sample_0379,1,1,1,1,
+sample_0380,1,1,1,0,Decorative patterned surface
+sample_0381,1,1,1,0,Flat drawn appearance
+sample_0382,1,1,1,1,
+sample_0383,1,1,1,1,
+sample_0384,1,1,1,0,Flat drawn appearance
+sample_0385,1,1,1,0,Flat drawn appearance
+sample_0386,1,1,1,0,Flat drawn appearance
+sample_0387,1,1,1,1,
+sample_0388,1,1,1,1,
+sample_0389,0,0,0,0,Repeating abstract pattern
+sample_0390,1,1,1,0,Decorative colored lettering and surface
+sample_0391,1,1,1,1,
+sample_0392,1,1,0,0,Severe melted overlapping characters
+sample_0393,0,0,0,0,Repeated objects without plate layout
+sample_0394,1,1,0,0,Overlapping glyph contours and colorful surface
+sample_0395,0,0,0,0,Repeated bars without plate
+sample_0396,1,1,0,0,Malformed colored characters and region
+sample_0397,1,1,1,0,Decorative dark and red surface
+sample_0398,1,1,1,1,
+sample_0399,1,1,1,1,
+sample_0400,0,0,0,0,Cropped broken lettering without plate layout
+sample_0401,1,1,1,0,Decorative flag-like surface
+sample_0402,1,1,1,1,
+sample_0403,0,0,0,0,Grid surface without plate
+sample_0404,1,1,0,0,Split glyphs and malformed region
+sample_0405,1,1,1,0,Decorative red surface
+sample_0406,1,1,1,1,
+sample_0407,1,1,1,1,
+sample_0408,0,0,0,0,Abstract diagonal pattern
+sample_0409,1,1,1,0,Flat drawn appearance
+sample_0410,1,1,1,1,
+sample_0411,1,1,1,1,
+sample_0412,1,1,1,0,Flat drawn appearance
+sample_0413,0,0,0,0,Cropped distorted lettering without plate layout
+sample_0414,1,1,1,1,
+sample_0415,1,1,1,1,
+sample_0416,1,1,1,1,
+sample_0417,1,1,1,0,Flat drawn appearance
+sample_0418,1,1,0,0,Severe duplicated multicolored characters
+sample_0419,1,1,1,1,
+sample_0420,1,1,1,0,Flat drawn appearance
+sample_0421,1,1,1,1,
+sample_0422,1,1,1,0,Flat drawn appearance
+sample_0423,1,1,1,1,
+sample_0424,1,1,0,1,Additional divider within the main character row
+sample_0425,1,1,1,0,Flat drawn appearance
+sample_0426,1,1,1,0,Flat drawn appearance
+sample_0427,1,1,1,0,Flat drawn appearance
+sample_0428,1,1,1,1,
+sample_0429,1,1,1,1,
+sample_0430,0,0,0,0,Abstract repeating pattern
+sample_0431,1,1,0,0,Warped region and decorative texture
+sample_0432,0,0,0,0,Abstract repeating pattern
+sample_0433,1,1,0,0,Distorted region and decorative colored glyphs
+sample_0434,1,1,1,1,
+sample_0435,1,1,1,1,
+sample_0436,1,1,1,0,Flat drawn appearance
+sample_0437,1,1,1,1,
+sample_0438,1,1,1,0,Flat drawn appearance
+sample_0439,1,1,1,1,
+sample_0440,1,1,0,0,Warped region digits and artificial surface
+sample_0441,1,1,1,1,
+sample_0442,1,1,1,1,
+sample_0443,1,1,1,1,
+sample_0444,1,1,1,1,
+sample_0445,1,1,1,0,Flat drawn appearance
+sample_0446,1,1,1,0,Decorative multicolored surface
+sample_0447,1,1,1,0,Flat drawn appearance
+sample_0448,1,1,1,1,
+sample_0449,0,0,0,0,Horizontal bands without plate
+sample_0450,1,1,1,0,Flat drawn appearance
+sample_0451,0,0,0,0,Repeating abstract pattern
+sample_0452,1,1,1,0,Flat drawn appearance
+sample_0453,1,1,1,1,
+sample_0454,1,1,0,0,Warped glyph contours and region on decorative surface
+sample_0455,1,1,1,1,
+sample_0456,1,1,1,1,
+sample_0457,1,1,1,1,
+sample_0458,1,1,1,1,
+sample_0459,1,1,1,0,Flat drawn appearance
+sample_0460,1,1,1,0,Flat drawn appearance
+sample_0461,1,1,1,0,Flat drawn appearance
+sample_0462,1,1,0,0,Destroyed region digits and patterned surface
+sample_0463,1,1,0,0,Missing glyph structure replaced with glowing blobs
+sample_0464,0,0,0,0,Rail-like objects without plate
+sample_0465,1,1,1,0,Flat drawn appearance
+sample_0466,1,1,1,1,
+sample_0467,0,0,0,0,Repeated cropped panels without plate
+sample_0468,1,1,1,1,
+sample_0469,1,1,0,0,Deformed glowing character and decorative surface
+sample_0470,1,1,1,1,
+sample_0471,1,1,1,1,
+sample_0472,1,1,1,0,Decorative pink lettering on artificial surface
+sample_0473,1,1,0,0,Duplicated contours and extraneous divider
+sample_0474,1,1,1,0,Flat drawn appearance
+sample_0475,1,1,1,1,
+sample_0476,1,1,1,0,Flat drawn appearance
+sample_0477,1,1,1,0,Flat drawn appearance
+sample_0478,1,1,1,0,Flat drawn appearance
+sample_0479,1,1,1,0,Flat drawn appearance
+sample_0480,1,1,1,1,
+sample_0481,1,1,1,1,Photographic surface with pale lettering
+sample_0482,0,0,0,0,Grille-like structure without plate
+sample_0483,0,0,0,0,Abstract diagonal shapes
+sample_0484,0,0,0,0,Colored bands without plate
+sample_0485,1,1,1,0,Flat drawn appearance
+sample_0486,1,1,1,0,Flat drawn appearance
+sample_0487,1,1,1,1,
+sample_0488,1,1,1,1,
+sample_0489,1,1,1,1,
+sample_0490,1,1,1,1,
+sample_0491,1,1,1,1,
+sample_0492,1,1,1,0,Decorative red blue surface and multicolored lettering
+sample_0493,1,1,1,0,Decorative blue texture and white lettering
+sample_0494,1,1,1,1,
+sample_0495,1,1,1,1,
+sample_0496,1,1,1,1,
+sample_0497,1,1,0,1,Additional divider within the main character row
+sample_0498,0,0,0,0,Abstract horizontal bars
+sample_0499,0,0,0,0,Cropped sign with incompatible layout
+sample_0500,0,0,0,0,Cropped distorted lettering without plate layout

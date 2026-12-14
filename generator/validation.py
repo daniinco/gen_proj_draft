@@ -16,7 +16,7 @@ def disjoint(train, validation):
         raise ValueError("Validation set is empty")
 
 
-def noise_loss(components, prompt, root, inventory, device, dtype, settings):
+def noise_loss(components, prompt, root, inventory, device, dtype, settings, model_size=None):
     import numpy as np
     import torch
     from PIL import Image
@@ -29,6 +29,9 @@ def noise_loss(components, prompt, root, inventory, device, dtype, settings):
         with torch.no_grad():
             for row in inventory["images"]:
                 with Image.open(Path(root) / row["path"]) as image:
+                    image = image.convert('RGB')
+                    if model_size is not None and image.size != model_size:
+                        image = image.resize(model_size, Image.Resampling.LANCZOS)
                     pixels = torch.from_numpy(np.array(image.convert("RGB"), dtype=np.float32))
                 pixels = (pixels.permute(2, 0, 1).unsqueeze(0) / 127.5 - 1).to(device)
                 # The posterior mean and local generators make every comparison use

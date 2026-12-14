@@ -161,6 +161,24 @@ def test_full_comparison_selects_on_dev_and_reports_all_methods(tmp_path, tiny_m
         h1 = root / 'studies/lora/final/h1' / f"seed_{settings()['final_generation_seeds'][0]}"
         with pytest.raises(ValueError, match='only for development'):
             report(h1 / 'pack', h1 / 'report/rater_1.csv', None, tmp_path / 'invalid-h1')
+        with pytest.raises(ValueError, match='one rater'):
+            report(h1 / 'pack', h1 / 'report/rater_1.csv', h1 / 'report/rater_2.csv',
+                   tmp_path / 'invalid-assistant', assessor='assistant')
+        import shutil
+        for variant in grid['variants']:
+            for seed in settings()['final_generation_seeds']:
+                h1 = root / f'studies/{variant}/final/h1/seed_{seed}'
+                ratings = tmp_path / f'assistant_fixture_{variant}_{seed}.csv'
+                shutil.copy2(h1 / 'report/rater_1.csv', ratings)
+                shutil.rmtree(h1 / 'report')
+                result = report(h1 / 'pack', ratings, None, h1 / 'report', assessor='assistant')
+                assert result['evaluation'] == 'single_assistant_h1' and result['agreement'] is None
+                assert not (h1 / 'report/rater_2.csv').exists()
+        assistant_output = tmp_path / 'assistant-report'
+        report_comparison(root, assistant_output, pdf=True)
+        text = '\n'.join(p.extract_text() for p in PdfReader(assistant_output / 'report.pdf').pages)
+        assert 'AI-ассистент' in text and 'не независимая человеческая оценка' in text
+        assert read_json(root / 'selection.json')['winner'] == expected_winner
     evidence = next(iter(screening['evidence']))
     with (root / evidence).open('a') as stream:
         stream.write('\n')

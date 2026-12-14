@@ -1,0 +1,13 @@
+{
+  "mode": "C",
+  "seed": 137,
+  "optimizer_steps": 1250,
+  "training_seconds": 103.98,
+  "checkpoint_sha256": "e76e57aa72d7e74c10c0b44fe2bb3fe6f690de5b05c2b708959350cb5ab63d7f",
+  "torch": "2.8.0+cu128",
+  "ultralytics": "8.3.228",
+  "platform": "Linux-6.8.0-136-generic-x86_64-with-glibc2.39",
+  "device": "cuda:0",
+  "hardware": "NVIDIA A100-SXM4-80GB",
+  "inventory_sha256": "d7f47554c609c285eff01c6971a2df3ccf0319403b2919f60f22ab69849ef67b"
+}

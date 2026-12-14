@@ -1,0 +1,7 @@
+{
+  "pilot_seconds": 21.13,
+  "epochs": 10,
+  "runs": 12,
+  "evaluation_reserve_seconds": 900,
+  "timing_factor": 1.25
+}

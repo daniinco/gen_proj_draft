@@ -10,7 +10,7 @@ import time
 from pathlib import Path
 
 from common import (SCHEMA, fingerprint, lock, model_reference, read_json, sha256,
-                    torch_device, versions, write_csv, write_json)
+                    torch_device, versions, working_size, write_csv, write_json)
 from data import load_prepared
 
 TARGETS = ["to_q", "to_k", "to_v", "to_out.0"]
@@ -156,6 +156,7 @@ def train(data, output, config, device_name="cuda:0", resume=False, stop_after=N
     if inventory["caption"] != config["caption"]:
         raise ValueError("Caption changed; prepare a new dataset")
     settings = config["train"]
+    model_size = working_size(settings)
     device, dtype = torch_device(device_name, settings["precision"])
     with lock(output):
         old = read_json(output / "protocol.json") if (output / "protocol.json").exists() else None
@@ -238,7 +239,7 @@ def train(data, output, config, device_name="cuda:0", resume=False, stop_after=N
         last_saved = step if resume else -1
         if validation_inventory and not validation_state["history"]:
             baseline = noise_loss(components, prompt, validation_data, validation_inventory,
-                                  device, dtype, config["validation"])
+                                  device, dtype, config["validation"], model_size)
             validation_state["history"].append({"step": 0, "noise_mse": baseline})
         while step < max_steps:
             epoch, batch = divmod(step, batches_per_epoch)
@@ -247,6 +248,9 @@ def train(data, output, config, device_name="cuda:0", resume=False, stop_after=N
             pixels = []
             for index in chosen:
                 with Image.open(data / rows[index]["path"]) as image:
+                    image = image.convert('RGB')
+                    if image.size != model_size:
+                        image = image.resize(model_size, Image.Resampling.LANCZOS)
                     pixels.append(torch.from_numpy(np.array(image.convert("RGB"), dtype=np.float32))
                                   .permute(2, 0, 1) / 127.5 - 1)
             pixels = torch.stack(pixels).to(device)
@@ -282,7 +286,7 @@ def train(data, output, config, device_name="cuda:0", resume=False, stop_after=N
             if step % settings["checkpoint_every"] == 0 or step == max_steps:
                 if validation_inventory and (step % settings["checkpoint_every"] == 0 or step == settings["max_steps"]):
                     value = noise_loss(components, prompt, validation_data, validation_inventory,
-                                       device, dtype, config["validation"])
+                                       device, dtype, config["validation"], model_size)
                     validation_state["history"].append({"step": step, "noise_mse": value})
                     if validation_state["best_loss"] is None or value < validation_state["best_loss"]:
                         validation_state.update(best_step=step, best_loss=value)

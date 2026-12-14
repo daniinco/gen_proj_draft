@@ -20,6 +20,14 @@ SCHEMA = 1
 PACKAGES = ("torch", "diffusers", "transformers", "peft", "accelerate", "numpy", "Pillow")
 
 
+def working_size(settings):
+    """Model resolution may exceed the unchanged 512x128 handoff format."""
+    scale = settings.get('working_scale', 1)
+    if type(scale) is not int or not 1 <= scale <= 4:
+        raise ValueError('working_scale must be an integer from 1 to 4')
+    return tuple(value * scale for value in SIZE)
+
+
 def sha256(path):
     digest = hashlib.sha256()
     with Path(path).open("rb") as stream:
@@ -132,8 +140,12 @@ def load_config(path, seen=None):
         "validation": {"seed", "noise_samples"},
     }
     for group, fields in expected.items():
-        if not isinstance(config[group], dict) or set(config[group]) != fields:
+        optional = ({'working_scale'} if group == 'train' else
+                    {'working_scale', 'mode', 'controlnet'} if group == 'generation' else set())
+        if not isinstance(config[group], dict) or not fields <= set(config[group]) or set(config[group]) - fields - optional:
             raise ValueError(f"Unknown or missing fields in {group}")
+    working_size(config['train'])
+    working_size(config['generation'])
     if not isinstance(config["model"]["local_files_only"], bool):
         raise ValueError("model.local_files_only must be boolean")
     for field in ("id", "revision"):
@@ -147,6 +159,27 @@ def load_config(path, seen=None):
             if isinstance(value, (int, float)) and (isinstance(value, bool) or not math.isfinite(value)):
                 raise ValueError(f"Invalid {group}.{key}")
     train, gen = config["train"], config["generation"]
+    mode = gen.get('mode', 'img2img')
+    if mode not in {'img2img', 'text2img', 'controlnet'}:
+        raise ValueError('generation.mode must be img2img, text2img or controlnet')
+    if mode != 'img2img' and gen['strength'] != 1:
+        raise ValueError('strength must be 1 for generation from pure noise')
+    if mode == 'controlnet':
+        control = gen.get('controlnet')
+        fields = {'id', 'revision', 'scale', 'start', 'end', 'low_threshold', 'high_threshold'}
+        if not isinstance(control, dict) or set(control) != fields:
+            raise ValueError('A complete pinned ControlNet configuration is required')
+        if not isinstance(control['id'], str) or not control['id'].strip() or not re.fullmatch(r'[0-9a-f]{40}', str(control['revision'])):
+            raise ValueError('ControlNet needs a model ID and immutable commit revision')
+        for key in ('scale', 'start', 'end'):
+            if type(control[key]) not in (int, float) or not math.isfinite(control[key]):
+                raise ValueError('Invalid ControlNet scale or guidance interval')
+        if control['scale'] <= 0 or not 0 <= control['start'] < control['end'] <= 1:
+            raise ValueError('Invalid ControlNet scale or guidance interval')
+        if any(type(control[k]) is not int for k in ('low_threshold', 'high_threshold')) or not 0 <= control['low_threshold'] < control['high_threshold'] <= 255:
+            raise ValueError('Invalid Canny thresholds')
+    elif 'controlnet' in gen:
+        raise ValueError('ControlNet settings require generation.mode=controlnet')
     if gen['safety_checker'] not in {'replace', 'flag_only'}:
         raise ValueError('generation.safety_checker must be replace or flag_only')
     if train["variant"] not in {"lora", "dora", "locon"}:

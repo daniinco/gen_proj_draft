@@ -206,11 +206,16 @@ def verified_report(directory, generation):
     if summary["design"] != pack["design"]:
         raise ValueError("Report design changed")
     ids = {r["sample_id"] for r in mapping}
-    single = inputs.get('evaluation') == 'single_human_dev'
-    if single and (pool != 'dev' or inputs.get('rater_count') != 1 or
-                   summary.get('evaluation') != 'single_human_dev' or summary.get('rater_count') != 1 or
+    evaluation = inputs.get('evaluation')
+    single = evaluation in {'single_human_dev', 'single_assistant_h1'}
+    expected_pool = 'h1' if evaluation == 'single_assistant_h1' else 'dev'
+    if single and (pool != expected_pool or inputs.get('rater_count') != 1 or
+                   summary.get('evaluation') != evaluation or summary.get('rater_count') != 1 or
                    inputs.get('rater_2_sha256') is not None or summary.get('agreement') is not None):
-        raise ValueError('Invalid single-observer development evidence')
+        raise ValueError('Invalid single-observer assessment evidence')
+    if evaluation == 'single_assistant_h1' and (
+            inputs.get('assessor') != 'assistant' or summary.get('assessor') != 'assistant'):
+        raise ValueError('Assistant assessment must identify the assessor')
     ratings = []
     for name in (("rater_1",) if single else ("rater_1", "rater_2")):
         path = directory / f"{name}.csv"
@@ -424,7 +429,9 @@ def summarize_final(root, output):
         rows.append({"generation_seed": seed, "training_seed": settings["final_training_seed"],
                      "C_usable": metrics["C"]["usable_rate"], "D_usable": metrics["D"]["usable_rate"],
                      "C_realistic": metrics["C"]["realistic_rate"], "D_realistic": metrics["D"]["realistic_rate"],
-                     "rater_agreement_mean": statistics.mean(summary["agreement"].values()),
+                     "evaluation": summary.get("evaluation", "two_human_raters"),
+                     "rater_agreement_mean": (statistics.mean(summary["agreement"].values())
+                                              if summary["agreement"] is not None else None),
                      "disputed_images": summary["disagreements"],
                      "delta_pp": summary["usable_delta_pp"], "ci_low": summary["usable_delta_ci95_pp"][0],
                      "ci_high": summary["usable_delta_ci95_pp"][1]})

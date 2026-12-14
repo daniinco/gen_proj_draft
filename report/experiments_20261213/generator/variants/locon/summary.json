@@ -1,0 +1,79 @@
+{
+  "status": "complete",
+  "selection_sha256": "6daf42b29852d9742e8b8c285d8ce76612eedbf5caf35f26da75442a7ea23d7e",
+  "generation_runs": 3,
+  "training_runs": 1,
+  "independent_templates": 100,
+  "delta_pp_mean": 83.66666666666667,
+  "delta_pp_sd": 2.516611478423583,
+  "cluster_bootstrap": {
+    "mean": 83.66666666666667,
+    "ci95": [
+      79.33333333333334,
+      87.66666666666667
+    ],
+    "units": 100,
+    "bootstrap_samples": 10000,
+    "seed": 42,
+    "sampling_unit": "template_id; all seed repeats kept in the same cluster"
+  },
+  "per_seed": [
+    {
+      "generation_seed": 42,
+      "training_seed": 42,
+      "C_usable": 0.17,
+      "D_usable": 0.98,
+      "C_realistic": 0.0,
+      "D_realistic": 0.0,
+      "evaluation": "single_assistant_h1",
+      "rater_agreement_mean": null,
+      "disputed_images": 0,
+      "delta_pp": 81.0,
+      "ci_low": 73.0,
+      "ci_high": 88.0
+    },
+    {
+      "generation_seed": 137,
+      "training_seed": 42,
+      "C_usable": 0.14,
+      "D_usable": 1.0,
+      "C_realistic": 0.0,
+      "D_realistic": 0.0,
+      "evaluation": "single_assistant_h1",
+      "rater_agreement_mean": null,
+      "disputed_images": 0,
+      "delta_pp": 86.0,
+      "ci_low": 79.0,
+      "ci_high": 92.0
+    },
+    {
+      "generation_seed": 2026,
+      "training_seed": 42,
+      "C_usable": 0.15,
+      "D_usable": 0.99,
+      "C_realistic": 0.0,
+      "D_realistic": 0.0,
+      "evaluation": "single_assistant_h1",
+      "rater_agreement_mean": null,
+      "disputed_images": 0,
+      "delta_pp": 84.0,
+      "ci_low": 77.0,
+      "ci_high": 91.0
+    }
+  ],
+  "evidence": {
+    "final/h1/seed_42/report/summary.json": "4340bb3c13e8bbd51898f9f993f86d24156eacbea2ae7a299d9e92ee4ceda57d",
+    "final/h1/seed_42/report/paired.csv": "0c362b05069e340834322078d3ba7833a3cf5d50c1ce8157c9428a3867aef6cd",
+    "final/h1/seed_42/report/inputs.json": "5165f484efb310721246028738526f8a6d65ed47bb7f1a0d3ffd473a632021b3",
+    "final/h1/seed_42/report/rater_1.csv": "31239a8da68a8c648288f700bc9d5529f2828e17675f30b45d59b3a0a5d6c56a",
+    "final/h1/seed_137/report/summary.json": "4a5377c8d45097848539d6733982343d2d000e938fb2806ec2d029c44c98d1bf",
+    "final/h1/seed_137/report/paired.csv": "82b66b03fc6bdb3ef17da83b18fe51d51e0ce46dbbe5572b746d0f68b79ba04e",
+    "final/h1/seed_137/report/inputs.json": "26b77f693a80c47170577d755f34ae1765b0fc59e0f0bf2c7eb47739dc77d461",
+    "final/h1/seed_137/report/rater_1.csv": "5a4526737dc94dedbe6eca77b66cbda6cb98b843d9ea02230659cf9962cecbb9",
+    "final/h1/seed_2026/report/summary.json": "ad3e4f34e8017042ac38cad110cd9aaf3dc5ab91c62c263136a4545cd7db4fdd",
+    "final/h1/seed_2026/report/paired.csv": "b0f0a2054c0b641040bbb1cc19cab39b904666b619af48932bea678dc595129c",
+    "final/h1/seed_2026/report/inputs.json": "ba5eaeb44124e28ba8c4da58a9813a096627b9dec7fb12eceb652ab3f3a5ce11",
+    "final/h1/seed_2026/report/rater_1.csv": "df7992f0fec8ca40f7337c727bfdb2fba7170ec978627877870a3bb6378126e2"
+  },
+  "limitation": "Generation-seed repeats share one refitted LoRA. They do not measure training-seed variance."
+}

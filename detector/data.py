@@ -71,7 +71,12 @@ def split_paths(entries, root):
     for entry in entries if isinstance(entries, list) else [entries]:
         path = (root / entry).absolute()
         if path.is_dir():
-            images.extend(p for p in path.rglob("*") if p.is_file() and p.suffix.lower() in EXTENSIONS)
+            # AppleDouble metadata can retain the image suffix after a macOS tar transfer.
+            # Ignore only these sidecars; genuinely invalid images must still fail validation.
+            images.extend(p for p in path.rglob("*") if p.is_file()
+                          and not p.name.startswith("._")
+                          and "__MACOSX" not in p.relative_to(path).parts
+                          and p.suffix.lower() in EXTENSIONS)
         elif path.suffix == ".txt":
             images.extend((path.parent / row.strip()).absolute()
                           for row in path.read_text(encoding="utf-8").splitlines() if row.strip())

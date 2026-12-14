@@ -1,0 +1,3 @@
+mode,total,usable,usable_rate,usable_ci95,realistic_rate,whole_plate_failures,layout_failures,no_artifacts_failures,realistic_failures
+C,100,17,0.17,"[0.1, 0.24]",0.0,0,0,83,100
+D,100,99,0.99,"[0.97, 1.0]",0.0,0,0,1,100

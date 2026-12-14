@@ -1,0 +1,259 @@
+{
+  "selected": {
+    "name": "old_text75",
+    "config": "generator/configs/revision_old_text75.json",
+    "adapter": "baseline_adapters/locon",
+    "config_sha256": "98d990c4d6b15079a1cecdb8cf2b920ba95bc1d62ff48a093da2016e8a258198"
+  },
+  "secondary": {
+    "name": "old_control75",
+    "config": "generator/configs/revision_old_control75.json",
+    "adapter": "baseline_adapters/locon",
+    "config_sha256": "b4e4e555f9a7987ed52cd2f02227f320903a07360603aaad1bccde9784a300cb"
+  },
+  "review_complete": true,
+  "reviewed_images": 156,
+  "ratings_sha256": "8c7a69dfb4a1efd5fe9089326b92fbe007c7e0969758fd440e7e263f87574cbb",
+  "frozen_at": "2026-12-13T14:17:36.953878+03:00",
+  "criterion": "usable AND realistic fraction; then usable fraction; then simpler/lower-cost recipe",
+  "selection_reason": "Both old_text75 and old_control75 score 24/24. Pure text2img is selected by the predeclared simplicity/cost tie-break. ControlNet retained as a secondary experiment for controllable/diverse text; not selected using H1.",
+  "assessor": "single assistant involved in development",
+  "h1_seeds": [
+    42
+  ],
+  "h1_templates": 100,
+  "dev_results": {
+    "new_text3": {
+      "usable": {
+        "n": 24,
+        "successes": 15,
+        "rate": 0.625,
+        "wilson_ci95": [
+          0.42709962442674276,
+          0.7884063244045122
+        ]
+      },
+      "realistic": {
+        "n": 24,
+        "successes": 24,
+        "rate": 1.0,
+        "wilson_ci95": [
+          0.8620237953250198,
+          1.0
+        ]
+      },
+      "usable_and_realistic": {
+        "n": 24,
+        "successes": 15,
+        "rate": 0.625,
+        "wilson_ci95": [
+          0.42709962442674276,
+          0.7884063244045122
+        ]
+      }
+    },
+    "new_control75": {
+      "usable": {
+        "n": 24,
+        "successes": 23,
+        "rate": 0.9583333333333334,
+        "wilson_ci95": [
+          0.7975819352134406,
+          0.9926065438344942
+        ]
+      },
+      "realistic": {
+        "n": 24,
+        "successes": 18,
+        "rate": 0.75,
+        "wilson_ci95": [
+          0.55100555994846,
+          0.8800063377140499
+        ]
+      },
+      "usable_and_realistic": {
+        "n": 24,
+        "successes": 18,
+        "rate": 0.75,
+        "wilson_ci95": [
+          0.55100555994846,
+          0.8800063377140499
+        ]
+      }
+    },
+    "baseline": {
+      "usable": {
+        "n": 24,
+        "successes": 24,
+        "rate": 1.0,
+        "wilson_ci95": [
+          0.8620237953250198,
+          1.0
+        ]
+      },
+      "realistic": {
+        "n": 24,
+        "successes": 0,
+        "rate": 0.0,
+        "wilson_ci95": [
+          1.3877787807814457e-17,
+          0.13797620467498017
+        ]
+      },
+      "usable_and_realistic": {
+        "n": 24,
+        "successes": 0,
+        "rate": 0.0,
+        "wilson_ci95": [
+          1.3877787807814457e-17,
+          0.13797620467498017
+        ]
+      }
+    },
+    "real_control": {
+      "usable": {
+        "n": 6,
+        "successes": 6,
+        "rate": 1.0,
+        "wilson_ci95": [
+          0.6096657120978346,
+          1.0
+        ]
+      },
+      "realistic": {
+        "n": 6,
+        "successes": 6,
+        "rate": 1.0,
+        "wilson_ci95": [
+          0.6096657120978346,
+          1.0
+        ]
+      },
+      "usable_and_realistic": {
+        "n": 6,
+        "successes": 6,
+        "rate": 1.0,
+        "wilson_ci95": [
+          0.6096657120978346,
+          1.0
+        ]
+      }
+    },
+    "old_control75": {
+      "usable": {
+        "n": 24,
+        "successes": 24,
+        "rate": 1.0,
+        "wilson_ci95": [
+          0.8620237953250198,
+          1.0
+        ]
+      },
+      "realistic": {
+        "n": 24,
+        "successes": 24,
+        "rate": 1.0,
+        "wilson_ci95": [
+          0.8620237953250198,
+          1.0
+        ]
+      },
+      "usable_and_realistic": {
+        "n": 24,
+        "successes": 24,
+        "rate": 1.0,
+        "wilson_ci95": [
+          0.8620237953250198,
+          1.0
+        ]
+      }
+    },
+    "old_control3": {
+      "usable": {
+        "n": 24,
+        "successes": 23,
+        "rate": 0.9583333333333334,
+        "wilson_ci95": [
+          0.7975819352134406,
+          0.9926065438344942
+        ]
+      },
+      "realistic": {
+        "n": 24,
+        "successes": 22,
+        "rate": 0.9166666666666666,
+        "wilson_ci95": [
+          0.741511978067893,
+          0.9768411847029567
+        ]
+      },
+      "usable_and_realistic": {
+        "n": 24,
+        "successes": 22,
+        "rate": 0.9166666666666666,
+        "wilson_ci95": [
+          0.741511978067893,
+          0.9768411847029567
+        ]
+      }
+    },
+    "template_control": {
+      "usable": {
+        "n": 6,
+        "successes": 6,
+        "rate": 1.0,
+        "wilson_ci95": [
+          0.6096657120978346,
+          1.0
+        ]
+      },
+      "realistic": {
+        "n": 6,
+        "successes": 0,
+        "rate": 0.0,
+        "wilson_ci95": [
+          2.7755575615628914e-17,
+          0.3903342879021653
+        ]
+      },
+      "usable_and_realistic": {
+        "n": 6,
+        "successes": 0,
+        "rate": 0.0,
+        "wilson_ci95": [
+          2.7755575615628914e-17,
+          0.3903342879021653
+        ]
+      }
+    },
+    "old_text75": {
+      "usable": {
+        "n": 24,
+        "successes": 24,
+        "rate": 1.0,
+        "wilson_ci95": [
+          0.8620237953250198,
+          1.0
+        ]
+      },
+      "realistic": {
+        "n": 24,
+        "successes": 24,
+        "rate": 1.0,
+        "wilson_ci95": [
+          0.8620237953250198,
+          1.0
+        ]
+      },
+      "usable_and_realistic": {
+        "n": 24,
+        "successes": 24,
+        "rate": 1.0,
+        "wilson_ci95": [
+          0.8620237953250198,
+          1.0
+        ]
+      }
+    }
+  }
+}

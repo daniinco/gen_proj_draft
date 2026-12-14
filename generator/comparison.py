@@ -239,11 +239,13 @@ def report_comparison(root, output, pdf=False):
     root, output = Path(root).resolve(), Path(output).resolve()
     plan, _, screen, selected = load_comparison_selection(root)
     rows, pairs, artifacts = [], {}, {}
+    evaluations = set()
     for variant in plan['grid']['variants']:
         directory = root / 'studies' / variant
         target = output / 'variants' / variant
         build_report(directory, target, pdf=pdf)
         summary = read_json(target / 'summary.json')
+        evaluations.update(r.get('evaluation', 'two_human_raters') for r in summary['per_seed'])
         chosen = read_json(directory / 'selection.json')
         training = read_json(directory / 'final/training/trained.json')
         winner = screen['winners'][variant]
@@ -268,6 +270,10 @@ def report_comparison(root, output, pdf=False):
     # Keep the existing team-report interface: summary.json is the preselected H2 candidate's H1.
     build_report(root / 'studies' / selected['winner'], output, pdf=False)
     blocks = [dict(kind='heading', text='Сравнение LoRA, DoRA и LoCon'),
+              dict(kind='text', text=('H1 оценил один AI-ассистент, участвовавший в разработке. Это не независимая человеческая оценка. '
+                   'Пригодность означает сохранение формы и отсутствие крупных артефактов; она не означает фотореализм.'
+                   if evaluations == {'single_assistant_h1'} else
+                   'Протоколы оценивания H1: ' + ', '.join(sorted(evaluations)))),
               dict(kind='text', text=f"Короткий отбор: ранги {plan['grid']['ranks']}, learning rates {plan['grid']['learning_rates']}, "
                    f"{plan['grid']['screen_steps']} шагов на кандидат. Alpha attention равна rank; LoCon conv rank/alpha = "
                    f"{plan['grid']['conv_rank']}/{plan['grid']['conv_alpha']}. У всех методов общие данные, folds и seed."),

@@ -1,0 +1,29 @@
+{
+  "seeds": [
+    42,
+    137,
+    2026
+  ],
+  "authors": [
+    "Клочков Даниил",
+    "Чагелова Елизавета",
+    "Адильханова Роза"
+  ],
+  "evidence": {
+    "generator_pdf": "a0b5d691888dedcb5ed35f35ad49d1c16f81a0729a5e0dc2f003a27332b9bd9b",
+    "h1_summary": "a0efa152c8827c20fb6c9bf3cc1cc6c2b405912005c5213ed929359ec1cfed08",
+    "detector_protocol": "6313bd3dfe239e8fd3af95fcc424e6a07baf07ed91abffb98d053a06c92bb94d",
+    "evaluation/A/42/metrics.json": "71d446a08127e506ea42dc2596e824a8c798bea151b2a2bbcbbb2a7842a175a4",
+    "evaluation/A/137/metrics.json": "ff8770b1801c9f8e3276bc5fcb5ba6e9670e9b8d266586856eaa091b8db6afae",
+    "evaluation/A/2026/metrics.json": "f395df1115c5c731292b10d3be489df20c39c31c8140035313b8e30f21562e95",
+    "evaluation/B/42/metrics.json": "64c2c6fcee191ed3645c4b436e04d926a4695822190ae74e7b79bc172996eb5b",
+    "evaluation/B/137/metrics.json": "8cc456d1f8767ed382df08efb1cb37c6704375bcb50a7a124f3071465b405c0b",
+    "evaluation/B/2026/metrics.json": "6ce79926441c2477610dd8ef6236a7f5a2a6adebc605d3698081f238a6ea5ff6",
+    "evaluation/C/42/metrics.json": "0f702fee336e840ba5d02c472924e5b83f0c85f966f4f3cfdf88747209843f7f",
+    "evaluation/C/137/metrics.json": "f99abe15618812701189982aa8f07ba461e1d8b43c3449ba8f116b665ff05a7c",
+    "evaluation/C/2026/metrics.json": "8b023b77752fd419219accc13fe4c2e51d095835fec84aae511c89c8af7d9dc6",
+    "evaluation/D/42/metrics.json": "f14d21b5258923ea37d80081fb519455e07a2cde334f9472248db87fddb871bc",
+    "evaluation/D/137/metrics.json": "4ff60f1840b5dfd3dcfcdb88d39588e8c718a5c805c3d5dcc020f73cdc361dac",
+    "evaluation/D/2026/metrics.json": "4d37cccb0e560ec6948fecdd1f24f138a1630148bf28cc6dec09967898fb1f74"
+  }
+}

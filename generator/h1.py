@@ -141,13 +141,18 @@ def read_ratings(path, expected):
     return result
 
 
-def report(pack, first, second, output, consensus=None):
+def report(pack, first, second, output, consensus=None, assessor="human"):
     pack, output = Path(pack).resolve(), Path(output).resolve()
     mapping, metadata = verify_pack(pack)
     ids = {row["sample_id"] for row in mapping}
     single = second is None
-    if single and metadata.get('pool') != 'dev':
+    if assessor not in {"human", "assistant"}:
+        raise ValueError("Unknown assessor type")
+    if assessor == "assistant" and (not single or metadata.get('pool') != 'h1'):
+        raise ValueError("Assistant assessment requires one rater and the final H1 pool")
+    if single and metadata.get('pool') != 'dev' and assessor != "assistant":
         raise ValueError('Single-observer ratings are supported only for development, not final H1')
+    evaluation = 'single_assistant_h1' if assessor == 'assistant' else 'single_human_dev'
     a = read_ratings(first, ids)
     b = read_ratings(second, ids) if not single else None
     disputed = sorted(key for key in ids if b is not None and any(a[key][field] != b[key][field] for field in CRITERIA))
@@ -155,8 +160,10 @@ def report(pack, first, second, output, consensus=None):
               "rater_2_sha256": sha256(second) if second else None, "consensus_sha256": sha256(consensus) if consensus else None}
     if single:
         if consensus is not None:
-            raise ValueError('Single-observer development has no consensus ratings')
-        inputs.update(evaluation='single_human_dev', rater_count=1)
+            raise ValueError('Single-observer assessment has no consensus ratings')
+        inputs.update(evaluation=evaluation, rater_count=1)
+        if assessor == 'assistant':
+            inputs['assessor'] = assessor
     with lock(output):
         if (output / "inputs.json").exists() and read_json(output / "inputs.json") != inputs:
             raise ValueError("Report inputs changed; use a new report output directory")
@@ -210,7 +217,9 @@ def report(pack, first, second, output, consensus=None):
                    "agreement": None if single else {field: sum(a[key][field] == b[key][field] for key in ids) / len(ids)
                                  for field in CRITERIA}}
         if single:
-            summary.update(evaluation='single_human_dev', rater_count=1)
+            summary.update(evaluation=evaluation, rater_count=1)
+            if assessor == 'assistant':
+                summary['assessor'] = assessor
         write_csv(output / "metrics.csv", metrics, list(metrics[0]))
         write_csv(output / "paired.csv", [{"template_id": key, **value} for key, value in sorted(paired.items())],
                   ["template_id", "C", "D"])
@@ -222,7 +231,8 @@ def report(pack, first, second, output, consensus=None):
                 f"D: {metrics[1]['usable']}/{metrics[1]['total']}.\n\n"
                 f"Разница D−C: {summary['usable_delta_pp']:.2f} п.п.\n\n"
                 f"95% парный bootstrap-интервал: {summary['usable_delta_ci95_pp']}.\n\n" +
-                ("Один человек оценил dev; межэкспертное согласие не измерялось.\n\n" if single else
+                ("H1 оценил один AI-ассистент, участвовавший в разработке проекта. Это не независимая человеческая оценка; межэкспертное согласие не измерялось.\n\n" if assessor == 'assistant' else
+                 "Один человек оценил dev; межэкспертное согласие не измерялось.\n\n" if single else
                  f"Расхождения по изображениям: {len(disputed)} из {len(ids)}; итог учитывает согласованные оценки.\n\n") +
                 "Правдоподобие оценивается отдельно.\n\n"
                 "Эти результаты описывают качество генератора. Пользу для детектора проверяет H2.\n")

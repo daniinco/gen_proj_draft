@@ -37,6 +37,15 @@ def test_unrequested_broken_mode_does_not_block_a_b(tmp_path):
     modes = load_modes(tmp_path, ['A', 'B'])
     assert set(modes) == {'A', 'B'}
     assert len(modes['B']['train']) == 2
+    # macOS archive sidecars are not samples, but a damaged ordinary image is an error.
+    (tmp_path / 'real/images/train/._frame.png').write_bytes(b'AppleDouble metadata')
+    metadata = tmp_path / 'real/images/train/__MACOSX'
+    metadata.mkdir()
+    (metadata / 'frame.png').write_bytes(b'archive metadata')
+    assert len(load_modes(tmp_path, ['A', 'B'])['A']['train']) == 1
+    (tmp_path / 'real/images/train/broken.png').write_bytes(b'not an image')
+    with pytest.raises(Image.UnidentifiedImageError):
+        load_modes(tmp_path, ['A', 'B'])
 
 
 def test_summary_pairs_equal_seeds_only(tmp_path):

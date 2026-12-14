@@ -1,0 +1,4 @@
+{
+  "extends": "revision_old_control75.json",
+  "train": {"variant": "locon"}
+}

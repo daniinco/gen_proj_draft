@@ -1,0 +1,22 @@
+{
+  "evaluation": "single_assistant_h1",
+  "rater": "assistant visual review; involved in project development, not an independent human",
+  "criteria": [
+    "whole_plate",
+    "layout",
+    "no_artifacts",
+    "realistic"
+  ],
+  "rubric": {
+    "whole_plate": "One complete plate, no substantial cropping or extra plates",
+    "layout": "Recognizable main character row and right-hand region area",
+    "no_artifacts": "No severe melting, splits, merged glyphs, misplaced extra elements; mild softness alone is not failure",
+    "realistic": "Plausible photographed physical plate surface, lighting and capture; flat vector-like graphics alone fail"
+  },
+  "exact_text_accuracy_evaluated": false,
+  "deduplication": "Exact PNG SHA256 only",
+  "occurrences": 1800,
+  "unique_images": 1200,
+  "sheets": 50,
+  "selection_frozen_before_review": "5aa4d2dfe1fd182a62e3905d3403798f6b0cc46fbd8f13247a8e421857eac6a9"
+}

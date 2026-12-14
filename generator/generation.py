@@ -1,4 +1,4 @@
-"""Paired img2img generation. Modes never share an adapter-loaded pipeline."""
+"""Paired generation with RGB, contour, or text conditioning."""
 from __future__ import annotations
 
 import gc
@@ -9,7 +9,7 @@ from pathlib import Path
 from PIL import Image
 
 from common import (SCHEMA, SIZE, atomic_bytes, fingerprint, lock, model_reference,
-                    read_json, sha256, torch_device, versions, write_csv, write_json)
+                    read_json, sha256, torch_device, versions, working_size, write_csv, write_json)
 from data import check_image, load_templates, template_inventory
 
 LOG_FIELDS = ["template_id", "pool", "mode", "seed", "status", "template_sha256",
@@ -55,11 +55,26 @@ def configure_safety_checker(pipeline, policy):
     pipeline.run_safety_checker = flag_only
 
 
-def load_pipeline(model_path, device, dtype, adapter=None, scale=1.0, safety_checker='replace'):
-    from diffusers import DDIMScheduler, StableDiffusionImg2ImgPipeline
-    pipeline = StableDiffusionImg2ImgPipeline.from_pretrained(
-        model_path, torch_dtype=dtype, local_files_only=True, use_safetensors=True,
-    )
+def load_pipeline(model_path, device, dtype, adapter=None, scale=1.0, safety_checker='replace', settings=None):
+    from diffusers import (ControlNetModel, DDIMScheduler, StableDiffusionControlNetPipeline,
+                           StableDiffusionImg2ImgPipeline, StableDiffusionPipeline)
+    settings = settings or {}
+    mode = settings.get('mode', 'img2img')
+    components = {}
+    if mode == 'controlnet':
+        control = settings['controlnet']
+        components['controlnet'] = ControlNetModel.from_pretrained(
+            control['id'], revision=control['revision'], variant='fp16',
+            torch_dtype=dtype, use_safetensors=True)
+        pipeline_type = StableDiffusionControlNetPipeline
+    elif mode == 'text2img':
+        pipeline_type = StableDiffusionPipeline
+    elif mode == 'img2img':
+        pipeline_type = StableDiffusionImg2ImgPipeline
+    else:
+        raise ValueError('Unknown generation mode')
+    pipeline = pipeline_type.from_pretrained(model_path, torch_dtype=dtype, local_files_only=True,
+                                             use_safetensors=True, **components)
     pipeline.scheduler = DDIMScheduler.from_config(pipeline.scheduler.config)
     configure_safety_checker(pipeline, safety_checker)
     if adapter is not None:
@@ -68,6 +83,24 @@ def load_pipeline(model_path, device, dtype, adapter=None, scale=1.0, safety_che
     pipeline.to(device)
     pipeline.set_progress_bar_config(disable=True)
     return pipeline
+
+
+def conditioning_inputs(image, settings):
+    mode = settings.get('mode', 'img2img')
+    if mode == 'img2img':
+        return dict(image=image, strength=settings['strength'])
+    result = dict(width=image.width, height=image.height)
+    if mode == 'controlnet':
+        import cv2
+        import numpy as np
+        control = settings['controlnet']
+        edges = cv2.Canny(np.asarray(image), control['low_threshold'], control['high_threshold'])
+        result.update(image=Image.fromarray(np.repeat(edges[:, :, None], 3, axis=2)),
+                      controlnet_conditioning_scale=control['scale'],
+                      control_guidance_start=control['start'], control_guidance_end=control['end'])
+    elif mode != 'text2img':
+        raise ValueError('Unknown generation mode')
+    return result
 
 
 def verified_records(directory, mode_protocol):
@@ -114,7 +147,12 @@ def generate(manifest, output, config, pool, modes, adapter=None, template_root=
         raise ValueError("Mode D requires --adapter")
     output = Path(output).resolve()
     settings = config["generation"]
+    model_size = working_size(settings)
     device, dtype = torch_device(device_name, settings["precision"])
+    environment = versions()
+    if settings.get('mode') == 'controlnet':
+        import cv2
+        environment['opencv'] = cv2.__version__
     # Pin a common base revision. D can be generated first or concurrently with C.
     with lock(output):
         prior = read_json(output / "protocol.json") if (output / "protocol.json").exists() else None
@@ -123,11 +161,13 @@ def generate(manifest, output, config, pool, modes, adapter=None, template_root=
         model_path, reference = model_reference(config, pinned)
         protocol = {"schema": SCHEMA, "base_model": reference, "model_spec": config["model"],
                     "generation": settings, "templates": template_inventory(templates),
-                    "limit": limit, "versions": versions(), "device_type": device.type}
+                    "limit": limit, "versions": environment, "device_type": device.type}
         if prior and protocol != prior:
             raise ValueError("Generation protocol changed; choose a new output directory")
         write_json(output / "protocol.json", protocol)
     metadata = adapter_metadata(adapter, reference) if adapter is not None else None
+    if metadata is not None and 'D' in modes and working_size(metadata['train']) != model_size:
+        raise ValueError('Generation working_scale must match adapter training resolution')
     torch.use_deterministic_algorithms(True)
     if device.type == "cuda":
         torch.backends.cuda.matmul.allow_tf32 = False
@@ -147,7 +187,7 @@ def generate(manifest, output, config, pool, modes, adapter=None, template_root=
             complete = {row["template_id"]: row for row in verified_records(directory, mode_protocol)}
             pending = [row for row in selected if row["template_id"] not in complete]
             pipeline = load_pipeline(model_path, device, dtype, adapter if mode == "D" else None,
-                                     settings["lora_scale"], settings.get('safety_checker', 'replace')) if pending else None
+                                     settings["lora_scale"], settings.get('safety_checker', 'replace'), settings) if pending else None
             try:
                 for template in pending:
                     image_id = template["template_id"]
@@ -159,17 +199,22 @@ def generate(manifest, output, config, pool, modes, adapter=None, template_root=
                         if sha256(template["path"]) != template["sha256"]:
                             raise ValueError("Template changed during generation")
                         with Image.open(template["path"]) as source:
+                            source = source.convert('RGB')
+                            if source.size != model_size:
+                                source = source.resize(model_size, Image.Resampling.LANCZOS)
                             with torch.inference_mode():
                                 generated = pipeline(
                                     prompt=settings["prompt"], negative_prompt=settings["negative_prompt"],
-                                    image=source.convert("RGB"), strength=settings["strength"],
+                                    **conditioning_inputs(source, settings),
                                     num_inference_steps=settings["steps"], guidance_scale=settings["guidance_scale"],
                                     generator=torch.Generator(device="cpu").manual_seed(record["seed"]),
                                     num_images_per_prompt=1, eta=0.0,
                                 )
                         image = generated.images[0]
-                        if image.size != SIZE:
+                        if image.size != model_size:
                             raise ValueError("Pipeline changed the requested rectangular size")
+                        if image.size != SIZE:
+                            image = image.resize(SIZE, Image.Resampling.LANCZOS)
                         buffer = io.BytesIO()
                         image.convert("RGB").save(buffer, format="PNG")
                         destination = directory / f"{image_id}.png"

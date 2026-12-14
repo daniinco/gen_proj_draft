@@ -156,3 +156,31 @@ def test_training_resume_generation_and_adapter_isolation(tmp_path, tiny_model, 
     changed["generation"]["strength"] = 0.5
     with pytest.raises(ValueError, match="protocol changed"):
         generate(manifest, output, changed, "train", ["C"], device_name="cpu")
+
+
+@pytest.mark.parametrize('generation_mode', ['img2img', 'text2img'])
+def test_internal_resolution_keeps_original_handoff(tmp_path, tiny_model, generation_mode):
+    config = tiny_config(tiny_model)
+    config['train']['working_scale'] = 2
+    config['generation']['working_scale'] = 2
+    config['generation']['mode'] = generation_mode
+    if generation_mode == 'text2img':
+        config['generation']['strength'] = 1.
+    crops, splits = crops_fixture(tmp_path)
+    prepared = tmp_path / 'prepared'
+    prepare(crops, splits, prepared, config['caption'])
+    training = tmp_path / 'training'
+    train(prepared, training, config, 'cpu')
+    metadata = read_json(training / 'adapter/metadata.json')
+    assert metadata['train']['working_scale'] == 2
+    manifest = templates_fixture(tmp_path / 'templates')
+    output = tmp_path / 'generation'
+    generate(manifest, output, config, 'train', ['D'], training / 'adapter', device_name='cpu')
+    from PIL import Image
+    with Image.open(output / 'train/D/tpl_0001.png') as image:
+        assert image.size == (512, 128)
+    assert read_json(output / 'protocol.json')['generation']['working_scale'] == 2
+    config['generation']['working_scale'] = 1
+    with pytest.raises(ValueError, match='match adapter training resolution'):
+        generate(manifest, tmp_path / 'mismatched', config, 'train', ['D'],
+                 training / 'adapter', device_name='cpu')

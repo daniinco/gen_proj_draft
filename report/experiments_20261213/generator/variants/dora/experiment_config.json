@@ -1,0 +1,153 @@
+{
+  "config": {
+    "model": {
+      "id": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+      "revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+      "local_files_only": true
+    },
+    "caption": "a close-up photograph of a Russian license plate",
+    "train": {
+      "variant": "dora",
+      "conv_rank": 4,
+      "conv_alpha": 4,
+      "seed": 42,
+      "rank": 16,
+      "alpha": 16,
+      "learning_rate": 0.0001,
+      "batch_size": 4,
+      "max_steps": 1000,
+      "checkpoint_every": 250,
+      "precision": "bf16",
+      "max_grad_norm": 1.0
+    },
+    "validation": {
+      "seed": 137,
+      "noise_samples": 2
+    },
+    "generation": {
+      "seed": 42,
+      "prompt": "a close-up photograph of a Russian license plate",
+      "negative_prompt": "deformed plate, extra plates, watermark, large visual artifacts",
+      "scheduler": "DDIM",
+      "steps": 30,
+      "strength": 0.25,
+      "guidance_scale": 7.5,
+      "lora_scale": 1.0,
+      "precision": "bf16",
+      "safety_checker": "flag_only"
+    }
+  },
+  "study_settings": {
+    "folds": 3,
+    "split_seed": 2026,
+    "training_seeds": [
+      42
+    ],
+    "development_templates": 24,
+    "development_seed": 42,
+    "strengths": [
+      0.25,
+      0.35,
+      0.5
+    ],
+    "final_training_seed": 42,
+    "final_generation_seeds": [
+      42,
+      137,
+      2026
+    ],
+    "h1_pairs": 100
+  },
+  "base_model": {
+    "kind": "hub",
+    "id": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+    "revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14"
+  },
+  "selection": {
+    "study_sha256": "ea698738be786899d32ab0656026e56c0cf6552d967e716a9e82871ec19d498d",
+    "strength": 0.25,
+    "training_steps": 1000,
+    "rule": "max mean dev D usability; then D realism; then lower strength; median CV best step",
+    "evidence": {
+      "execution.json": "b94dc336b0413d40bca45d408d3391a44366d0271adf90b100e07f8b1008f2f9",
+      "training/fold_00_seed_42/adapter/metadata.json": "1b98aaba24fdb02460c05aac91c067806a5f0aaab45450a96e7630b686b88b4a",
+      "training/fold_00_seed_42/adapter/pytorch_lora_weights.safetensors": "3685aaf823beab5497ee20861cff7c8d7244643d44793605b627fdc93cebefd4",
+      "training/fold_00_seed_42/protocol.json": "d34b68b3b8828c02d3fa44af5ddac7a51e57a05dba8170c0c5ac38972b05259a",
+      "training/fold_00_seed_42/trained.json": "e971b7b1708cfb7fb29ee63bd6547f71e650a28c36d9bcb40d684d0498a97d98",
+      "training/fold_00_seed_42/validation.csv": "0f7278d5d7c33bc53352f418e7edd405585dfab1402e23c1d8f0a4f5adedc4d5",
+      "trials/fold_00_seed_42_strength_0p25/report/summary.json": "4eacf6ff21a472afc05f143a0c74e01c40ea68f97fcdc10d4f77775588edeaa8",
+      "trials/fold_00_seed_42_strength_0p25/report/paired.csv": "676ff67f8b5f8feec3de95746033515982fb8156f41d6ee33d924717e47949c9",
+      "trials/fold_00_seed_42_strength_0p25/report/inputs.json": "d69d95fc86e145b55e2b9e4aec98bb54acf53e5ef43bc0ff0c5147dd480eb14e",
+      "trials/fold_00_seed_42_strength_0p25/report/rater_1.csv": "80dd67f870370bbfafded27b72e8b2b2a187d329289cc7c01e8b99e77b079590",
+      "trials/fold_00_seed_42_strength_0p35/report/summary.json": "02053bb34958d1b0915bd2cba5974fb568d55aeecaf179f3a9d314135b50a49e",
+      "trials/fold_00_seed_42_strength_0p35/report/paired.csv": "462eb0d5fbb654eefc5be248d6f8873cb54404f1e93a80a72c103d1a39a5f3fe",
+      "trials/fold_00_seed_42_strength_0p35/report/inputs.json": "2508f48c2a57821b3e7721d52e72d2616a8c4119fad9463ccbb1c51005721e82",
+      "trials/fold_00_seed_42_strength_0p35/report/rater_1.csv": "3ea5ee86106653475f776a30293fc685197fd2a4fe8c5741cb33b8420f320d6a",
+      "trials/fold_00_seed_42_strength_0p5/report/summary.json": "ffd823afcba94b9c25df3625073959913f84824b16bd859c5ef644f0e0de3ecf",
+      "trials/fold_00_seed_42_strength_0p5/report/paired.csv": "a6b8dbb4508f52550ed420366cc80d1799de6cd5c88af3fdf18ab35ad9dd1661",
+      "trials/fold_00_seed_42_strength_0p5/report/inputs.json": "6f34dc13a541abd3ff493d2a0718773ef5340c26f50cf40c068c3bafd2ff073e",
+      "trials/fold_00_seed_42_strength_0p5/report/rater_1.csv": "b3d618c05f181bc7e693b3a7e9b8eeab8563ac51fffa07c70c77010b25745577",
+      "training/fold_01_seed_42/adapter/metadata.json": "b736b0bd17b48ef2162476d6cf184669a2aa7ca98cf767a43a54656c41f7ec44",
+      "training/fold_01_seed_42/adapter/pytorch_lora_weights.safetensors": "f1e35968422e3d36743c2ab22125258659076ac60373759aae24578c70ac1c44",
+      "training/fold_01_seed_42/protocol.json": "94294a86a7262ab1e47ca97ce0722918f21110b55034642feb9fe3c55b5de205",
+      "training/fold_01_seed_42/trained.json": "280f86c5569e99dbcaf24694b68cd005d90689131b35697a4f35a452d06955ff",
+      "training/fold_01_seed_42/validation.csv": "b2a0c56a599dc57eb964df84289226a7c80717b91e7a18e0dd3e09a549cf5a47",
+      "trials/fold_01_seed_42_strength_0p25/report/summary.json": "92bcbc5e15da2e1a9c59313c120866c3df935ff840090b012c807f524e247962",
+      "trials/fold_01_seed_42_strength_0p25/report/paired.csv": "62f12355e65d34531b60ebb4ce26e22096cadbf104bc27cd1172096cedc9b3b2",
+      "trials/fold_01_seed_42_strength_0p25/report/inputs.json": "e8a486f6e1e2025214d7f8869089400bd090fc39ba740c390b83f0f73092636b",
+      "trials/fold_01_seed_42_strength_0p25/report/rater_1.csv": "c37af45a1c163388f41a7ebee9b1e5f4e6bbc22225f3ef32934ef39e98892515",
+      "trials/fold_01_seed_42_strength_0p35/report/summary.json": "f38d9f06508554afa2b42fe4bb82f4c5982b0fc6806eced1d2fccbaf1197efd3",
+      "trials/fold_01_seed_42_strength_0p35/report/paired.csv": "323a46100b43f92f335b0f2051a59af35dac1913f109d86ac25212c38279a732",
+      "trials/fold_01_seed_42_strength_0p35/report/inputs.json": "f1af984b0074c6de252c0e64bb248292e7dd6409ca15a281c343b9e5e2e5b763",
+      "trials/fold_01_seed_42_strength_0p35/report/rater_1.csv": "397b4845dccb6c1ddf9a16280735ddb4517b67cc1deb0088ed1075fd149f967d",
+      "trials/fold_01_seed_42_strength_0p5/report/summary.json": "0263e86c9620154e58659d6fcc937fb87ee70a0e39874f367ab58356a6a8b58f",
+      "trials/fold_01_seed_42_strength_0p5/report/paired.csv": "03995c04938dcd62450ccc08621af8bbdf7ad62ec6a6e4b0d5d9ee8e50f4ceb2",
+      "trials/fold_01_seed_42_strength_0p5/report/inputs.json": "4a7e7c559404ec8b4d1b4de085985a6e1b8a39c77704ad954bd8389922ec3564",
+      "trials/fold_01_seed_42_strength_0p5/report/rater_1.csv": "a2340b069eddc7ff834183c23f179e2914819164231e5f8f46c48f2afb35d51e",
+      "training/fold_02_seed_42/adapter/metadata.json": "424bb151e712db4ac4a0c3030a70d90e93e7fc78d8c51059fcdb708a480f8650",
+      "training/fold_02_seed_42/adapter/pytorch_lora_weights.safetensors": "0772cb5b9c9859f950a4e0dc8066be3839bf7f993968e6e3d17621b1794c6a36",
+      "training/fold_02_seed_42/protocol.json": "5fa46ef5060c34fb2cda3ec02b485faed162bd790eaeb241483247bf85f1c8c7",
+      "training/fold_02_seed_42/trained.json": "49e3fda627323428c41bd3d4c9c6932b3ff62d6adb98ad36853e8a9de4e8cad9",
+      "training/fold_02_seed_42/validation.csv": "399b5d00014d30ac15cc7602a8f98d599f487f6eb9d46b9527e205f7d87f97a4",
+      "trials/fold_02_seed_42_strength_0p25/report/summary.json": "b69656612f0ca36bb28f1f81ef01487ffbb6df1b01e4af1f6e8136b432b72db2",
+      "trials/fold_02_seed_42_strength_0p25/report/paired.csv": "a0e4c6e912339ff8583fe89f85dbcf8d59d14b52a244ec598741e861136d1646",
+      "trials/fold_02_seed_42_strength_0p25/report/inputs.json": "adfe0d4aa0f87a44ebb01603463f1f53a38a25367317421a932e7d5359b45d7a",
+      "trials/fold_02_seed_42_strength_0p25/report/rater_1.csv": "862e9facbe94e4c9882441effd840947dbf2e010f86f0f0dd5f5cd2b3da4b206",
+      "trials/fold_02_seed_42_strength_0p35/report/summary.json": "a3fd955ce2715bd287b93e0c689839afc74ed1dfa03c58dad7c59ab9849f6cd6",
+      "trials/fold_02_seed_42_strength_0p35/report/paired.csv": "095f0c7aebeff9938b50ea831f81a3ea359af38318199bf22597545b7cac9698",
+      "trials/fold_02_seed_42_strength_0p35/report/inputs.json": "fe050408e53579d073b0b97e1f4b24d803faea0e9e0c5b3d87150481ca5a2160",
+      "trials/fold_02_seed_42_strength_0p35/report/rater_1.csv": "0d21b5a574c6d24f5959acdc86614be3fb2e41218bfe8984a11092f72da0a9c8",
+      "trials/fold_02_seed_42_strength_0p5/report/summary.json": "c113a9de2b71421401daf6ee4d5e88edf84cd41d1c028fd39fc3d8f0ac8d029e",
+      "trials/fold_02_seed_42_strength_0p5/report/paired.csv": "cc79ffda5cac7fc95bbc7f39befc1425ef8c0e03a316ab2173169663fa06c67d",
+      "trials/fold_02_seed_42_strength_0p5/report/inputs.json": "b3f2a444e91dd338ee139d8a19edeb5fcd1874dce27df329cf0a060207af24e6",
+      "trials/fold_02_seed_42_strength_0p5/report/rater_1.csv": "acb674d46d45f037d261cb352405228683b3f79d8fc1a46944b287fc9c60456d"
+    },
+    "development": [
+      {
+        "strength": 0.25,
+        "runs": 3,
+        "D_usable_mean": 0.9027777777777778,
+        "D_usable_sd": 0.024056261216234387,
+        "D_realistic_mean": 0.09722222222222222,
+        "delta_pp_mean": 44.44444444444444
+      },
+      {
+        "strength": 0.35,
+        "runs": 3,
+        "D_usable_mean": 0.2638888888888889,
+        "D_usable_sd": 0.196908984427192,
+        "D_realistic_mean": 0.2361111111111111,
+        "delta_pp_mean": 18.055555555555557
+      },
+      {
+        "strength": 0.5,
+        "runs": 3,
+        "D_usable_mean": 0.5416666666666667,
+        "D_usable_sd": 0.22047927592204922,
+        "D_realistic_mean": 0.6527777777777778,
+        "delta_pp_mean": 54.166666666666664
+      }
+    ],
+    "sha256": "77b3fba0c1ec3b1a2abf0efda4243f487f697f31ee5a54484b75fc718b7a9529"
+  }
+}

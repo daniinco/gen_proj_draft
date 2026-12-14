@@ -1,0 +1,44 @@
+{
+  "comparison_sha256": "d6ded7b08b9c24fd0d6c5f6f38ec04d033ce7b59cb47bf70be2b5c68e226397c",
+  "screening_sha256": "cd70fee3b5b8e0dea46831a4d7a1818c5d02b4e931a271812bc55fc9821d2bf9",
+  "winner": "locon",
+  "selections": {
+    "lora": "da66fe698b907fc0d880fd869c6adc446a734cb106390d5fb665ed73c0b76cb6",
+    "dora": "77b3fba0c1ec3b1a2abf0efda4243f487f697f31ee5a54484b75fc718b7a9529",
+    "locon": "6daf42b29852d9742e8b8c285d8ce76612eedbf5caf35f26da75442a7ea23d7e"
+  },
+  "development": [
+    {
+      "variant": "lora",
+      "strength": 0.25,
+      "runs": 3,
+      "D_usable_mean": 0.8888888888888888,
+      "D_usable_sd": 0.024056261216234387,
+      "D_realistic_mean": 0.05555555555555555,
+      "delta_pp_mean": 43.05555555555556,
+      "training_steps": 1000
+    },
+    {
+      "variant": "dora",
+      "strength": 0.25,
+      "runs": 3,
+      "D_usable_mean": 0.9027777777777778,
+      "D_usable_sd": 0.024056261216234387,
+      "D_realistic_mean": 0.09722222222222222,
+      "delta_pp_mean": 44.44444444444444,
+      "training_steps": 1000
+    },
+    {
+      "variant": "locon",
+      "strength": 0.25,
+      "runs": 3,
+      "D_usable_mean": 0.9166666666666666,
+      "D_usable_sd": 0.11023963796102464,
+      "D_realistic_mean": 0.013888888888888888,
+      "delta_pp_mean": 45.833333333333336,
+      "training_steps": 1000
+    }
+  ],
+  "rule": "maximum mean dev D usability, then realism; ties: lora, dora, locon",
+  "sha256": "5aa4d2dfe1fd182a62e3905d3403798f6b0cc46fbd8f13247a8e421857eac6a9"
+}

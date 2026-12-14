@@ -44,10 +44,11 @@ def parser():
     pack.add_argument("--expected-pairs", type=int, default=100)
     pack.add_argument("--seed", type=int, default=42)
     pack.add_argument("--pool", choices=["dev", "h1"], default="h1")
-    report = commands.add_parser("h1-report", help="Compare two raters and compute H1")
+    report = commands.add_parser("h1-report", help="Compute H1 with explicit assessor provenance")
     report.add_argument("--pack", type=Path, required=True)
     report.add_argument("--rater-1", type=Path, required=True)
-    report.add_argument("--rater-2", type=Path, required=True)
+    report.add_argument("--rater-2", type=Path)
+    report.add_argument("--assessor", choices=["human", "assistant"], default="human")
     report.add_argument("--consensus", type=Path)
     report.add_argument("--out", type=Path, required=True)
     init = commands.add_parser("study-init", help="Freeze grouped CV folds and development templates")
@@ -116,7 +117,7 @@ def main(argv=None):
         result = make_pack(args.generation, args.out, args.expected_pairs, args.seed, args.pool)
     elif args.command == "h1-report":
         from h1 import report
-        result = report(args.pack, args.rater_1, args.rater_2, args.out, args.consensus)
+        result = report(args.pack, args.rater_1, args.rater_2, args.out, args.consensus, args.assessor)
     elif args.command == "study-init":
         from study import initialize, load_settings
         plan = initialize(args.data, args.templates, args.out, load_config(args.config),

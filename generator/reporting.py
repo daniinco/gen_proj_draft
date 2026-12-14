@@ -170,6 +170,14 @@ def build_report(root, output, pdf=False):
     plan = load_study(root)
     selection = load_selection(root, plan)
     summary = summarize_final(root, output)
+    final_evaluations = {row.get('evaluation', 'two_human_raters') for row in summary['per_seed']}
+    final_observers = (
+        'H1 оценил один AI-ассистент, участвовавший в разработке проекта. '
+        'Это не независимая человеческая оценка; межэкспертное согласие не измерялось.'
+        if final_evaluations == {'single_assistant_h1'} else
+        'H1 оценили два человека; расхождения согласованы.'
+        if final_evaluations == {'two_human_raters'} else
+        'Способы оценки H1 различаются по seed: ' + ', '.join(sorted(final_evaluations)))
     config = read_json(root / "final/protocol.json")["config"]
     settings = plan["input"]["settings"]
     model = read_json(root / "execution.json")["base_model"]
@@ -238,13 +246,16 @@ def build_report(root, output, pdf=False):
               p(f"Финальный адаптер обучен на всех {full} кропах с бюджетом, выбранным по CV. Настройки генерации зафиксированы до H1. "
                 f"Финальные {settings['h1_pairs']} H1-шаблонов не участвовали в подборе. "
                 "Пригодность означает целую табличку, узнаваемую компоновку и отсутствие крупных артефактов. "
-                "Реалистичность оценивается отдельно; брак остаётся в знаменателе. Расхождения оценщиков согласованы."),
+                "Реалистичность оценивается отдельно; брак остаётся в знаменателе. " + final_observers),
               t([["Seed генерации", "C: пригодность", "D: пригодность", "D - C, п.п."],
                  *[[r['generation_seed'], f"{r['C_usable']:.3f}", f"{r['D_usable']:.3f}", f"{r['delta_pp']:.2f}"] for r in summary["per_seed"]]]),
               t([["Seed генерации", "C: реализм", "D: реализм", "Согласие оценщиков", "Спорных изображений"],
                  *[[r['generation_seed'], f"{r['C_realistic']:.3f}", f"{r['D_realistic']:.3f}",
-                    f"{r['rater_agreement_mean']:.3f}", r['disputed_images']] for r in summary["per_seed"]]]),
-              p("Согласие - средняя доля совпадений независимых оценок по четырём критериям до согласования. "
+                    f"{r['rater_agreement_mean']:.3f}" if r['rater_agreement_mean'] is not None else '—',
+                    r['disputed_images']] for r in summary["per_seed"]]]),
+              p("Для оценки одним ассистентом согласие оценщиков не определено; ноль спорных изображений не означает согласие двух экспертов."
+                if final_evaluations == {"single_assistant_h1"} else
+                "Согласие - средняя доля совпадений независимых оценок по четырём критериям до согласования. "
                 "Это описательная метрика; поправка на случайное совпадение не применяется."),
               image("h1", "Эффект LoRA на одной и той же выборке шаблонов при разных seed генерации."),
               p(f"Средняя разница D - C: {summary['delta_pp_mean']:.2f} п.п.; 95% кластерный bootstrap-интервал [{low:.2f}, {high:.2f}]. "

@@ -1,0 +1,27 @@
+{
+  "study_sha256": "ea698738be786899d32ab0656026e56c0cf6552d967e716a9e82871ec19d498d",
+  "selection_sha256": "77b3fba0c1ec3b1a2abf0efda4243f487f697f31ee5a54484b75fc718b7a9529",
+  "summary_sha256": "675c1f6996fdbc9fc6e784bce03dc8a2e4d65b16021f6949c44f39346be2c8e2",
+  "artifacts": {
+    ".lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "examples/C_0.png": "686da838953e87a232aa988d04a5e8372c01d5062f987c0836412fceefe4b97f",
+    "examples/C_1.png": "88c31f44d2c66462be3b37df4ada40a7704c6eb803b0d3d55d63d20033c42bc1",
+    "examples/D_0.png": "40bc182b5526411a3a3815d5b870ad57fb19d2c944fc05ff3ea69a6cf03ce0bf",
+    "examples/D_1.png": "a4482a67b8e5889513525173e410f5446a6be896469512c6ba74666d465791fc",
+    "experiment_config.json": "4f8b6e124cf094b741b687a0b470011d2efa32d4a06d7a491838893e154d239b",
+    "figures/development.pdf": "d612c8128d953edf7d702dbf836b73b77cee312efc2a69897995675077f99cb3",
+    "figures/development.png": "e023001697a10e5789b91e615c173e186f7cbe721f9e245901f345b1b6a632d0",
+    "figures/h1.pdf": "12a34bef64b6d1f3ac0df6fc2048ab5d9c912b316a5a66a7155219435176c962",
+    "figures/h1.png": "8c9e1b3a4a3664fca12333ee1841c7a6e2899e4204a9046b0792e70d6e60b40f",
+    "figures/method.pdf": "6c2a807792c720b039f79e0903612a2579859dafe4e8e2f11bf5dcd8e28879a8",
+    "figures/method.png": "2a0902d803402efa44bef01dc72c5e91ef0e23a9e94ab51c0910031a6e03d54c",
+    "figures/validation.pdf": "121b3ca8c6cf689f9c1ef93525f3f8b53e255db6a45bf633e667f09b15637ec5",
+    "figures/validation.png": "b1f51153df2d20ccf7394b4e0bbb0e1ca889a70dba45980568e0c26f7023710d",
+    "paired_all_seeds.csv": "bbb2b0ff2925243a9aba63cff70334d60269e99e053d8fe3ef898121c2f9d034",
+    "per_seed.csv": "ad8ccae338bc37d2bf86ee59b2c49bb73da460c0af9ee616f5887cb302b2d0aa",
+    "report.md": "f791ff34de28ddc6e3a35c394f6e3443db996ded39e681bc997f5b4aa18a5a7d",
+    "report.pdf": "685454a0b7cecf41805ada891e92959c77438d3326283e26fe496ce4b5746bdc",
+    "report_blocks.json": "045f2bee9bb4c9121d69e78d510a570a8d1e948093d0295735ce5a74f17aa8a3",
+    "summary.json": "675c1f6996fdbc9fc6e784bce03dc8a2e4d65b16021f6949c44f39346be2c8e2"
+  }
+}
