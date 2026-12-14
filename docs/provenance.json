@@ -6188,9 +6188,9 @@
       "bytes": 1944,
       "sha256": "cb328e22b217acdebe1d33e16bc1d1d98384be46f41e67826eccbbf83e47df58",
       "status": "adapted",
-      "assembled_sha256": "45c92618e2c013e47b6e300be812bb2efae5215c912ebced69eee4aaa28c91cb",
-      "assembled_bytes": 5258,
-      "adaptation": "Reviewed for course submission on 2026-12-14; role attribution and reported 10-epoch budget aligned. Original hash retained."
+      "assembled_sha256": "53ed5f715f6cdf37e19cbe910fd1fa31cfdbee66743c3db2a365158181c8940d",
+      "assembled_bytes": 5257,
+      "adaptation": "Updated the prepared archive links and Roboflow COCO export instructions. Original hash retained."
     },
     {
       "source": "data 5/crops/crops_manifest.csv",
@@ -24459,8 +24459,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "016776ee1b2313ef2df53650be0b7bccda9beaf08c18b193fea1c175842a6db8",
-      "bytes": 6951
+      "sha256": "de1972330a5668e9d115f3ee9c35f21c2dc89e6062492b0f1bde596d6616f20f",
+      "bytes": 7802
     },
     {
       "path": "docs/INTEGRATION.md",

@@ -6,14 +6,14 @@
 
 ## 1. Получить код и два отдельных пакета
 
-Даниил передаёт проверяющему вместе с кодом:
+Скачайте оба архива с [Google Диска](https://drive.google.com/drive/folders/1qgigOf7bAB33MkxIkfMRhQL7CZxXp9Wc). Для запуска на подготовленных данных исходный экспорт Roboflow не требуется.
 
 | Пакет | Содержимое | Реестр в Git |
 |---|---|---|
 | `project-data-20261214.tar.gz` | 870 реальных кадров и разметка, 207 исходных кропов (145 выбраны флагом `for_lora`), 450 шаблонов, B, слоты и протоколы | `docs/data_inventory.json` |
 | `project-reproduction-20261214.tar.gz` | 3 финальных адаптера, 24 лучших детектора (8 условий × 3 seed), начальный YOLO, новые dev/H1-входы, сохранённые production C/D всех трёх рецептов, все 500 новых H1-кропов и оценки | `docs/reproduction_inventory.json` |
 
-**Клонирование GitHub не скачивает эти пакеты. Публичного URL для них пока нет.** Без передачи пакетов инструкции не обеспечивают доступ к точным данным/весам. Источники и условия использования: [ETHICS.md](ETHICS.md). Архивы исключены из Git, но являются частью сдаваемого комплекта. Контрольные суммы полных архивов: `docs/submission_packages.json`; каждый файл дополнительно проверяется по реестру.
+Архивы скачиваются отдельно от репозитория. [Контрольные суммы архивов](submission_packages.json) позволяют проверить загрузку. При импорте скрипт дополнительно сверяет каждый файл с реестром. [Источники и условия использования](ETHICS.md).
 
 ```bash
 python3.12 -m venv .venv
@@ -33,7 +33,7 @@ python tools/audit_submission.py
 
 ### Подготовка данных из исходного COCO
 
-Для подготовки с нуля скачайте исходный экспорт **Russian License Plates Detector v2 в формате COCO JSON** с фотографиями и разметкой. Экспорт будет доступен в общей папке Google Диска. Для повторения разбиения из отчёта сверьте SHA-256 исходного ZIP с полем `archive_sha256`. [Сырые данные](https://drive.google.com/drive/folders/1qgigOf7bAB33MkxIkfMRhQL7CZxXp9Wc) · [Контрольная сумма и параметры разбиения](../report/data_split_v2.json)
+Скачайте [Russian License Plates Detector v2](https://universe.roboflow.com/ru-anrp/russian-license-plates-detector/dataset/2) с Roboflow Universe в формате **COCO JSON с полигональной разметкой**. Поле `archive_sha256` в [data_split_v2.json](../report/data_split_v2.json) относится к исходному ZIP эксперимента. При повторном экспорте SHA-256 может отличаться. Чтобы проверить разбиение, сопоставьте идентификаторы кадров и их подвыборки с [split_ids_v2.csv](../report/split_ids_v2.csv).
 
 1. Распакуйте копию экспорта в каталог `Russian_License_Plates_Detector_v2_accurate_polygon_annotation_coco/` в корне проекта. Внутри должны быть папки `train/`, `valid/` и `test/` с фотографиями и файлом `_annotations.coco.json` в каждой. Для другого пути укажите `coco_root` в копии `compositor/config.yaml`.
 2. Передайте исходный ZIP конвертеру, чтобы собрать базовую выборку A в новом каталоге.

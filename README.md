@@ -18,18 +18,28 @@
 
 [Скачать ZIP с Google Диска](https://drive.google.com/drive/folders/1qgigOf7bAB33MkxIkfMRhQL7CZxXp9Wc?usp=drive_link) · **[Как распаковать веса и запустить генератор или детектор](docs/USING_WEIGHTS.md)**. Для первого text2img-примера и детекции на своей фотографии датасет проекта не нужен. Метаданные адаптеров восстанавливаются из репозитория.
 
-## Воспроизведение
+## Данные и запуск
 
-Для запуска на подготовленных данных нужны два архива из таблицы. Их передаёт Даниил. [Пошаговая инструкция](docs/REPRODUCE.md)
+### Исходные данные и воспроизводимость
 
-| Пакет | Содержимое |
-|---|---|
-| `project-data-20261214.tar.gz` | 500/120/250 реальных кадров; 207 кропов, из них 145 отобранных; 350 train + 100 H1-шаблонов; 350 вставок B; таблицы и протоколы |
-| `project-reproduction-20261214.tar.gz` | 3 адаптера, 24 детектора, новые dev/H1-входы, сохранённые production C/D и полная H1-галерея |
+В проекте использован датасет [Russian License Plates Detector v2](https://universe.roboflow.com/ru-anrp/russian-license-plates-detector/dataset/2) с платформы Roboflow Universe.
 
-Для **подготовки данных с нуля** нужны исходные фотографии и разметка **COCO JSON** из Russian License Plates Detector v2. Исходный экспорт будет доступен в папке Google Диска. Распакуйте его в `Russian_License_Plates_Detector_v2_accurate_polygon_annotation_coco/` в корне проекта для извлечения кропов. [Папка с сырыми данными](https://drive.google.com/drive/folders/1qgigOf7bAB33MkxIkfMRhQL7CZxXp9Wc) · [Подготовка из COCO](docs/REPRODUCE.md#подготовка-данных-из-исходного-coco)
+- Версия датасета — 2.
+- Формат экспорта — COCO JSON с полигональной разметкой.
+- Количество исходных изображений — 2 789.
+- SHA-256 исходного ZIP-архива — `01edf5297f8f5fa9e83ef7c86ea42a84915d4cf93a8897f35a0ba61e5041adbb`.
 
-Реестры и контрольные суммы: [data](docs/data_inventory.json), [assets](docs/reproduction_inventory.json), [архивы](docs/submission_packages.json). Источники и условия использования: [DATA_AND_WEIGHTS.md](DATA_AND_WEIGHTS.md), [риски и этика](docs/ETHICS.md).
+После обработки и отбора сформирована выборка из 870 изображений (train — 500, validation — 120, test — 250). Параметры отбора, разбиения и контрольная сумма исходного архива зафиксированы в [data_split_v2.json](report/data_split_v2.json).
+
+Для воспроизведения экспериментов на подготовленных данных достаточно архивов `project-data-20261214.tar.gz` и `project-reproduction-20261214.tar.gz`, доступных на [Google Диске](https://drive.google.com/drive/folders/1qgigOf7bAB33MkxIkfMRhQL7CZxXp9Wc). Повторное скачивание исходного датасета не требуется.
+
+Для воспроизведения полного цикла подготовки данных с нуля необходимо скачать исходный датасет с Roboflow в формате COCO JSON и следовать [инструкции по подготовке данных](docs/REPRODUCE.md#подготовка-данных-из-исходного-coco).
+
+Контрольная сумма относится к исходному архиву, использованному в экспериментах. При повторном экспорте с Roboflow контрольная сумма ZIP-архива может отличаться.
+
+### Запуск на подготовленных данных
+
+[Пошаговая инструкция](docs/REPRODUCE.md) · [Состав данных](docs/data_inventory.json) · [Веса и результаты](docs/reproduction_inventory.json) · [Контрольные суммы архивов](docs/submission_packages.json) · [Источники и лицензии](DATA_AND_WEIGHTS.md) · [Риски и этика](docs/ETHICS.md)
 
 Чтобы импортировать готовые пакеты после установки зависимостей, выполните команды из корня проекта.
 

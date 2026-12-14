@@ -2,9 +2,9 @@
 
 Готовый ZIP только с весами опубликован в [Google Диске](https://drive.google.com/drive/folders/1qgigOf7bAB33MkxIkfMRhQL7CZxXp9Wc?usp=drive_link). [Инструкция инференса и восстановления метаданных](docs/USING_WEIGHTS.md). Этот ZIP не заменяет полные пакеты данных и результатов для воспроизведения метрик.
 
-Основной набор — [Russian License Plates Detector v2, RU ANRP](https://universe.roboflow.com/ru-anrp/russian-license-plates-detector/dataset/2), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Чтобы получить данные, скачайте оригинальный экспорт COCO JSON и подготовьте его по [инструкции детектора](detector/README.md).
+Основной набор — [Russian License Plates Detector v2, RU ANRP](https://universe.roboflow.com/ru-anrp/russian-license-plates-detector/dataset/2), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Для воспроизведения экспериментов скачайте с [Google Диска](https://drive.google.com/drive/folders/1qgigOf7bAB33MkxIkfMRhQL7CZxXp9Wc) архивы `project-data-20261214.tar.gz` и `project-reproduction-20261214.tar.gz`. Порядок импорта описан в [REPRODUCE.md](docs/REPRODUCE.md).
 
-В отчёте доступны ID кадров по выборкам и контрольная сумма исходного архива. Для запуска на зафиксированных данных используйте готовый пакет. Для подготовки с нуля исходный COCO ZIP будет доступен в папке Google Диска. [ID кадров](report/split_ids_v2.csv) · [Параметры разбиения и SHA-256](report/data_split_v2.json) · [Исходный экспорт](https://drive.google.com/drive/folders/1qgigOf7bAB33MkxIkfMRhQL7CZxXp9Wc) · [Подготовка данных](docs/REPRODUCE.md#подготовка-данных-из-исходного-coco)
+Для [подготовки данных с нуля](docs/REPRODUCE.md#подготовка-данных-из-исходного-coco) экспортируйте версию 2 с Roboflow в формате COCO JSON с полигональной разметкой. [Параметры разбиения и SHA-256](report/data_split_v2.json) относятся к исходному архиву эксперимента. При повторном экспорте контрольная сумма ZIP может отличаться. [ID кадров по выборкам](report/split_ids_v2.csv).
 
 Для исторического технического пилота использован Car_plate_detecting_dataset на основе AUTO.RIA Numberplate Dataset, © 2018–2024 ARS Online OU, CC BY 4.0. [Карточка набора](https://huggingface.co/datasets/AY000554/Car_plate_detecting_dataset) · [Лицензия](https://huggingface.co/datasets/AY000554/Car_plate_detecting_dataset/blob/main/license.txt)
 
