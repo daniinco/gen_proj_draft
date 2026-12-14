@@ -1,5 +1,7 @@
 # Источники данных и весов
 
+Готовый ZIP только с весами опубликован в [Google Диске](https://drive.google.com/drive/folders/1qgigOf7bAB33MkxIkfMRhQL7CZxXp9Wc?usp=drive_link). [Инструкция инференса и восстановления метаданных](docs/USING_WEIGHTS.md). Этот ZIP не заменяет полные пакеты данных и результатов для воспроизведения метрик.
+
 Основной набор — [Russian License Plates Detector v2, RU ANRP](https://universe.roboflow.com/ru-anrp/russian-license-plates-detector/dataset/2), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Чтобы получить данные, скачайте оригинальный экспорт COCO JSON и подготовьте его по [инструкции детектора](detector/README.md).
 
 В отчете доступны [ID кадров по выборкам](report/split_ids_v2.csv) и [параметры разбиения с контрольной суммой архива](report/data_split_v2.json). Рабочие изображения и разметка хранятся локально; исходный COCO ZIP в текущей передаче отсутствует. Для запуска используйте готовый пакет данных. Повторное извлечение из исходного ZIP — отдельный путь подготовки с нуля.

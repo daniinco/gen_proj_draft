@@ -85,8 +85,8 @@
       "bytes": 9153,
       "sha256": "b64de02a04f6c10f3ff840177bd131292e42300a03cef6ee2d27632d31386d36",
       "status": "adapted",
-      "assembled_sha256": "8a0b21a41e5a6f6148f3aa5d075aced9a8581bd46537805de0d828b80d4ba6e1",
-      "assembled_bytes": 10107,
+      "assembled_sha256": "b34e4aaa31ad964a0cd30b4a2e8373dd21ebf912fce1325df3b8be2cc6452599",
+      "assembled_bytes": 10420,
       "adaptation": "Reviewed for course submission on 2026-12-14; role attribution and reported 10-epoch budget aligned. Original hash retained."
     },
     {
@@ -188,9 +188,9 @@
       "bytes": 18130,
       "sha256": "b625fdd799a35491ba7f9d8d1210dcfdf6db56ea4ecee78a459c226ee1e3102f",
       "status": "adapted",
-      "assembled_sha256": "cf162cb5a89639b7b772730acd2708f51977246adb70dfde9919c0376e4dbdde",
+      "assembled_sha256": "11104672b1d6d583aef2cedaca87a642305f591c0f8b38c7f1bc6700e9bec9ef",
       "adaptation": "Reviewed for course submission on 2026-12-14; role attribution and reported 10-epoch budget aligned. Original hash retained.",
-      "assembled_bytes": 29445
+      "assembled_bytes": 29758
     },
     {
       "source": "final_project/generator/common.py",
@@ -6371,8 +6371,8 @@
       "bytes": 1944,
       "sha256": "cb328e22b217acdebe1d33e16bc1d1d98384be46f41e67826eccbbf83e47df58",
       "status": "adapted",
-      "assembled_sha256": "6dc1b676534df472bd4224ea6855eceb57826b9039a806edfcedb1f638bb7c5b",
-      "assembled_bytes": 4733,
+      "assembled_sha256": "9e2e6bd8d8cd7a9cb2fa015e0d436436a37011504c54d80a6b0fd702e525fa3c",
+      "assembled_bytes": 5189,
       "adaptation": "Reviewed for course submission on 2026-12-14; role attribution and reported 10-epoch budget aligned. Original hash retained."
     },
     {
@@ -24695,8 +24695,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "d6a1ae07a3d18c94b17ea29d816a2a9d6f53647fc8afeb0385362cdd42663c42",
-      "bytes": 6518
+      "sha256": "5bc885947279e6342c4db9fe494ee2b2a22ea6d03d3505d787573a88048c8d8e",
+      "bytes": 7098
     },
     {
       "path": "compositor/tests/conftest.py",

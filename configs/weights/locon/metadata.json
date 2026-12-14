@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "base_model": {
+    "kind": "hub",
+    "id": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+    "revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14"
+  },
+  "train": {
+    "variant": "locon",
+    "conv_rank": 4,
+    "conv_alpha": 4,
+    "seed": 42,
+    "rank": 8,
+    "alpha": 8,
+    "learning_rate": 0.0001,
+    "batch_size": 4,
+    "max_steps": 1000,
+    "checkpoint_every": 250,
+    "precision": "bf16",
+    "max_grad_norm": 1.0
+  },
+  "caption": "a close-up photograph of a Russian license plate",
+  "step": 1000,
+  "protocol_sha256": "b2cd42b4022745ecd3a5a726bdd5939dcf7cac0dd23c99be5672275756663027",
+  "weights_sha256": "20531efeb97b7d84c7f9957ee822735e2056097203a77870d47afe0ca4e34093",
+  "selection": {
+    "method": "fixed_budget",
+    "selected_step": 1000,
+    "completed_steps": 1000
+  }
+}
