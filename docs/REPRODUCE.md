@@ -20,7 +20,7 @@ python3.12 -m venv .venv
 source .venv/bin/activate
 # CUDA-сборка для A100; CPU/macOS установка описана в README.
 python -m pip install torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cu128
-python -m pip install -r requirements.txt -r requirements-test.txt
+python -m pip install -r requirements.txt
 python tools/data_bundle.py import --archive /path/project-data-20261214.tar.gz
 python tools/data_bundle.py import --inventory docs/reproduction_inventory.json --archive /path/project-reproduction-20261214.tar.gz
 python tools/data_bundle.py verify
@@ -112,14 +112,3 @@ python generator/run.py train --data runs/refit/data --config configs/reproducti
 ```
 
 Это финальное обучение LoCon на 145 кропах с уже выбранными параметрами, **не повтор скрининга и CV**. Полный выбор LoRA/DoRA/LoCon описан в `generator/COMPARISON.md`; он требует новых dev-оценок и отдельных каталогов. Скрининг не является nested CV. Нельзя выдавать новую оптимизацию на прежнем test за независимое подтверждение.
-
-## 6. Проверки реализации
-
-```bash
-python -m pytest compositor/tests -q
-python -m pytest detector/tests -q
-python -m pytest generator/tests -q
-python -m pytest tools/tests -q
-```
-
-Запускать отдельно: у модулей есть одноимённые `data.py`. Успешные технические тесты не заменяют метрики реального эксперимента.

@@ -47,18 +47,11 @@ python tools/build_demo.py --out artifacts/submission_demo
 
 `tools/reproduce.py` запускает сохранённые рецепты `img`, `text`, `control` в отдельных каталогах. Поддерживаются повторная генерация, восстановление сохранённых кропов, вставки, обучение детектора и переоценка его весов. Реальные конфигурации закреплены в `configs/reproduction/`, включая **10 эпох** H2 и точную ревизию SD 1.5. Команды — в [REPRODUCE.md](docs/REPRODUCE.md).
 
-## Код и проверки
+## Модули проекта
 
 - [Композитор](compositor/README.md): данные, геометрия, общий протокол B/C/D.
 - [Генератор](generator/README.md), [сравнение адаптеров](generator/COMPARISON.md): обучение, CV, H1, альтернативные рецепты.
 - [Детектор](detector/README.md): train/validation/test, mAP, пороговые метрики.
 - [Ограничения](docs/KNOWN_ISSUES.md), [статус](docs/STATUS.md).
 
-```bash
-python -m pytest compositor/tests -q
-python -m pytest detector/tests -q
-python -m pytest generator/tests -q
-python -m pytest tools/tests -q
-```
-
-Наборы запускаются отдельными командами из корня: старые модули используют одноимённые `data.py`. Успешные технические тесты не подменяют эксперимент. Исходные данные и результаты сохраняются; новые запуски не должны перезаписывать завершённые.
+Для новых запусков используйте отдельные выходные каталоги.

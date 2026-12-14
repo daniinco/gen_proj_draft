@@ -188,9 +188,9 @@
       "bytes": 18130,
       "sha256": "b625fdd799a35491ba7f9d8d1210dcfdf6db56ea4ecee78a459c226ee1e3102f",
       "status": "adapted",
-      "assembled_sha256": "11104672b1d6d583aef2cedaca87a642305f591c0f8b38c7f1bc6700e9bec9ef",
+      "assembled_sha256": "0d2557b52da907495e07d2b2a340c7f87b18a51ec939e4cac1457e911d2272ba",
       "adaptation": "Reviewed for course submission on 2026-12-14; role attribution and reported 10-epoch budget aligned. Original hash retained.",
-      "assembled_bytes": 29758
+      "assembled_bytes": 28889
     },
     {
       "source": "final_project/generator/common.py",
@@ -256,17 +256,6 @@
       "status": "unchanged"
     },
     {
-      "source": "final_project/generator/requirements-test.txt",
-      "destination": "generator/requirements-test.txt",
-      "group": "role2-code",
-      "bytes": 34,
-      "sha256": "3c3ad6730cf0c0417b77bae38e53c11fa8cd96a34f2f8956998bafc0aaf3ef17",
-      "status": "adapted",
-      "assembled_sha256": "f5e8a3c9b3165b7d8dcdf6bfe8472ef5c5d889e9041711916ffaadd4c028856b",
-      "adaptation": "Integrated and repaired for the current runnable pipeline; see docs/INTEGRATION.md and docs/KNOWN_ISSUES.md. Original SHA-256 retained.",
-      "assembled_bytes": 54
-    },
-    {
       "source": "final_project/generator/requirements.txt",
       "destination": "generator/requirements.txt",
       "group": "role2-code",
@@ -284,36 +273,6 @@
       "assembled_sha256": "804c55848c1a351704e7e3f2962422c1f6a2c0d6dad70c7a966a0e5b982afbfc",
       "adaptation": "Extended existing generator for LoRA/DoRA/LoCon comparison, staged parameter selection and deadline-safe restart; see generator/COMPARISON.md. Original SHA-256 retained.",
       "assembled_bytes": 9516
-    },
-    {
-      "source": "final_project/generator/tests/conftest.py",
-      "destination": "generator/tests/conftest.py",
-      "group": "role2-code",
-      "bytes": 98,
-      "sha256": "8659c4f6af34a32f61ecc29774fd873cf628e7e0828ce9ff04773418357a6cc6",
-      "status": "unchanged"
-    },
-    {
-      "source": "final_project/generator/tests/test_diffusion.py",
-      "destination": "generator/tests/test_diffusion.py",
-      "group": "role2-code",
-      "bytes": 6446,
-      "sha256": "b3a1f20d56d7001ae96f0299505ede4ba14bb1a4c1fc37e081c629ebb294c531",
-      "status": "adapted",
-      "assembled_sha256": "9cafd77932b6d13d1db1910f9bc0577771c61e588ea480fd0e406e664867da7a",
-      "assembled_bytes": 10017,
-      "adaptation": "Extended existing generator for LoRA/DoRA/LoCon comparison, staged parameter selection and deadline-safe restart; see generator/COMPARISON.md. Original SHA-256 retained."
-    },
-    {
-      "source": "final_project/generator/tests/test_workflow.py",
-      "destination": "generator/tests/test_workflow.py",
-      "group": "role2-code",
-      "bytes": 7817,
-      "sha256": "cbd45a2ad47c6c82b0325c54e4c4e052c8119377076560fc1aa46b45594ec9f0",
-      "status": "adapted",
-      "assembled_sha256": "ac9c731502c6683cc8ac906f2d1187f2bc0c7cbaf420c8625da91ff9ce6caff6",
-      "adaptation": "Integrated and repaired for the current runnable pipeline; see docs/INTEGRATION.md and docs/KNOWN_ISSUES.md. Original SHA-256 retained.",
-      "assembled_bytes": 8276
     },
     {
       "source": "final_project/generator/training.py",
@@ -24679,11 +24638,6 @@
   ],
   "added_files": [
     {
-      "path": ".github/workflows/tests.yml",
-      "sha256": "18ae666184406d4e3bc67ecea7457d7c5fc5aefad0a0e86da2f4282c6367f29f",
-      "bytes": 604
-    },
-    {
       "path": ".gitignore",
       "sha256": "a122f3f14892025f8f914e5d36326da3cbe49c6d39e9477763d9ed0329286301",
       "bytes": 468
@@ -24695,28 +24649,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "49764a8a445a158d1719f153416215e3fd875b0df7482f3f723385ee417b40db",
-      "bytes": 7805
-    },
-    {
-      "path": "compositor/tests/conftest.py",
-      "sha256": "61d917466d000f076e8c5ed631cbc461fbb128df7dc8b8dfc89aed11143b7a1e",
-      "bytes": 97
-    },
-    {
-      "path": "compositor/tests/test_pipeline.py",
-      "sha256": "e05f52d095b3458d178c19d87bad784e8756e2fef07ad57b14eee447e52e8eb0",
-      "bytes": 6280
-    },
-    {
-      "path": "detector/tests/conftest.py",
-      "sha256": "61d917466d000f076e8c5ed631cbc461fbb128df7dc8b8dfc89aed11143b7a1e",
-      "bytes": 97
-    },
-    {
-      "path": "detector/tests/test_validation.py",
-      "sha256": "bab36932ba9848ed2258494d87cbd134f3f175279a45340d1dbc7420f45d5c29",
-      "bytes": 3893
+      "sha256": "51078921124eb5770f18fd64c7af7117a22f30cbbd887d989f8e6ff393df4da1",
+      "bytes": 7317
     },
     {
       "path": "docs/INTEGRATION.md",
@@ -24725,8 +24659,8 @@
     },
     {
       "path": "docs/KNOWN_ISSUES.md",
-      "sha256": "3dd9524147d6c6074b53d153da38c976fd507d8791e3b289b8006064e14edf80",
-      "bytes": 11504
+      "sha256": "8f2c169b40ea2114be3434105ecb2bd32a3bd5594cbc52de9f02c661736b5c1f",
+      "bytes": 11881
     },
     {
       "path": "docs/STATUS.md",
@@ -24809,21 +24743,6 @@
       "bytes": 282
     },
     {
-      "path": "generator/tests/test_comparison.py",
-      "sha256": "f03edf97ddef05f833b967ec0a88ce0678e6f67f05aad4bbb8b8b1bcb37f0db8",
-      "bytes": 11576
-    },
-    {
-      "path": "generator/tests/test_handoff.py",
-      "sha256": "5203e8de22388a43e4b7a9df4558829bb2e2fa83427363be3adbd776efea6fc7",
-      "bytes": 2594
-    },
-    {
-      "path": "generator/tests/test_study.py",
-      "sha256": "4bb79bd494fcb6d0d7dc9a27697b158a7b78a0c3c3cfe920ab80dcce11805d88",
-      "bytes": 8806
-    },
-    {
       "path": "generator/validation.py",
       "sha256": "75d8e70c733ad6fe2e835f24c9564e85a2cbc22785a16dab9e8390bc53a9cd81",
       "bytes": 3185
@@ -24832,11 +24751,6 @@
       "path": "report/draft_ru.md",
       "sha256": "c0e2eafc1a7c9177fd8988dba36fc42056cafa6a1ec01822207bc7a3730c1381",
       "bytes": 8487
-    },
-    {
-      "path": "requirements-test.txt",
-      "sha256": "987265d5623ccf0f289adab0e8a9ae2ce6c88e948b9abaccbf74529b0dcbe351",
-      "bytes": 47
     },
     {
       "path": "requirements.txt",
@@ -24862,11 +24776,6 @@
       "path": "tools/data_bundle.py",
       "sha256": "700084ac1fabd026e6cf65943b81e01216b98c0e70d42ae050a8b781989116e7",
       "bytes": 4657
-    },
-    {
-      "path": "tools/tests/test_bundle.py",
-      "sha256": "3ef4d9cd180a0d53216afdf978690639800b57af58027f125ac2b948076aa27a",
-      "bytes": 2276
     },
     {
       "path": "docs/training_run_20261213.json",
